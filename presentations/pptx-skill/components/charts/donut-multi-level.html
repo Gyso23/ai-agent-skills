@@ -1,0 +1,154 @@
+<!-- components/charts/donut-multi-level.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 50px 60px;
+    background: #fafbfc;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-header {
+    margin-bottom: 30px;
+  }
+
+  .slide-header h1 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #2D2D2D;
+    letter-spacing: -0.5px;
+  }
+
+  .slide-header .subtitle {
+    font-size: 17px;
+    color: #6b7280;
+  }
+
+  .chart-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+  }
+
+  .donut-wrapper {
+    position: relative;
+    width: 300px;
+    height: 300px;
+  }
+
+  .donut-wrapper svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  .donut-wrapper .center-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  .donut-wrapper .center-text .value {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2D2D2D;
+  }
+
+  .donut-wrapper .center-text .label {
+    font-size: 13px;
+    color: #6b7280;
+  }
+
+  .legend-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 20px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #2D2D2D;
+  }
+
+  .legend-item .color {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .legend-item .label {
+    color: #6b7280;
+    font-size: 11px;
+  }
+
+  .l1 { background: #00A3E0; }
+  .l2 { background: #0B4394; }
+  .l3 { background: #4D6E9F; }
+  .l4 { background: #E1F3FD; }
+  .l5 { background: #2D2D2D; }
+  .l6 { background: #6b7280; }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="slide-header">
+      <h1>Revenue Breakdown</h1>
+      <div class="subtitle">Product categories &amp; sub-categories</div>
+    </div>
+
+    <div class="chart-container">
+      <div class="donut-wrapper">
+        <svg viewBox="0 0 120 120">
+          <!-- Outer ring -->
+          <circle cx="60" cy="60" r="54" fill="none" stroke="#f1f5f9" stroke-width="8"/>
+          <circle cx="60" cy="60" r="54" fill="none" stroke="#00A3E0" stroke-width="8" stroke-dasharray="45 90" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="54" fill="none" stroke="#0B4394" stroke-width="8" stroke-dasharray="22.5 90" stroke-dashoffset="-45" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="54" fill="none" stroke="#4D6E9F" stroke-width="8" stroke-dasharray="13.5 90" stroke-dashoffset="-67.5" stroke-linecap="round"/>
+          
+          <!-- Inner ring -->
+          <circle cx="60" cy="60" r="42" fill="none" stroke="#f1f5f9" stroke-width="8"/>
+          <circle cx="60" cy="60" r="42" fill="none" stroke="#2D2D2D" stroke-width="8" stroke-dasharray="18 90" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="42" fill="none" stroke="#E1F3FD" stroke-width="8" stroke-dasharray="12 90" stroke-dashoffset="-18" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="42" fill="none" stroke="#6b7280" stroke-width="8" stroke-dasharray="6 90" stroke-dashoffset="-30" stroke-linecap="round"/>
+        </svg>
+        <div class="center-text">
+          <div class="value">$45.2M</div>
+          <div class="label">Total</div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:13px;font-weight:600;color:#2D2D2D;margin-bottom:10px;">Outer Ring</div>
+        <div class="legend-grid">
+          <div class="legend-item"><span class="color l1"></span>Enterprise <span class="label">42%</span></div>
+          <div class="legend-item"><span class="color l2"></span>Cloud <span class="label">28%</span></div>
+          <div class="legend-item"><span class="color l3"></span>Analytics <span class="label">18%</span></div>
+          <div class="legend-item"><span class="color l4"></span>Consulting <span class="label">8%</span></div>
+        </div>
+        <div style="font-size:13px;font-weight:600;color:#2D2D2D;margin:12px 0 10px 0;">Inner Ring</div>
+        <div class="legend-grid">
+          <div class="legend-item"><span class="color l5"></span>North America <span class="label">52%</span></div>
+          <div class="legend-item"><span class="color l6"></span>Europe <span class="label">28%</span></div>
+          <div class="legend-item"><span class="color l4"></span>APAC <span class="label">15%</span></div>
+          <div class="legend-item"><span class="color l3"></span>Other <span class="label">5%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

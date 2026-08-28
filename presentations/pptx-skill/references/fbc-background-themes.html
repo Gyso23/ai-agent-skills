@@ -1,0 +1,1507 @@
+<!-- references/fbc-background-themes.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #f5f5f0;
+    padding: 40px;
+  }
+
+  .page-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 48px 56px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border: 1px solid #e8e8e0;
+  }
+
+  .header {
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid #f0f0ea;
+  }
+
+  .header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2D2D2D;
+    letter-spacing: -0.5px;
+  }
+
+  .header h1 span {
+    color: #00A3E0;
+  }
+
+  .header .subtitle {
+    font-size: 15px;
+    color: #6b7280;
+    font-weight: 400;
+  }
+
+  .header .tagline {
+    font-size: 13px;
+    color: #4D6E9F;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2D2D2D;
+    margin: 32px 0 16px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #f0f0ea;
+  }
+
+  .section-title .count {
+    font-weight: 400;
+    color: #9ca3af;
+    font-size: 14px;
+  }
+
+  .theme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 24px;
+  }
+
+  .theme-card {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e8e8e0;
+    background: #ffffff;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .theme-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  }
+
+  .theme-preview {
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .theme-preview .slide-mock {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .theme-preview .slide-mock .mock-title {
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0.8;
+  }
+
+  .theme-preview .slide-mock .mock-line {
+    height: 4px;
+    width: 40px;
+    border-radius: 4px;
+    margin: 6px 0;
+  }
+
+  .theme-preview .slide-mock .mock-text {
+    font-size: 10px;
+    opacity: 0.5;
+    line-height: 1.6;
+  }
+
+  .theme-preview .slide-mock .mock-corner {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    font-size: 10px;
+    font-weight: 500;
+    opacity: 0.4;
+    letter-spacing: 0.5px;
+  }
+
+  .theme-info {
+    padding: 14px 18px 16px 18px;
+  }
+
+  .theme-info .name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2D2D2D;
+  }
+
+  .theme-info .desc {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 2px;
+  }
+
+  .theme-info .colors {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .theme-info .colors .dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1px solid #e8e8e0;
+  }
+
+  .theme-info .css-class {
+    font-size: 10px;
+    color: #9ca3af;
+    font-family: 'JetBrains Mono', monospace;
+    background: #f5f5f0;
+    padding: 2px 10px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-top: 6px;
+  }
+
+  /* ======================================== */
+  /* THEME 1: FBC Navy Gradient */
+  /* ======================================== */
+  .theme-navy-grad {
+    background: linear-gradient(135deg, #0B4394 0%, #00A3E0 100%);
+  }
+  .theme-navy-grad .mock-title { color: #FFFFFF; }
+  .theme-navy-grad .mock-line { background: #E1F3FD; }
+  .theme-navy-grad .mock-text { color: #E1F3FD; }
+  .theme-navy-grad .mock-corner { color: #E1F3FD; }
+
+  /* ======================================== */
+  /* THEME 2: FBC Cyan Burst */
+  /* ======================================== */
+  .theme-cyan-burst {
+    background: #00A3E0;
+    position: relative;
+  }
+  .theme-cyan-burst::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -20%;
+    width: 70%;
+    height: 140%;
+    background: radial-gradient(ellipse at center, rgba(11, 67, 148, 0.3) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .theme-cyan-burst .mock-title { color: #FFFFFF; }
+  .theme-cyan-burst .mock-line { background: #E1F3FD; }
+  .theme-cyan-burst .mock-text { color: #E1F3FD; }
+  .theme-cyan-burst .mock-corner { color: #E1F3FD; }
+
+  /* ======================================== */
+  /* THEME 3: FBC Steel Wave */
+  /* ======================================== */
+  .theme-steel-wave {
+    background: #FFFFFF;
+    position: relative;
+  }
+  .theme-steel-wave::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background: linear-gradient(180deg, transparent 0%, #E1F3FD 100%);
+  }
+  .theme-steel-wave .mock-title { color: #2D2D2D; }
+  .theme-steel-wave .mock-line { background: #00A3E0; }
+  .theme-steel-wave .mock-text { color: #4D6E9F; }
+  .theme-steel-wave .mock-corner { color: #4D6E9F; }
+
+  /* ======================================== */
+  /* THEME 4: FBC Diagonal Split */
+  /* ======================================== */
+  .theme-diagonal-split {
+    background: #FFFFFF;
+    position: relative;
+  }
+  .theme-diagonal-split::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(135deg, #00A3E0 0%, #0B4394 100%);
+    clip-path: polygon(40% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+  .theme-diagonal-split .mock-title { color: #2D2D2D; }
+  .theme-diagonal-split .mock-line { background: #00A3E0; }
+  .theme-diagonal-split .mock-text { color: #4D6E9F; }
+  .theme-diagonal-split .mock-corner { color: #0B4394; }
+
+  /* ======================================== */
+  /* THEME 5: FBC Gradient Mesh */
+  /* ======================================== */
+  .theme-gradient-mesh {
+    background: linear-gradient(135deg, #0B4394 0%, #00A3E0 40%, #4D6E9F 70%, #0B4394 100%);
+    background-size: 200% 200%;
+    animation: meshMove 8s ease infinite;
+  }
+  @keyframes meshMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .theme-gradient-mesh .mock-title { color: #FFFFFF; }
+  .theme-gradient-mesh .mock-line { background: #E1F3FD; }
+  .theme-gradient-mesh .mock-text { color: #E1F3FD; }
+  .theme-gradient-mesh .mock-corner { color: #E1F3FD; }
+
+  /* ======================================== */
+  /* THEME 6: FBC Minimal White */
+  /* ======================================== */
+  .theme-minimal-white {
+    background: #FFFFFF;
+  }
+  .theme-minimal-white .mock-title { color: #2D2D2D; }
+  .theme-minimal-white .mock-line { background: #00A3E0; }
+  .theme-minimal-white .mock-text { color: #6b7280; }
+  .theme-minimal-white .mock-corner { color: #4D6E9F; }
+
+  /* ======================================== */
+  /* THEME 7: FBC Dots Pattern */
+  /* ======================================== */
+  .theme-dots-pattern {
+    background: #FFFFFF;
+    background-image: radial-gradient(#00A3E0 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+    opacity: 0.6;
+  }
+  .theme-dots-pattern .mock-title { color: #2D2D2D; }
+  .theme-dots-pattern .mock-line { background: #00A3E0; }
+  .theme-dots-pattern .mock-text { color: #4D6E9F; }
+  .theme-dots-pattern .mock-corner { color: #0B4394; }
+
+  /* ======================================== */
+  /* THEME 8: FBC Striped Lines */
+  /* ======================================== */
+  .theme-striped-lines {
+    background: #FFFFFF;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 20px,
+      #E1F3FD 20px,
+      #E1F3FD 21px
+    );
+  }
+  .theme-striped-lines .mock-title { color: #2D2D2D; }
+  .theme-striped-lines .mock-line { background: #00A3E0; }
+  .theme-striped-lines .mock-text { color: #4D6E9F; }
+  .theme-striped-lines .mock-corner { color: #0B4394; }
+
+  /* ======================================== */
+  /* THEME 9: FBC Overlapping Circles */
+  /* ======================================== */
+  .theme-overlap-circles {
+    background: #FFFFFF;
+    position: relative;
+  }
+  .theme-overlap-circles::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -10%;
+    width: 60%;
+    height: 120%;
+    background: radial-gradient(circle at center, rgba(0, 163, 224, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .theme-overlap-circles::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 50%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(11, 67, 148, 0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .theme-overlap-circles .mock-title { color: #2D2D2D; }
+  .theme-overlap-circles .mock-line { background: #00A3E0; }
+  .theme-overlap-circles .mock-text { color: #4D6E9F; }
+  .theme-overlap-circles .mock-corner { color: #0B4394; }
+
+  /* ======================================== */
+  /* THEME 10: FBC Diagonal Accent */
+  /* ======================================== */
+  .theme-diagonal-accent {
+    background: #FFFFFF;
+    position: relative;
+  }
+  .theme-diagonal-accent::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #0B4394 0%, #00A3E0 50%, #4D6E9F 100%);
+  }
+  .theme-diagonal-accent .mock-title { color: #2D2D2D; }
+  .theme-diagonal-accent .mock-line { background: #00A3E0; }
+  .theme-diagonal-accent .mock-text { color: #4D6E9F; }
+  .theme-diagonal-accent .mock-corner { color: #0B4394; }
+
+  /* ======================================== */
+  /* THEME 11: FBC Gradient Frame */
+  /* ======================================== */
+  .theme-gradient-frame {
+    background: #FFFFFF;
+    position: relative;
+  }
+  .theme-gradient-frame::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 2px solid transparent;
+    border-image: linear-gradient(135deg, #00A3E0, #0B4394, #4D6E9F) 1;
+    pointer-events: none;
+  }
+  .theme-gradient-frame .mock-title { color: #2D2D2D; }
+  .theme-gradient-frame .mock-line { background: #00A3E0; }
+  .theme-gradient-frame .mock-text { color: #4D6E9F; }
+  .theme-gradient-frame .mock-corner { color: #0B4394; }
+
+  /* ======================================== */
+  /* THEME 12: FBC Subtle Grid */
+  /* ======================================== */
+  .theme-subtle-grid {
+    background: #FFFFFF;
+    background-image: 
+      linear-gradient(rgba(11, 67, 148, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(11, 67, 148, 0.04) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+  .theme-subtle-grid .mock-title { color: #2D2D2D; }
+  .theme-subtle-grid .mock-line { background: #00A3E0; }
+  .theme-subtle-grid .mock-text { color: #4D6E9F; }
+  .theme-subtle-grid .mock-corner { color: #0B4394; }
+
+  /* ======================================== */
+  /* THEME 13: FBC Diagonal Gradient Split */
+  /* ======================================== */
+  .theme-diag-grad-split {
+    background: linear-gradient(135deg, #0B4394 0%, #0B4394 45%, #00A3E0 45%, #00A3E0 100%);
+  }
+  .theme-diag-grad-split .mock-title { color: #FFFFFF; }
+  .theme-diag-grad-split .mock-line { background: #E1F3FD; }
+  .theme-diag-grad-split .mock-text { color: #E1F3FD; }
+  .theme-diag-grad-split .mock-corner { color: #E1F3FD; }
+
+  /* ======================================== */
+  /* THEME 14: FBC Wave Pattern */
+  /* ======================================== */
+  .theme-wave-pattern {
+    background: #FFFFFF;
+    position: relative;
+  }
+  .theme-wave-pattern::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 30%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120'%3E%3Cpath d='M0,60 C300,0 600,120 900,60 C1050,30 1150,40 1200,60 L1200,120 L0,120Z' fill='%2300A3E0' opacity='0.08'/%3E%3C/svg%3E") no-repeat bottom;
+    background-size: cover;
+  }
+  .theme-wave-pattern .mock-title { color: #2D2D2D; }
+  .theme-wave-pattern .mock-line { background: #00A3E0; }
+  .theme-wave-pattern .mock-text { color: #4D6E9F; }
+  .theme-wave-pattern .mock-corner { color: #0B4394; }
+
+  /* ======================================== */
+  /* THEME 15: FBC Corner Accent */
+  /* ======================================== */
+  .theme-corner-accent {
+    background: #FFFFFF;
+    position: relative;
+  }
+  .theme-corner-accent::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #00A3E0 0%, #0B4394 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+  }
+  .theme-corner-accent .mock-title { color: #2D2D2D; }
+  .theme-corner-accent .mock-line { background: #00A3E0; }
+  .theme-corner-accent .mock-text { color: #4D6E9F; }
+  .theme-corner-accent .mock-corner { color: #FFFFFF; }
+
+  /* ======================================== */
+  /* THEME 16: FBC Floating Shapes */
+  /* ======================================== */
+  .theme-floating-shapes {
+    background: #F8F9FA;
+    position: relative;
+  }
+  .theme-floating-shapes::before {
+    content: '';
+    position: absolute;
+    top: 10%;
+    right: 15%;
+    width: 80px;
+    height: 80px;
+    background: rgba(0, 163, 224, 0.06);
+    border-radius: 50%;
+  }
+  .theme-floating-shapes::after {
+    content: '';
+    position: absolute;
+    bottom: 15%;
+    left: 10%;
+    width: 60px;
+    height: 60px;
+    background: rgba(11, 67, 148, 0.05);
+    border-radius: 8px;
+    transform: rotate(45deg);
+  }
+  .theme-floating-shapes .mock-title { color: #2D2D2D; }
+  .theme-floating-shapes .mock-line { background: #00A3E0; }
+  .theme-floating-shapes .mock-text { color: #4D6E9F; }
+  .theme-floating-shapes .mock-corner { color: #0B4394; }
+
+  /* ======================================== */
+  /* THEME 17: FBC Dual Tone */
+  /* ======================================== */
+  .theme-dual-tone {
+    background: linear-gradient(180deg, #0B4394 0%, #0B4394 50%, #00A3E0 50%, #00A3E0 100%);
+  }
+  .theme-dual-tone .mock-title { color: #FFFFFF; }
+  .theme-dual-tone .mock-line { background: #E1F3FD; }
+  .theme-dual-tone .mock-text { color: #E1F3FD; }
+  .theme-dual-tone .mock-corner { color: #E1F3FD; }
+
+  /* ======================================== */
+  /* THEME 18: FBC Diamond Pattern */
+  /* ======================================== */
+  .theme-diamond-pattern {
+    background: #FFFFFF;
+    background-image: 
+      linear-gradient(45deg, #E1F3FD 1px, transparent 1px),
+      linear-gradient(-45deg, #E1F3FD 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+  }
+  .theme-diamond-pattern .mock-title { color: #2D2D2D; }
+  .theme-diamond-pattern .mock-line { background: #00A3E0; }
+  .theme-diamond-pattern .mock-text { color: #4D6E9F; }
+  .theme-diamond-pattern .mock-corner { color: #0B4394; }
+
+  /* ======================================== */
+  /* THEME 19: FBC Side Bar */
+  /* ======================================== */
+  .theme-side-bar {
+    background: #FFFFFF;
+    position: relative;
+  }
+  .theme-side-bar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 100%;
+    background: linear-gradient(180deg, #0B4394 0%, #00A3E0 50%, #4D6E9F 100%);
+  }
+  .theme-side-bar .mock-title { color: #2D2D2D; }
+  .theme-side-bar .mock-line { background: #00A3E0; }
+  .theme-side-bar .mock-text { color: #4D6E9F; }
+  .theme-side-bar .mock-corner { color: #0B4394; }
+
+  /* ======================================== */
+  /* THEME 20: FBC Gradient Overlay */
+  /* ======================================== */
+  .theme-gradient-overlay {
+    background: #FFFFFF;
+    position: relative;
+  }
+  .theme-gradient-overlay::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(0, 163, 224, 0.05) 0%, rgba(11, 67, 148, 0.08) 100%);
+  }
+  .theme-gradient-overlay .mock-title { color: #2D2D2D; }
+  .theme-gradient-overlay .mock-line { background: #00A3E0; }
+  .theme-gradient-overlay .mock-text { color: #4D6E9F; }
+  .theme-gradient-overlay .mock-corner { color: #0B4394; }
+
+  /* ======================================== */
+  /* THEME 21: FBC Hexagon Pattern */
+  /* ======================================== */
+  .theme-hexagon-pattern {
+    background: #FFFFFF;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M20 0 L40 11.5 L40 34.5 L20 46 L0 34.5 L0 11.5 Z' fill='none' stroke='%23E1F3FD' stroke-width='0.5'/%3E%3C/svg%3E");
+    background-size: 30px 30px;
+  }
+  .theme-hexagon-pattern .mock-title { color: #2D2D2D; }
+  .theme-hexagon-pattern .mock-line { background: #00A3E0; }
+  .theme-hexagon-pattern .mock-text { color: #4D6E9F; }
+  .theme-hexagon-pattern .mock-corner { color: #0B4394; }
+
+  /* ======================================== */
+  /* THEME 22: FBC Double Diagonal */
+  /* ======================================== */
+  .theme-double-diag {
+    background: #FFFFFF;
+    position: relative;
+  }
+  .theme-double-diag::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 40%;
+    height: 140%;
+    background: linear-gradient(135deg, rgba(0, 163, 224, 0.04) 0%, transparent 100%);
+    transform: rotate(15deg);
+  }
+  .theme-double-diag::after {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    left: -10%;
+    width: 40%;
+    height: 140%;
+    background: linear-gradient(225deg, rgba(11, 67, 148, 0.04) 0%, transparent 100%);
+    transform: rotate(15deg);
+  }
+  .theme-double-diag .mock-title { color: #2D2D2D; }
+  .theme-double-diag .mock-line { background: #00A3E0; }
+  .theme-double-diag .mock-text { color: #4D6E9F; }
+  .theme-double-diag .mock-corner { color: #0B4394; }
+
+  /* ======================================== */
+  /* THEME 23: FBC Minimal Accent Bar */
+  /* ======================================== */
+  .theme-accent-bar {
+    background: #FFFFFF;
+    position: relative;
+  }
+  .theme-accent-bar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #0B4394, #00A3E0, #4D6E9F, #00A3E0, #0B4394);
+    background-size: 200% 100%;
+    animation: barMove 4s ease infinite;
+  }
+  @keyframes barMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .theme-accent-bar .mock-title { color: #2D2D2D; }
+  .theme-accent-bar .mock-line { background: #00A3E0; }
+  .theme-accent-bar .mock-text { color: #4D6E9F; }
+  .theme-accent-bar .mock-corner { color: #0B4394; }
+
+  /* ======================================== */
+  /* THEME 24: FBC Bubbles */
+  /* ======================================== */
+  .theme-bubbles {
+    background: #F8F9FA;
+    position: relative;
+  }
+  .theme-bubbles::before {
+    content: '';
+    position: absolute;
+    top: 5%;
+    right: 8%;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(0, 163, 224, 0.06), transparent 70%);
+  }
+  .theme-bubbles::after {
+    content: '';
+    position: absolute;
+    bottom: 10%;
+    left: 5%;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 70% 70%, rgba(11, 67, 148, 0.05), transparent 70%);
+  }
+  .theme-bubbles .mock-title { color: #2D2D2D; }
+  .theme-bubbles .mock-line { background: #00A3E0; }
+  .theme-bubbles .mock-text { color: #4D6E9F; }
+  .theme-bubbles .mock-corner { color: #0B4394; }
+
+  /* ======================================== */
+  /* THEME 25: FBC Soft Gradient */
+  /* ======================================== */
+  .theme-soft-grad {
+    background: linear-gradient(135deg, #E1F3FD 0%, #F5F5F0 100%);
+  }
+  .theme-soft-grad .mock-title { color: #2D2D2D; }
+  .theme-soft-grad .mock-line { background: #00A3E0; }
+  .theme-soft-grad .mock-text { color: #4D6E9F; }
+  .theme-soft-grad .mock-corner { color: #0B4394; }
+
+  /* ======================================== */
+  /* THEME 26: FBC Tech Grid */
+  /* ======================================== */
+  .theme-tech-grid {
+    background: #0B4394;
+    background-image: 
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+  .theme-tech-grid .mock-title { color: #FFFFFF; }
+  .theme-tech-grid .mock-line { background: #00A3E0; }
+  .theme-tech-grid .mock-text { color: #E1F3FD; }
+  .theme-tech-grid .mock-corner { color: #E1F3FD; }
+
+  /* ======================================== */
+  /* THEME 27: FBC Corner Brackets */
+  /* ======================================== */
+  .theme-corner-brackets {
+    background: #FFFFFF;
+    position: relative;
+  }
+  .theme-corner-brackets::before {
+    content: '';
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    width: 30px;
+    height: 30px;
+    border-top: 2px solid #00A3E0;
+    border-left: 2px solid #00A3E0;
+  }
+  .theme-corner-brackets::after {
+    content: '';
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    width: 30px;
+    height: 30px;
+    border-bottom: 2px solid #00A3E0;
+    border-right: 2px solid #00A3E0;
+  }
+  .theme-corner-brackets .mock-title { color: #2D2D2D; }
+  .theme-corner-brackets .mock-line { background: #00A3E0; }
+  .theme-corner-brackets .mock-text { color: #4D6E9F; }
+  .theme-corner-brackets .mock-corner { color: #0B4394; }
+
+  /* ======================================== */
+  /* THEME 28: FBC Abstract Gradient */
+  /* ======================================== */
+  .theme-abstract-grad {
+    background: linear-gradient(135deg, #0B4394 0%, #00A3E0 30%, #4D6E9F 60%, #E1F3FD 100%);
+  }
+  .theme-abstract-grad .mock-title { color: #FFFFFF; }
+  .theme-abstract-grad .mock-line { background: #FFFFFF; }
+  .theme-abstract-grad .mock-text { color: #E1F3FD; }
+  .theme-abstract-grad .mock-corner { color: #FFFFFF; }
+
+  /* ======================================== */
+  /* THEME 29: FBC Thin Diagonal Lines */
+  /* ======================================== */
+  .theme-thin-diag {
+    background: #FFFFFF;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 30px,
+      #E1F3FD 30px,
+      #E1F3FD 31px
+    );
+    opacity: 0.8;
+  }
+  .theme-thin-diag .mock-title { color: #2D2D2D; }
+  .theme-thin-diag .mock-line { background: #00A3E0; }
+  .theme-thin-diag .mock-text { color: #4D6E9F; }
+  .theme-thin-diag .mock-corner { color: #0B4394; }
+
+  /* ======================================== */
+  /* THEME 30: FBC Centered Glow */
+  /* ======================================== */
+  .theme-centered-glow {
+    background: #FFFFFF;
+    position: relative;
+  }
+  .theme-centered-glow::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 60%;
+    height: 80%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse at center, rgba(0, 163, 224, 0.06) 0%, transparent 70%);
+  }
+  .theme-centered-glow .mock-title { color: #2D2D2D; }
+  .theme-centered-glow .mock-line { background: #00A3E0; }
+  .theme-centered-glow .mock-text { color: #4D6E9F; }
+  .theme-centered-glow .mock-corner { color: #0B4394; }
+</style>
+</head>
+<body>
+
+<div class="page-container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>FBC <span>Background</span> Themes</h1>
+    <div class="subtitle">30 professional slide backgrounds using the FBC color palette</div>
+    <div class="tagline">strength · diversity · service</div>
+  </div>
+
+  <!-- THEME GRID -->
+  <div class="theme-grid">
+
+    <!-- 1. Navy Gradient -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-navy-grad">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Navy Gradient</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Navy Gradient</div>
+        <div class="desc">Smooth gradient from Navy to Cyan</div>
+        <div class="colors">
+          <span class="dot" style="background:#0B4394;"></span>
+          <span class="dot" style="background:#00A3E0;"></span>
+        </div>
+        <span class="css-class">.theme-navy-grad</span>
+      </div>
+    </div>
+
+    <!-- 2. Cyan Burst -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-cyan-burst">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Cyan Burst</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Cyan Burst</div>
+        <div class="desc">Bold Cyan with Navy radial burst</div>
+        <div class="colors">
+          <span class="dot" style="background:#00A3E0;"></span>
+          <span class="dot" style="background:#0B4394;"></span>
+        </div>
+        <span class="css-class">.theme-cyan-burst</span>
+      </div>
+    </div>
+
+    <!-- 3. Steel Wave -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-steel-wave">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Steel Wave</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Steel Wave</div>
+        <div class="desc">White with Steel wave at bottom</div>
+        <div class="colors">
+          <span class="dot" style="background:#FFFFFF;border-color:#ccc;"></span>
+          <span class="dot" style="background:#E1F3FD;"></span>
+        </div>
+        <span class="css-class">.theme-steel-wave</span>
+      </div>
+    </div>
+
+    <!-- 4. Diagonal Split -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-diagonal-split">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Diagonal Split</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Diagonal Split</div>
+        <div class="desc">White with Cyan/Navy diagonal overlay</div>
+        <div class="colors">
+          <span class="dot" style="background:#FFFFFF;border-color:#ccc;"></span>
+          <span class="dot" style="background:#00A3E0;"></span>
+          <span class="dot" style="background:#0B4394;"></span>
+        </div>
+        <span class="css-class">.theme-diagonal-split</span>
+      </div>
+    </div>
+
+    <!-- 5. Gradient Mesh -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-gradient-mesh">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Gradient Mesh</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Gradient Mesh</div>
+        <div class="desc">Animated multi-color gradient</div>
+        <div class="colors">
+          <span class="dot" style="background:#0B4394;"></span>
+          <span class="dot" style="background:#00A3E0;"></span>
+          <span class="dot" style="background:#4D6E9F;"></span>
+        </div>
+        <span class="css-class">.theme-gradient-mesh</span>
+      </div>
+    </div>
+
+    <!-- 6. Minimal White -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-minimal-white">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Minimal White</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Minimal White</div>
+        <div class="desc">Clean white with Cyan accent line</div>
+        <div class="colors">
+          <span class="dot" style="background:#FFFFFF;border-color:#ccc;"></span>
+          <span class="dot" style="background:#00A3E0;"></span>
+        </div>
+        <span class="css-class">.theme-minimal-white</span>
+      </div>
+    </div>
+
+    <!-- 7. Dots Pattern -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-dots-pattern">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Dots Pattern</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Dots Pattern</div>
+        <div class="desc">Subtle Cyan dot grid pattern</div>
+        <div class="colors">
+          <span class="dot" style="background:#FFFFFF;border-color:#ccc;"></span>
+          <span class="dot" style="background:#00A3E0;"></span>
+        </div>
+        <span class="css-class">.theme-dots-pattern</span>
+      </div>
+    </div>
+
+    <!-- 8. Striped Lines -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-striped-lines">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Striped Lines</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Striped Lines</div>
+        <div class="desc">Diagonal Ice Blue stripes</div>
+        <div class="colors">
+          <span class="dot" style="background:#FFFFFF;border-color:#ccc;"></span>
+          <span class="dot" style="background:#E1F3FD;"></span>
+        </div>
+        <span class="css-class">.theme-striped-lines</span>
+      </div>
+    </div>
+
+    <!-- 9. Overlapping Circles -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-overlap-circles">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Overlap Circles</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Overlapping Circles</div>
+        <div class="desc">Subtle overlapping circular gradients</div>
+        <div class="colors">
+          <span class="dot" style="background:#FFFFFF;border-color:#ccc;"></span>
+          <span class="dot" style="background:#00A3E0;"></span>
+          <span class="dot" style="background:#0B4394;"></span>
+        </div>
+        <span class="css-class">.theme-overlap-circles</span>
+      </div>
+    </div>
+
+    <!-- 10. Diagonal Accent -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-diagonal-accent">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Diagonal Accent</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Diagonal Accent</div>
+        <div class="desc">Top gradient accent bar</div>
+        <div class="colors">
+          <span class="dot" style="background:#FFFFFF;border-color:#ccc;"></span>
+          <span class="dot" style="background:#0B4394;"></span>
+          <span class="dot" style="background:#00A3E0;"></span>
+          <span class="dot" style="background:#4D6E9F;"></span>
+        </div>
+        <span class="css-class">.theme-diagonal-accent</span>
+      </div>
+    </div>
+
+    <!-- 11. Gradient Frame -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-gradient-frame">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Gradient Frame</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Gradient Frame</div>
+        <div class="desc">Colorful gradient border frame</div>
+        <div class="colors">
+          <span class="dot" style="background:#FFFFFF;border-color:#ccc;"></span>
+          <span class="dot" style="background:#00A3E0;"></span>
+          <span class="dot" style="background:#0B4394;"></span>
+          <span class="dot" style="background:#4D6E9F;"></span>
+        </div>
+        <span class="css-class">.theme-gradient-frame</span>
+      </div>
+    </div>
+
+    <!-- 12. Subtle Grid -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-subtle-grid">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Subtle Grid</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Subtle Grid</div>
+        <div class="desc">Light Navy grid overlay</div>
+        <div class="colors">
+          <span class="dot" style="background:#FFFFFF;border-color:#ccc;"></span>
+          <span class="dot" style="background:#0B4394;"></span>
+        </div>
+        <span class="css-class">.theme-subtle-grid</span>
+      </div>
+    </div>
+
+    <!-- 13. Diagonal Gradient Split -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-diag-grad-split">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Diag Grad Split</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Diagonal Gradient Split</div>
+        <div class="desc">Navy to Cyan diagonal split</div>
+        <div class="colors">
+          <span class="dot" style="background:#0B4394;"></span>
+          <span class="dot" style="background:#00A3E0;"></span>
+        </div>
+        <span class="css-class">.theme-diag-grad-split</span>
+      </div>
+    </div>
+
+    <!-- 14. Wave Pattern -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-wave-pattern">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Wave Pattern</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Wave Pattern</div>
+        <div class="desc">Subtle Cyan wave at bottom</div>
+        <div class="colors">
+          <span class="dot" style="background:#FFFFFF;border-color:#ccc;"></span>
+          <span class="dot" style="background:#00A3E0;"></span>
+        </div>
+        <span class="css-class">.theme-wave-pattern</span>
+      </div>
+    </div>
+
+    <!-- 15. Corner Accent -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-corner-accent">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner" style="color:#FFFFFF;">Corner Accent</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Corner Accent</div>
+        <div class="desc">Colorful corner triangle accent</div>
+        <div class="colors">
+          <span class="dot" style="background:#FFFFFF;border-color:#ccc;"></span>
+          <span class="dot" style="background:#00A3E0;"></span>
+          <span class="dot" style="background:#0B4394;"></span>
+        </div>
+        <span class="css-class">.theme-corner-accent</span>
+      </div>
+    </div>
+
+    <!-- 16. Floating Shapes -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-floating-shapes">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Floating Shapes</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Floating Shapes</div>
+        <div class="desc">Subtle floating geometric shapes</div>
+        <div class="colors">
+          <span class="dot" style="background:#F8F9FA;"></span>
+          <span class="dot" style="background:#00A3E0;"></span>
+          <span class="dot" style="background:#0B4394;"></span>
+        </div>
+        <span class="css-class">.theme-floating-shapes</span>
+      </div>
+    </div>
+
+    <!-- 17. Dual Tone -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-dual-tone">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Dual Tone</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Dual Tone</div>
+        <div class="desc">Navy top, Cyan bottom split</div>
+        <div class="colors">
+          <span class="dot" style="background:#0B4394;"></span>
+          <span class="dot" style="background:#00A3E0;"></span>
+        </div>
+        <span class="css-class">.theme-dual-tone</span>
+      </div>
+    </div>
+
+    <!-- 18. Diamond Pattern -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-diamond-pattern">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Diamond Pattern</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Diamond Pattern</div>
+        <div class="desc">Ice Blue diamond grid</div>
+        <div class="colors">
+          <span class="dot" style="background:#FFFFFF;border-color:#ccc;"></span>
+          <span class="dot" style="background:#E1F3FD;"></span>
+        </div>
+        <span class="css-class">.theme-diamond-pattern</span>
+      </div>
+    </div>
+
+    <!-- 19. Side Bar -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-side-bar">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Side Bar</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Side Bar</div>
+        <div class="desc">Gradient vertical side bar</div>
+        <div class="colors">
+          <span class="dot" style="background:#FFFFFF;border-color:#ccc;"></span>
+          <span class="dot" style="background:#0B4394;"></span>
+          <span class="dot" style="background:#00A3E0;"></span>
+          <span class="dot" style="background:#4D6E9F;"></span>
+        </div>
+        <span class="css-class">.theme-side-bar</span>
+      </div>
+    </div>
+
+    <!-- 20. Gradient Overlay -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-gradient-overlay">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Gradient Overlay</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Gradient Overlay</div>
+        <div class="desc">Soft Cyan/Navy overlay</div>
+        <div class="colors">
+          <span class="dot" style="background:#FFFFFF;border-color:#ccc;"></span>
+          <span class="dot" style="background:#00A3E0;"></span>
+          <span class="dot" style="background:#0B4394;"></span>
+        </div>
+        <span class="css-class">.theme-gradient-overlay</span>
+      </div>
+    </div>
+
+    <!-- 21. Hexagon Pattern -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-hexagon-pattern">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Hexagon Pattern</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Hexagon Pattern</div>
+        <div class="desc">Ice Blue hexagon grid</div>
+        <div class="colors">
+          <span class="dot" style="background:#FFFFFF;border-color:#ccc;"></span>
+          <span class="dot" style="background:#E1F3FD;"></span>
+        </div>
+        <span class="css-class">.theme-hexagon-pattern</span>
+      </div>
+    </div>
+
+    <!-- 22. Double Diagonal -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-double-diag">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Double Diagonal</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Double Diagonal</div>
+        <div class="desc">Opposing diagonal gradients</div>
+        <div class="colors">
+          <span class="dot" style="background:#FFFFFF;border-color:#ccc;"></span>
+          <span class="dot" style="background:#00A3E0;"></span>
+          <span class="dot" style="background:#0B4394;"></span>
+        </div>
+        <span class="css-class">.theme-double-diag</span>
+      </div>
+    </div>
+
+    <!-- 23. Minimal Accent Bar -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-accent-bar">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Accent Bar</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Minimal Accent Bar</div>
+        <div class="desc">Animated gradient top bar</div>
+        <div class="colors">
+          <span class="dot" style="background:#FFFFFF;border-color:#ccc;"></span>
+          <span class="dot" style="background:#0B4394;"></span>
+          <span class="dot" style="background:#00A3E0;"></span>
+          <span class="dot" style="background:#4D6E9F;"></span>
+        </div>
+        <span class="css-class">.theme-accent-bar</span>
+      </div>
+    </div>
+
+    <!-- 24. Bubbles -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-bubbles">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Bubbles</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Bubbles</div>
+        <div class="desc">Soft circular gradients</div>
+        <div class="colors">
+          <span class="dot" style="background:#F8F9FA;"></span>
+          <span class="dot" style="background:#00A3E0;"></span>
+          <span class="dot" style="background:#0B4394;"></span>
+        </div>
+        <span class="css-class">.theme-bubbles</span>
+      </div>
+    </div>
+
+    <!-- 25. Soft Gradient -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-soft-grad">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Soft Gradient</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Soft Gradient</div>
+        <div class="desc">Ice Blue to Cream gradient</div>
+        <div class="colors">
+          <span class="dot" style="background:#E1F3FD;"></span>
+          <span class="dot" style="background:#F5F5F0;"></span>
+        </div>
+        <span class="css-class">.theme-soft-grad</span>
+      </div>
+    </div>
+
+    <!-- 26. Tech Grid -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-tech-grid">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Tech Grid</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Tech Grid</div>
+        <div class="desc">Navy with subtle grid overlay</div>
+        <div class="colors">
+          <span class="dot" style="background:#0B4394;"></span>
+          <span class="dot" style="background:#00A3E0;"></span>
+        </div>
+        <span class="css-class">.theme-tech-grid</span>
+      </div>
+    </div>
+
+    <!-- 27. Corner Brackets -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-corner-brackets">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Corner Brackets</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Corner Brackets</div>
+        <div class="desc">Cyan corner accent brackets</div>
+        <div class="colors">
+          <span class="dot" style="background:#FFFFFF;border-color:#ccc;"></span>
+          <span class="dot" style="background:#00A3E0;"></span>
+        </div>
+        <span class="css-class">.theme-corner-brackets</span>
+      </div>
+    </div>
+
+    <!-- 28. Abstract Gradient -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-abstract-grad">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Abstract Gradient</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Abstract Gradient</div>
+        <div class="desc">Full spectrum brand gradient</div>
+        <div class="colors">
+          <span class="dot" style="background:#0B4394;"></span>
+          <span class="dot" style="background:#00A3E0;"></span>
+          <span class="dot" style="background:#4D6E9F;"></span>
+          <span class="dot" style="background:#E1F3FD;"></span>
+        </div>
+        <span class="css-class">.theme-abstract-grad</span>
+      </div>
+    </div>
+
+    <!-- 29. Thin Diagonal Lines -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-thin-diag">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Thin Diagonal</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Thin Diagonal Lines</div>
+        <div class="desc">Subtle Ice Blue diagonal stripes</div>
+        <div class="colors">
+          <span class="dot" style="background:#FFFFFF;border-color:#ccc;"></span>
+          <span class="dot" style="background:#E1F3FD;"></span>
+        </div>
+        <span class="css-class">.theme-thin-diag</span>
+      </div>
+    </div>
+
+    <!-- 30. Centered Glow -->
+    <div class="theme-card">
+      <div class="theme-preview">
+        <div class="slide-mock theme-centered-glow">
+          <div>
+            <div class="mock-title">FBC Holdings</div>
+            <div class="mock-line"></div>
+            <div class="mock-text">strength · diversity · service</div>
+          </div>
+          <div class="mock-corner">Centered Glow</div>
+        </div>
+      </div>
+      <div class="theme-info">
+        <div class="name">Centered Glow</div>
+        <div class="desc">Soft Cyan glow from center</div>
+        <div class="colors">
+          <span class="dot" style="background:#FFFFFF;border-color:#ccc;"></span>
+          <span class="dot" style="background:#00A3E0;"></span>
+        </div>
+        <span class="css-class">.theme-centered-glow</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div style="margin-top:32px;padding-top:20px;border-top:2px solid #f0f0ea;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#9ca3af;">
+    <span>FBC Holdings — 30 Background Themes</span>
+    <span style="font-weight:500;color:#6b7280;">
+      <strong style="color:#2D2D2D;">strength</strong> · <strong style="color:#2D2D2D;">diversity</strong> · <strong style="color:#2D2D2D;">service</strong>
+    </span>
+  </div>
+
+</div>
+
+</body>
+</html>

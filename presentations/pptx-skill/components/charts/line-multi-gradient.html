@@ -1,0 +1,202 @@
+<!-- components/charts/line-multi-gradient.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 60px 80px;
+    background: #ffffff;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-header {
+    margin-bottom: 30px;
+  }
+
+  .slide-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 8px 0;
+  }
+
+  .slide-subtitle {
+    font-size: 18px;
+    color: #64748b;
+    margin: 0;
+  }
+
+  .legend {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 20px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #1e293b;
+  }
+
+  .legend-line {
+    width: 30px;
+    height: 3px;
+    border-radius: 3px;
+  }
+
+  .ll1 { background: #3b82f6; }
+  .ll2 { background: #8b5cf6; }
+  .ll3 { background: #10b981; }
+
+  .chart-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    position: relative;
+  }
+
+  .chart-grid {
+    flex: 1;
+    position: relative;
+    border-bottom: 2px solid #e2e8f0;
+    border-left: 2px solid #e2e8f0;
+    padding: 20px 30px 30px 50px;
+  }
+
+  .grid-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px dashed #e2e8f0;
+    pointer-events: none;
+  }
+
+  .grid-line-1 { top: 20%; }
+  .grid-line-2 { top: 40%; }
+  .grid-line-3 { top: 60%; }
+  .grid-line-4 { top: 80%; }
+
+  .line-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+
+  .line-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .line-path {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+
+  .area-path {
+    opacity: 0.1;
+  }
+
+  .x-label {
+    position: absolute;
+    bottom: -35px;
+    font-size: 13px;
+    color: #64748b;
+    transform: translateX(-50%);
+  }
+
+  .y-label {
+    position: absolute;
+    left: -40px;
+    font-size: 13px;
+    color: #64748b;
+    transform: translateY(50%);
+  }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="slide-header">
+      <h1 class="slide-title">Revenue Trajectory</h1>
+      <p class="slide-subtitle">Monthly revenue performance across product lines</p>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item">
+        <span class="legend-line ll1"></span>
+        Enterprise
+      </div>
+      <div class="legend-item">
+        <span class="legend-line ll2"></span>
+        Cloud Platform
+      </div>
+      <div class="legend-item">
+        <span class="legend-line ll3"></span>
+        Analytics
+      </div>
+    </div>
+
+    <div class="chart-wrapper">
+      <div class="chart-grid">
+        <div class="grid-line grid-line-1"></div>
+        <div class="grid-line grid-line-2"></div>
+        <div class="grid-line grid-line-3"></div>
+        <div class="grid-line grid-line-4"></div>
+
+        <svg class="line-svg" viewBox="0 0 900 350" preserveAspectRatio="none">
+          <!-- Area fills -->
+          <path class="area-path" d="M 0,350 L 0,280 L 100,260 L 200,240 L 300,210 L 400,180 L 500,150 L 600,120 L 700,90 L 800,70 L 900,60 L 900,350 Z" fill="#3b82f6" />
+          <path class="area-path" d="M 0,350 L 0,300 L 100,280 L 200,260 L 300,250 L 400,220 L 500,200 L 600,170 L 700,150 L 800,130 L 900,120 L 900,350 Z" fill="#8b5cf6" />
+          <path class="area-path" d="M 0,350 L 0,320 L 100,310 L 200,290 L 300,270 L 400,260 L 500,240 L 600,220 L 700,200 L 800,190 L 900,180 L 900,350 Z" fill="#10b981" />
+
+          <!-- Lines -->
+          <polyline class="line-path" points="0,280 100,260 200,240 300,210 400,180 500,150 600,120 700,90 800,70 900,60" stroke="#3b82f6" />
+          <polyline class="line-path" points="0,300 100,280 200,260 300,250 400,220 500,200 600,170 700,150 800,130 900,120" stroke="#8b5cf6" />
+          <polyline class="line-path" points="0,320 100,310 200,290 300,270 400,260 500,240 600,220 700,200 800,190 900,180" stroke="#10b981" />
+
+          <!-- Data points -->
+          <circle cx="0" cy="280" r="5" fill="#3b82f6" />
+          <circle cx="100" cy="260" r="5" fill="#3b82f6" />
+          <circle cx="200" cy="240" r="5" fill="#3b82f6" />
+          <circle cx="300" cy="210" r="5" fill="#3b82f6" />
+          <circle cx="400" cy="180" r="5" fill="#3b82f6" />
+          <circle cx="500" cy="150" r="5" fill="#3b82f6" />
+          <circle cx="600" cy="120" r="5" fill="#3b82f6" />
+          <circle cx="700" cy="90" r="5" fill="#3b82f6" />
+          <circle cx="800" cy="70" r="5" fill="#3b82f6" />
+          <circle cx="900" cy="60" r="5" fill="#3b82f6" />
+
+          <circle cx="0" cy="300" r="5" fill="#8b5cf6" />
+          <circle cx="100" cy="280" r="5" fill="#8b5cf6" />
+          <circle cx="200" cy="260" r="5" fill="#8b5cf6" />
+          <circle cx="300" cy="250" r="5" fill="#8b5cf6" />
+          <circle cx="400" cy="220" r="5" fill="#8b5cf6" />
+          <circle cx="500" cy="200" r="5" fill="#8b5cf6" />
+          <circle cx="600" cy="170" r="5" fill="#8b5cf6" />
+          <circle cx="700" cy="150" r="5" fill="#8b5cf6" />
+          <circle cx="800" cy="130" r="5" fill="#8b5cf6" />
+          <circle cx="900" cy="120" r="5" fill="#8b5cf6" />
+
+          <circle cx="0" cy="320" r="5" fill="#10b981" />
+          <circle cx="100" cy="310" r="5" fill="#10b981" />
+          <circle cx="200" cy="290" r="5" fill="#10b981" />
+          <circle cx="300" cy="270" r="5" fill="#10b981" />
+          <circle cx="400" cy="260" r="5" fill="#10b981" />
+          <circle cx="500" cy="240" r="5" fill="#10b981" />
+          <circle cx="600" cy="220" r="5" fill="#10b981" />
+          <circle cx="700" cy="200" r="5" fill="#10b981" />
+          <circle cx="800" cy="190" r="5" fill="#10b981" />
+          <circle cx="900" cy="180" r="5" fill="#10b981" />
+        </svg>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

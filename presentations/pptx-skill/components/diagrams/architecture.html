@@ -1,0 +1,227 @@
+<!-- components/diagrams/architecture.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 45px 55px;
+    background: #ffffff;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-header {
+    margin-bottom: 20px;
+  }
+
+  .slide-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2D2D2D;
+    letter-spacing: -0.5px;
+  }
+
+  .slide-header .subtitle {
+    font-size: 16px;
+    color: #6b7280;
+  }
+
+  .architecture-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .arch-layer {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dashed #e5e7eb;
+  }
+
+  .arch-layer:last-child {
+    border-bottom: none;
+  }
+
+  .arch-layer .layer-label {
+    min-width: 120px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+  }
+
+  .arch-layer .components {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .arch-component {
+    padding: 10px 18px;
+    background: #f8fafc;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    font-size: 13px;
+    font-weight: 500;
+    color: #2D2D2D;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .arch-component .icon {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .arch-component .icon svg {
+    width: 16px;
+    height: 16px;
+    stroke: #00A3E0;
+    fill: none;
+    stroke-width: 2;
+  }
+
+  .arch-component.highlight {
+    background: #00A3E0;
+    border-color: #00A3E0;
+    color: #ffffff;
+  }
+
+  .arch-component.highlight .icon svg {
+    stroke: #ffffff;
+  }
+
+  .arch-component.secondary {
+    background: #0B4394;
+    border-color: #0B4394;
+    color: #ffffff;
+  }
+
+  .arch-component.secondary .icon svg {
+    stroke: #ffffff;
+  }
+
+  .arch-component.accent {
+    background: #4D6E9F;
+    border-color: #4D6E9F;
+    color: #ffffff;
+  }
+
+  .arch-component.accent .icon svg {
+    stroke: #ffffff;
+  }
+
+  .arch-arrows {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 4px 0;
+  }
+
+  .arch-arrows .arrow {
+    color: #9ca3af;
+    font-size: 18px;
+    font-weight: 300;
+  }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="slide-header">
+      <h1>Microservices Architecture</h1>
+      <div class="subtitle">Cloud-native platform design</div>
+    </div>
+
+    <div class="architecture-container">
+      <div class="arch-layer">
+        <div class="layer-label">Gateway</div>
+        <div class="components">
+          <div class="arch-component highlight">
+            <span class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/><line x1="8" y1="2" x2="8" y2="22"/><line x1="16" y1="2" x2="16" y2="22"/></svg></span>
+            API Gateway
+          </div>
+          <div class="arch-component">
+            <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            Rate Limiter
+          </div>
+          <div class="arch-component">
+            <span class="icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+            Auth Service
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-arrows">
+        <span class="arrow">↓</span>
+        <span class="arrow">↓</span>
+        <span class="arrow">↓</span>
+      </div>
+
+      <div class="arch-layer">
+        <div class="layer-label">Services</div>
+        <div class="components">
+          <div class="arch-component secondary">
+            <span class="icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+            User Service
+          </div>
+          <div class="arch-component secondary">
+            <span class="icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
+            Order Service
+          </div>
+          <div class="arch-component secondary">
+            <span class="icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+            Inventory Service
+          </div>
+          <div class="arch-component secondary">
+            <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></span>
+            Notification Service
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-arrows">
+        <span class="arrow">↓</span>
+        <span class="arrow">↓</span>
+        <span class="arrow">↓</span>
+      </div>
+
+      <div class="arch-layer">
+        <div class="layer-label">Data</div>
+        <div class="components">
+          <div class="arch-component accent">
+            <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 6h16v16H4z"/><line x1="8" y1="6" x2="8" y2="22"/><line x1="16" y1="6" x2="16" y2="22"/><line x1="4" y1="12" x2="20" y2="12"/></svg></span>
+            PostgreSQL
+          </div>
+          <div class="arch-component accent">
+            <span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+            Redis Cache
+          </div>
+          <div class="arch-component accent">
+            <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 8h8v8H8z"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="12" y1="8" x2="12" y2="16"/></svg></span>
+            MongoDB
+          </div>
+          <div class="arch-component">
+            <span class="icon"><svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+            Elasticsearch
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!-- components/progress/progress-standard.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 50px 60px;
+    background: #ffffff;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-header {
+    margin-bottom: 30px;
+  }
+
+  .slide-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2D2D2D;
+    letter-spacing: -0.5px;
+  }
+
+  .slide-header .subtitle {
+    font-size: 16px;
+    color: #6b7280;
+  }
+
+  .progress-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+    max-width: 800px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .progress-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .progress-item .header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+  }
+
+  .progress-item .header .label {
+    font-weight: 500;
+    color: #2D2D2D;
+  }
+
+  .progress-item .header .pct {
+    font-weight: 600;
+    color: #00A3E0;
+  }
+
+  .progress-item .track {
+    height: 8px;
+    background: #f1f5f9;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .progress-item .track .fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 1s ease;
+    width: 0;
+  }
+
+  .fill-1 { width: 78%; background: linear-gradient(90deg, #0B4394, #00A3E0); }
+  .fill-2 { width: 92%; background: linear-gradient(90deg, #00A3E0, #4D6E9F); }
+  .fill-3 { width: 65%; background: linear-gradient(90deg, #4D6E9F, #00A3E0); }
+  .fill-4 { width: 45%; background: linear-gradient(90deg, #0B4394, #4D6E9F); }
+  .fill-5 { width: 34%; background: linear-gradient(90deg, #4D6E9F, #0B4394); }
+
+  .progress-item .sub {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-top: 2px;
+  }
+
+  .progress-item .sub .status {
+    font-weight: 500;
+  }
+
+  .progress-item .sub .status.on-track { color: #00A3E0; }
+  .progress-item .sub .status.at-risk { color: #d97706; }
+  .progress-item .sub .status.behind { color: #dc2626; }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="slide-header">
+      <h1>Project Progress Overview</h1>
+      <div class="subtitle">Q4 2024 Initiative Tracking</div>
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-item">
+        <div class="header">
+          <span class="label">CRM Migration</span>
+          <span class="pct">78%</span>
+        </div>
+        <div class="track"><div class="fill fill-1"></div></div>
+        <div class="sub"><span class="status on-track">● On Track</span> • Due: Jan 15, 2025</div>
+      </div>
+
+      <div class="progress-item">
+        <div class="header">
+          <span class="label">Data Center Migration</span>
+          <span class="pct">92%</span>
+        </div>
+        <div class="track"><div class="fill fill-2"></div></div>
+        <div class="sub"><span class="status on-track">● On Track</span> • Due: Dec 20, 2024</div>
+      </div>
+
+      <div class="progress-item">
+        <div class="header">
+          <span class="label">API Gateway v2</span>
+          <span class="pct">65%</span>
+        </div>
+        <div class="track"><div class="fill fill-3"></div></div>
+        <div class="sub"><span class="status at-risk">● At Risk</span> • Due: Feb 1, 2025</div>
+      </div>
+
+      <div class="progress-item">
+        <div class="header">
+          <span class="label">Compliance Audit</span>
+          <span class="pct">45%</span>
+        </div>
+        <div class="track"><div class="fill fill-4"></div></div>
+        <div class="sub"><span class="status at-risk">● At Risk</span> • Due: Mar 1, 2025</div>
+      </div>
+
+      <div class="progress-item">
+        <div class="header">
+          <span class="label">Mobile App Redesign</span>
+          <span class="pct">34%</span>
+        </div>
+        <div class="track"><div class="fill fill-5"></div></div>
+        <div class="sub"><span class="status behind">● Behind</span> • Due: Apr 15, 2025</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

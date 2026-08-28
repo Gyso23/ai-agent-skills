@@ -1,0 +1,594 @@
+---
+name: presentation-generator
+description: AI-powered presentation generation using HTML/CSS-first pipeline with FBC Holdings branding
+version: 2.0.0
+author: FBC Holdings
+tags: [presentation, powerpoint, html-css, slides, business]
+---
+
+# Presentation Generator Skill
+
+> **strength · diversity · service**
+>
+> Build polished, FBC-branded PowerPoint presentations from a structured HTML/CSS-first component library.
+
+## Table of Contents
+
+1. [Overview & Purpose](#overview--purpose)
+2. [When to Use](#when-to-use)
+3. [Prerequisites](#prerequisites)
+4. [Pipeline Workflow](#pipeline-workflow)
+5. [Component Library](#component-library)
+6. [Design System](#design-system)
+7. [Usage Instructions](#usage-instructions)
+8. [QA Checklist](#qa-checklist)
+9. [Examples](#examples)
+10. [File Structure Reference](#file-structure-reference)
+
+---
+
+## Overview & Purpose
+
+This skill turns a business prompt into a professional PowerPoint deck by composing pre-built HTML components, validating them against the FBC design system, and rendering the result into PPTX. The pipeline is **HTML/CSS-first** — slides are authored as structured, brand-compliant HTML, then converted to a presentation format.
+
+### What This Skill Does
+
+- Generates complete slide outlines from a topic, audience, and objective.
+- Selects the right component variation for each slide.
+- Assembles HTML/CSS slides using FBC brand colors, type, and spacing.
+- Validates slides against brand and accessibility rules.
+- Converts the HTML deck into a PowerPoint-compatible output.
+
+### When to Use
+
+- Board, executive, or client-facing FBC presentations.
+- Quarterly reviews, project updates, and strategic plans.
+- Any slide deck that must follow FBC brand identity.
+
+### Key Capabilities
+
+- **Component-driven assembly** — charts, KPI cards, layouts, diagrams, and more.
+- **Brand enforcement** — color, typography, and icon rules are applied automatically.
+- **QA loop** — every slide is checked for consistency before conversion.
+- **Modular architecture** — components are reusable and easy to update.
+
+---
+
+## When to Use
+
+| Scenario | Recommended Approach |
+|----------|--------------------|
+| Executive summary | Use `layouts/executive/` + KPI cards + closing slide. |
+| Data-heavy review | Use `layouts/information/` + bar/line charts + tables. |
+| Market share | Use `charts/donut/` + badges for segment labels. |
+| Project timeline | Use `diagrams/timeline-*.html` + progress components. |
+| Opening or closing | Use `cover/` or `closing/` slides with brand tagline. |
+
+---
+
+## Prerequisites
+
+### Tools Needed
+
+- An HTML/CSS-to-PPTX conversion engine (e.g., Playwright + python-pptx, or a headless Chrome renderer).
+- The `pptx-skill` directory with the `components/`, `templates/`, `icons/`, and `scripts/` folders.
+- A component-aware validator or the QA checklist in this file.
+
+### File Structure
+
+See [File Structure Reference](#file-structure-reference) for the full tree.
+
+### Knowledge Requirements
+
+- Basic HTML and CSS structure.
+- FBC brand color and typography rules.
+- How to embed SVG icons (no emoji in final output).
+
+---
+
+## Pipeline Workflow
+
+1. **Parse the prompt.** Extract topic, audience, key message, slide count, and tone.
+2. **Draft the outline.** Map each slide to a goal (inform, compare, persuade, summarize).
+3. **Select components.** Match each slide goal to the most suitable component variation.
+4. **Assemble HTML/CSS.** Build each slide with the selected component and brand classes.
+5. **First QA pass.** Validate colors, fonts, spacing, icon usage, and accessibility.
+6. **Apply feedback loop.** Fix flagged issues and re-run QA until clean.
+7. **Convert to PPTX.** Render the validated HTML deck to the target format.
+8. **Second QA pass.** Check converted output for layout, readability, and brand consistency.
+9. **Deliver.** Return the PPTX and a brief summary of components used.
+
+### Conversion Approach
+
+- Render each `.html` slide to a fixed-size image or directly map HTML elements to PPTX shapes.
+- Preserve vector quality by using SVG icons and CSS-based charts where possible.
+- Maintain a 16:9 slide canvas (13.333" × 7.5") at 96 dpi equivalent.
+
+---
+
+## Component Library
+
+### Quick Reference: Component Counts
+
+| Category | Variations | Best For |
+|----------|------------|----------|
+| 📊 Charts | 6+ | Data visualization |
+| 📈 KPI Cards | 4+ | Single-number highlights |
+| 🎬 Title Slides | 3+ | Section openers |
+| 🏢 Layouts (Executive) | 4+ | Leadership audiences |
+| 📋 Layouts (Info-Dense) | 4+ | Detailed content |
+| 🔀 Diagrams | 5+ | Processes, timelines, flows |
+| 📍 Progress Components | 3+ | Status and completion |
+| 🏷️ Badges & Tags | 3+ | Categorization and status |
+| 📑 Tables | 3+ | Structured data |
+| 🧭 Navigation | 2+ | Agenda, section markers |
+| ✨ Closing Slides | 2+ | Final message / CTA |
+| 🖼️ Cover/Hero | 3+ | Opening impact |
+| 🎨 Brand Assets | 3+ | Icons, guides, themes |
+
+---
+
+### 📊 Charts
+
+Use for comparing values, showing trends, or displaying part-to-whole relationships. Always pair charts with short labels and FBC brand colors.
+
+#### Bar Charts
+
+| Variation | File | When to Use | Key Feature |
+|-----------|------|-------------|-------------|
+| Horizontal Standard | `components/charts/bar/bar-horizontal-standard.html` | Long category labels or many items | Left-aligned labels, color-coded bars |
+| Vertical Grid | `components/charts/bar/bar-vertical-grid.html` | Time-series or rank comparisons | Grid lines for precise reading |
+| Grouped | `components/charts/bar/bar-grouped.html` | Year-over-year or multi-series | Side-by-side grouped bars |
+| Stacked | `components/charts/bar/bar-stacked.html` | Composition of a total | Segmented, color-ordered bars |
+
+```html
+<!-- Horizontal Bar snippet -->
+<div class="fbc-chart fbc-bar-horizontal">
+  <div class="bar-row">
+    <span class="bar-label">Revenue</span>
+    <div class="bar-track"><div class="bar-fill" style="width:78%"></div></div>
+    <span class="bar-value">78%</span>
+  </div>
+</div>
+```
+
+#### Line Charts
+
+| Variation | File | When to Use | Key Feature |
+|-----------|------|-------------|-------------|
+| Standard | `components/charts/line/line-standard.html` | Trend over months/years | Clean line with points |
+| Multi-Series | `components/charts/line/line-multi-series.html` | Comparing multiple trends | Up to 4 color-coded series |
+| Area | `components/charts/line/line-area.html` | Emphasizing volume over time | Filled area below the line |
+
+```html
+<!-- Line chart snippet -->
+<svg class="fbc-line-chart" viewBox="0 0 600 200">
+  <polyline points="0,150 150,100 300,120 450,60 600,40" class="line-primary"/>
+  <circle cx="600" cy="40" r="4" class="point-primary"/>
+</svg>
+```
+
+#### Donut / Pie Charts
+
+| Variation | File | When to Use | Key Feature |
+|-----------|------|-------------|-------------|
+| Standard | `components/charts/donut/donut-standard.html` | Market share or distribution | Center label with total |
+| Multi-Level | `components/charts/donut/donut-multi-level.html` | Hierarchical data | Two concentric rings |
+| Semi-Circle Gauge | `components/charts/donut/gauge-semi-circle.html` | NPS, completion, or satisfaction | Arc-based progress readout |
+
+```html
+<!-- Donut snippet -->
+<div class="fbc-donut">
+  <svg viewBox="0 0 100 100">
+    <circle class="donut-ring" cx="50" cy="50" r="40"/>
+    <circle class="donut-segment" cx="50" cy="50" r="40" stroke-dasharray="175 251"/>
+  </svg>
+  <span class="donut-label">65%</span>
+</div>
+```
+
+---
+
+### 📈 KPI Cards
+
+Use KPI cards when a single number or metric must stand out on a slide.
+
+| Variation | File | When to Use | Key Feature |
+|-----------|------|-------------|-------------|
+| Standard | `components/cards/kpi/kpi-standard.html` | Single metric with label | Large number, clear label |
+| Trend | `components/cards/kpi/kpi-trend.html` | Metric with up/down change | Direction icon and delta |
+| Comparison | `components/cards/kpi/kpi-comparison.html` | Two values side by side | Two-card mini layout |
+| Icon Top | `components/cards/kpi/kpi-icon-top.html` | When an icon adds meaning | SVG icon above the number |
+
+```html
+<!-- KPI card snippet -->
+<div class="fbc-kpi">
+  <span class="fbc-kpi__label">Total Assets</span>
+  <span class="fbc-kpi__value">$4.2B</span>
+  <span class="fbc-kpi__delta fbc-kpi__delta--up">+12% YoY</span>
+</div>
+```
+
+---
+
+### 🎬 Title Slides
+
+Use to introduce a new section or chapter. Keep typography dominant and supportive.
+
+| Variation | File | When to Use | Key Feature |
+|-----------|------|-------------|-------------|
+| Section Title | `components/cover/section-title-standard.html` | Mid-deck section break | Large heading, minimal body |
+| Chapter Number | `components/cover/section-title-numbered.html` | Numbered modules | Big chapter numeral |
+| Split Title | `components/cover/section-title-split.html` | Two-part headlines | Left/right asymmetric layout |
+
+```html
+<!-- Section title snippet -->
+<section class="fbc-slide fbc-slide--title">
+  <h1 class="fbc-h1">Q3 Performance</h1>
+  <p class="fbc-subtitle">Financial & operational highlights</p>
+</section>
+```
+
+---
+
+### 🏢 Layouts (Executive)
+
+Use for leadership or high-level audiences that need clarity and impact.
+
+| Variation | File | When to Use | Key Feature |
+|-----------|------|-------------|-------------|
+| Two-Column | `components/layouts/executive/exec-two-column.html` | Comparison or summary | Balanced text and visual |
+| Big Number | `components/layouts/executive/exec-big-number.html` | One dominant KPI | Full-bleed metric focus |
+| Quote | `components/layouts/executive/exec-quote.html` | Leadership quotes | Pull-quote styling |
+| Agenda | `components/layouts/executive/exec-agenda.html` | Meeting or presentation plan | Numbered agenda items |
+
+```html
+<!-- Two-column executive snippet -->
+<section class="fbc-slide fbc-slide--executive">
+  <div class="col-left"><h2>Strategic Priority</h2></div>
+  <div class="col-right"><p class="lead">Deepen client relationships across all business lines.</p></div>
+</section>
+```
+
+---
+
+### 📋 Layouts (Info-Dense)
+
+Use when a slide must carry detailed data, multiple points, or complex comparisons.
+
+| Variation | File | When to Use | Key Feature |
+|-----------|------|-------------|-------------|
+| Three-Column | `components/layouts/information/info-three-column.html` | Three related points | Compact equal columns |
+| Grid | `components/layouts/information/info-grid.html` | Multiple small blocks | 2×2 or 3×2 grid |
+| Text-Image | `components/layouts/information/info-text-image.html` | Supporting data with visual | Left text, right image |
+| Process List | `components/layouts/information/info-process-list.html` | Step-by-step breakdown | Numbered or icon list |
+
+```html
+<!-- Info-dense grid snippet -->
+<section class="fbc-slide fbc-slide--grid">
+  <div class="info-grid">
+    <div class="info-card">Point 1</div>
+    <div class="info-card">Point 2</div>
+    <div class="info-card">Point 3</div>
+    <div class="info-card">Point 4</div>
+  </div>
+</section>
+```
+
+---
+
+### 🔀 Diagrams
+
+Use to explain processes, relationships, timelines, or structures.
+
+| Variation | File | When to Use | Key Feature |
+|-----------|------|-------------|-------------|
+| Timeline Horizontal | `components/diagrams/timeline-horizontal.html` | Project or history timeline | Left-to-right milestones |
+| Timeline Vertical | `components/diagrams/timeline-vertical.html` | Sequential process steps | Top-to-bottom flow |
+| Org Chart | `components/diagrams/org-chart-simple.html` | Reporting structure | Hierarchical node tree |
+| Cycle | `components/diagrams/cycle-simple.html` | Recurring or circular process | Four-stage loop |
+| Matrix | `components/diagrams/matrix-2x2.html` | Positioning or prioritization | Quadrant grid |
+
+```html
+<!-- Horizontal timeline snippet -->
+<div class="fbc-timeline fbc-timeline--horizontal">
+  <div class="milestone"><span class="dot"></span><span>Q1 Launch</span></div>
+  <div class="milestone"><span class="dot"></span><span>Q2 Growth</span></div>
+  <div class="milestone"><span class="dot"></span><span>Q3 Scale</span></div>
+</div>
+```
+
+---
+
+### 📍 Progress Components
+
+Use for completion, status, or staged progress.
+
+| Variation | File | When to Use | Key Feature |
+|-----------|------|-------------|-------------|
+| Bar | `components/progress/progress-bar.html` | Single completion value | Percentage fill |
+| Steps | `components/progress/progress-steps.html` | Multi-stage workflow | Active/inactive steps |
+| Milestone | `components/progress/progress-milestone.html` | Key achievement markers | Icon + label per stage |
+
+```html
+<!-- Progress steps snippet -->
+<div class="fbc-progress-steps">
+  <div class="step step--complete">Plan</div>
+  <div class="step step--complete">Build</div>
+  <div class="step step--active">Launch</div>
+</div>
+```
+
+---
+
+### 🏷️ Badges & Tags
+
+Use for status, categories, or highlights without taking up much space.
+
+| Variation | File | When to Use | Key Feature |
+|-----------|------|-------------|-------------|
+| Status Badge | `components/badges/badge-status.html` | On-track, at-risk, complete | Color-coded pill |
+| Tag | `components/badges/tag-category.html` | Categorization labels | Neutral pill |
+| Notification Dot | `components/badges/notification-dot.html` | Inline attention markers | Small colored dot |
+
+```html
+<!-- Status badge snippet -->
+<span class="fbc-badge fbc-badge--success">On Track</span>
+<span class="fbc-badge fbc-badge--warning">At Risk</span>
+```
+
+---
+
+### 📑 Tables
+
+Use for precise structured comparisons.
+
+| Variation | File | When to Use | Key Feature |
+|-----------|------|-------------|-------------|
+| Standard | `components/tables/table-standard.html` | General data | Clean rows and headers |
+| Striped | `components/tables/table-striped.html` | Long tables | Alternating row colors |
+| Compact | `components/tables/table-compact.html` | Tight spaces | Reduced padding |
+
+```html
+<!-- Standard table snippet -->
+<table class="fbc-table">
+  <thead><tr><th>Segment</th><th>Revenue</th><th>YoY</th></tr></thead>
+  <tbody>
+    <tr><td>Commercial</td><td>$1.2B</td><td>+8%</td></tr>
+  </tbody>
+</table>
+```
+
+---
+
+### 🧭 Navigation
+
+Use for agendas, section markers, or slide navigators.
+
+| Variation | File | When to Use | Key Feature |
+|-----------|------|-------------|-------------|
+| Agenda | `components/navigation/agenda.html` | Table of contents | Numbered sections |
+| Section Tabs | `components/navigation/section-tabs.html` | Module progress | Horizontal tabs with active state |
+
+```html
+<!-- Agenda snippet -->
+<div class="fbc-agenda">
+  <div class="agenda-item agenda-item--active">1. Overview</div>
+  <div class="agenda-item">2. Performance</div>
+  <div class="agenda-item">3. Outlook</div>
+</div>
+```
+
+---
+
+### ✨ Closing Slides
+
+Use for final takeaways, calls to action, or thank-you slides.
+
+| Variation | File | When to Use | Key Feature |
+|-----------|------|-------------|-------------|
+| Thank You | `components/closing/closing-thank-you.html` | Standard closing | Tagline and contact block |
+| Call to Action | `components/closing/closing-cta.html` | Next-step requests | Bold CTA headline |
+
+```html
+<!-- Closing CTA snippet -->
+<section class="fbc-slide fbc-slide--closing">
+  <h2 class="fbc-h2">Let's move forward together.</h2>
+  <p class="fbc-tagline">strength · diversity · service</p>
+</section>
+```
+
+---
+
+### 🖼️ Cover / Hero Slides
+
+Use for the opening slide or title card.
+
+| Variation | File | When to Use | Key Feature |
+|-----------|------|-------------|-------------|
+| Standard | `components/cover/cover-standard.html` | Default title slide | Logo, title, subtitle, date |
+| Image Hero | `components/cover/cover-image-hero.html` | Visual-first openings | Large image with overlay |
+| Minimal | `components/cover/cover-minimal.html` | Clean, text-only opening | Brand color bar + type |
+
+```html
+<!-- Cover snippet -->
+<section class="fbc-slide fbc-slide--cover">
+  <div class="fbc-brand-mark"></div>
+  <h1 class="fbc-h1">Annual Review 2026</h1>
+  <p class="fbc-subtitle">FBC Holdings</p>
+</section>
+```
+
+---
+
+### 🎨 Brand Assets
+
+Use to ensure visual and brand consistency across all slides.
+
+| Variation | File | When to Use | Key Feature |
+|-----------|------|-------------|-------------|
+| Icon Library | `icons/icon-library.html` | All SVG icons | Centralized, brand-approved icons |
+| Brand Guide | `references/brand-guide.md` | Brand rules reference | Colors, type, logo rules |
+| Background Theme | `templates/[theme]/background.html` | Slide master / theme | Reusable canvas theme |
+
+```html
+<!-- Icon usage snippet -->
+<svg class="fbc-icon fbc-icon--sm" aria-hidden="true">
+  <use href="icons/icon-library.svg#icon-growth"></use>
+</svg>
+```
+
+> **Pro tip:** Always reference icons from `icons/icon-library.html` and never use emoji in the final presentation output.
+
+---
+
+## Design System
+
+### Color Palette
+
+| Color | Hex | Usage |
+|-------|-----|-------|
+| FBC Blue | `#0B4394` | Primary brand color, headings, key accents |
+| FBC Sky | `#00A3E0` | Secondary accents, highlights, links |
+| FBC Steel | `#4D6E9F` | Supporting blue, charts, secondary data |
+| FBC Light Blue | `#E1F3FD` | Light backgrounds, fills, hover states |
+| FBC Charcoal | `#2D2D2D` | Body text, dark backgrounds, contrast elements |
+| FBC White | `#FFFFFF` | Backgrounds, negative space, dark-on-light text |
+
+### Typography Guidelines
+
+| Element | Size | Weight | Color |
+|---------|------|--------|-------|
+| H1 — Slide title | 36 pt | Bold | `#0B4394` or `#FFFFFF` on dark |
+| H2 — Section | 32 pt | Bold | `#2D2D2D` |
+| H3 — Subsection | 28 pt | Semi-bold | `#2D2D2D` |
+| H4 — Card heading | 22 pt | Semi-bold | `#2D2D2D` |
+| Body | 16 pt | Regular | `#2D2D2D` |
+| Caption / Label | 12 pt | Medium | `#4D6E9F` |
+
+### Spacing System
+
+- Base unit: **8 px / 6 pt**.
+- Slide padding: **48 px** on all sides.
+- Component gaps: **16 px** (small), **32 px** (medium), **48 px** (large).
+- Keep 20% of the slide as whitespace for executive slides; 10% for info-dense slides.
+
+### Icon Usage Rules
+
+- **Never use emoji** in the final output; always use SVG icons.
+- Load icons from `icons/icon-library.html`.
+- Icon size: 16, 24, or 32 px. Match the text size.
+- Use `#0B4394` or `#00A3E0` for icons; white on dark backgrounds.
+
+---
+
+## Usage Instructions
+
+### How to Combine Components
+
+1. Start with a `cover/` slide.
+2. Use `navigation/agenda.html` or an executive layout for the agenda.
+3. Alternate `layouts/`, `charts/`, and `cards/` to keep pacing varied.
+4. Close with a `closing/` slide.
+
+### How to Customize
+
+- Swap theme classes in `templates/[theme]/background.html`.
+- Replace chart data values inline (`style="width:78%"` or SVG `stroke-dasharray`).
+- Update KPI values and labels inside component markup.
+- Change colors only with the [FBC color palette](#color-palette).
+
+### Best Practices
+
+- One key message per slide.
+- Use the tagline `strength · diversity · service` on cover and closing slides.
+- Limit charts to one main idea each.
+- Use `table-compact.html` for dense financial tables.
+- Validate every slide with the [QA Checklist](#qa-checklist).
+
+---
+
+## QA Checklist
+
+### What to Validate
+
+- [ ] All colors match the FBC palette.
+- [ ] No emoji used in any slide body.
+- [ ] All icons are SVG and sourced from `icons/icon-library.html`.
+- [ ] Typography follows the [type scale](#typography-guidelines).
+- [ ] Slide content fits inside 48 px safe padding.
+- [ ] Chart numbers are readable and labels are not truncated.
+- [ ] Brand tagline appears on cover and closing slides.
+- [ ] File paths in the skill match the file structure.
+
+### Common Issues and Fixes
+
+| Issue | Cause | Fix |
+|-------|-------|-----|
+| Text overflows slide | Too much content or large type | Use `info-grid.html` or split into two slides. |
+| Chart colors look off | Non-brand hex codes | Replace with palette hex codes. |
+| Missing icons | Emoji used instead of SVG | Swap with `<svg><use .../></svg>`. |
+| Low contrast | Light text on light background | Use `#2D2D2D` on `#FFFFFF` or vice versa. |
+| Misaligned grids | Inconsistent spacing | Snap to the 8 pt spacing base unit. |
+
+---
+
+## Examples
+
+### Sample Prompts
+
+1. **Q3 board review:**
+   > "Create a 10-slide board review of FBC Q3 performance with a cover, agenda, 3 KPI cards, a revenue bar chart, a strategic timeline, and a closing CTA."
+
+2. **Product launch:**
+   > "Generate a 7-slide executive deck for a new FBC product launch using a hero cover, big-number KPI layout, process diagram, and thank-you closing."
+
+3. **Annual financial summary:**
+   > "Build a 12-slide annual summary with a donut market-share chart, striped financial table, executive two-column layouts, and the FBC tagline on the closing."
+
+### Expected Outputs
+
+| Prompt | Component Selection | Slide Count |
+|--------|--------------------|-------------|
+| Q3 board review | `cover-standard`, `agenda`, `kpi-*`, `bar-horizontal-standard`, `timeline-horizontal`, `closing-cta` | 10 |
+| Product launch | `cover-image-hero`, `exec-big-number`, `progress-steps`, `closing-thank-you` | 7 |
+| Annual summary | `cover-standard`, `donut-standard`, `table-striped`, `exec-two-column`, `closing-cta` | 12 |
+
+---
+
+## File Structure Reference
+
+```text
+pptx-skill/
+├── SKILL.md (this file)
+├── references/
+│   ├── design-system.md
+│   ├── typography.md
+│   ├── color-system.md
+│   └── qa-rules.md
+├── components/
+│   ├── charts/
+│   │   ├── bar/
+│   │   ├── line/
+│   │   └── donut/
+│   ├── cards/
+│   │   └── kpi/
+│   ├── layouts/
+│   │   ├── executive/
+│   │   └── information/
+│   ├── diagrams/
+│   ├── progress/
+│   ├── badges/
+│   ├── tables/
+│   ├── navigation/
+│   ├── closing/
+│   └── cover/
+├── templates/
+│   └── [theme folders]
+├── icons/
+│   └── icon-library.html
+└── scripts/
+    └── [helper scripts]
+```
+
+> **Note:** The component library expects files to live at the paths above. If a component is missing, create it using the naming convention `component-type-variation.html` and the FBC design system in this document.

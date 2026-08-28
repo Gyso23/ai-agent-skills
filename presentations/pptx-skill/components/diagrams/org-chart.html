@@ -1,0 +1,210 @@
+<!-- components/diagrams/org-chart.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 40px 50px;
+    background: #ffffff;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-header {
+    margin-bottom: 16px;
+  }
+
+  .slide-header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #2D2D2D;
+    letter-spacing: -0.5px;
+  }
+
+  .slide-header .subtitle {
+    font-size: 15px;
+    color: #6b7280;
+  }
+
+  .org-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .org-row {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .org-row.connector {
+    padding: 4px 0;
+  }
+
+  .org-row.connector .line {
+    width: 2px;
+    height: 16px;
+    background: #d1d5db;
+  }
+
+  .org-node {
+    padding: 10px 20px;
+    background: #f8fafc;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    text-align: center;
+    min-width: 120px;
+  }
+
+  .org-node .name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2D2D2D;
+  }
+
+  .org-node .title {
+    font-size: 11px;
+    color: #6b7280;
+  }
+
+  .org-node.ceo {
+    background: #00A3E0;
+    border-color: #00A3E0;
+  }
+
+  .org-node.ceo .name { color: #ffffff; }
+  .org-node.ceo .title { color: #E1F3FD; }
+
+  .org-node.vp {
+    background: #0B4394;
+    border-color: #0B4394;
+  }
+
+  .org-node.vp .name { color: #ffffff; }
+  .org-node.vp .title { color: #E1F3FD; }
+
+  .org-node.manager {
+    background: #4D6E9F;
+    border-color: #4D6E9F;
+  }
+
+  .org-node.manager .name { color: #ffffff; }
+  .org-node.manager .title { color: #E1F3FD; }
+
+  .org-node.director {
+    background: #f1f5f9;
+    border-color: #d1d5db;
+  }
+
+  .org-connector-h {
+    display: flex;
+    gap: 0;
+    justify-content: center;
+    padding: 0 20px;
+  }
+
+  .org-connector-h .line {
+    flex: 1;
+    height: 2px;
+    background: #d1d5db;
+  }
+
+  .org-connector-v {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .org-connector-v .line {
+    width: 2px;
+    height: 20px;
+    background: #d1d5db;
+  }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="slide-header">
+      <h1>Organizational Structure</h1>
+      <div class="subtitle">FBC Holdings Leadership Team</div>
+    </div>
+
+    <div class="org-container">
+      <!-- CEO -->
+      <div class="org-node ceo">
+        <div class="name">Sarah Chen</div>
+        <div class="title">Chief Executive Officer</div>
+      </div>
+
+      <!-- Connector -->
+      <div class="org-connector-v">
+        <div class="line"></div>
+      </div>
+
+      <!-- VP Row -->
+      <div class="org-row">
+        <div class="org-node vp">
+          <div class="name">Michael Torres</div>
+          <div class="title">VP Engineering</div>
+        </div>
+        <div class="org-node vp">
+          <div class="name">Jennifer Park</div>
+          <div class="title">VP Product</div>
+        </div>
+        <div class="org-node vp">
+          <div class="name">David Kim</div>
+          <div class="title">VP Sales</div>
+        </div>
+        <div class="org-node vp">
+          <div class="name">Lisa Wong</div>
+          <div class="title">VP Marketing</div>
+        </div>
+      </div>
+
+      <!-- Connectors -->
+      <div class="org-row connector">
+        <div class="line"></div>
+        <div style="width:20px;"></div>
+        <div class="line"></div>
+        <div style="width:20px;"></div>
+        <div class="line"></div>
+        <div style="width:20px;"></div>
+        <div class="line"></div>
+      </div>
+
+      <!-- Manager Row -->
+      <div class="org-row">
+        <div class="org-node manager">
+          <div class="name">James Lee</div>
+          <div class="title">Eng Manager</div>
+        </div>
+        <div class="org-node manager">
+          <div class="name">Priya Patel</div>
+          <div class="title">Product Lead</div>
+        </div>
+        <div class="org-node manager">
+          <div class="name">Alex Rivera</div>
+          <div class="title">Sales Director</div>
+        </div>
+        <div class="org-node manager">
+          <div class="name">Emma Chen</div>
+          <div class="title">Marketing Lead</div>
+        </div>
+        <div class="org-node manager">
+          <div class="name">Ryan Smith</div>
+          <div class="title">Data Manager</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

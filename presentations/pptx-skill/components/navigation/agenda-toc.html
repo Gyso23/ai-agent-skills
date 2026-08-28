@@ -1,0 +1,209 @@
+<!-- components/navigation/agenda-toc.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 50px 60px;
+    background: #ffffff;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-header {
+    margin-bottom: 30px;
+  }
+
+  .slide-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2D2D2D;
+    letter-spacing: -0.5px;
+  }
+
+  .slide-header .subtitle {
+    font-size: 17px;
+    color: #6b7280;
+  }
+
+  .slide-header .meta {
+    font-size: 13px;
+    color: #9ca3af;
+    margin-top: 4px;
+  }
+
+  .toc-container {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 40px;
+    align-content: center;
+  }
+
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid #f1f5f9;
+    background: #fafbfc;
+    transition: all 0.2s;
+  }
+
+  .toc-item:hover {
+    border-color: #00A3E0;
+    background: #e1f3fd;
+  }
+
+  .toc-item .number {
+    font-size: 24px;
+    font-weight: 700;
+    color: #00A3E0;
+    min-width: 40px;
+    text-align: center;
+    font-feature-settings: "tnum";
+  }
+
+  .toc-item .content .title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2D2D2D;
+  }
+
+  .toc-item .content .desc {
+    font-size: 13px;
+    color: #6b7280;
+  }
+
+  .toc-item .content .time {
+    font-size: 11px;
+    color: #9ca3af;
+    font-weight: 500;
+  }
+
+  .toc-item .status {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 12px;
+    border-radius: 12px;
+  }
+
+  .toc-item .status.current {
+    background: #00A3E0;
+    color: #ffffff;
+  }
+
+  .toc-item .status.completed {
+    background: #d1fae5;
+    color: #059669;
+  }
+
+  .toc-item .status.upcoming {
+    background: #f1f5f9;
+    color: #9ca3af;
+  }
+
+  .toc-footer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #9ca3af;
+  }
+
+  .toc-footer .total-time {
+    font-weight: 500;
+    color: #6b7280;
+  }
+
+  .toc-footer .total-time strong {
+    color: #2D2D2D;
+  }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="slide-header">
+      <h1>Agenda</h1>
+      <div class="subtitle">Q4 2024 Performance Review</div>
+      <div class="meta">December 16, 2024 • 9:00 AM – 11:30 AM</div>
+    </div>
+
+    <div class="toc-container">
+      <div class="toc-item">
+        <span class="number">01</span>
+        <div class="content">
+          <div class="title">Executive Summary</div>
+          <div class="desc">Key highlights &amp; strategic overview</div>
+          <div class="time">⏱ 15 min</div>
+        </div>
+        <span class="status completed">✓ Done</span>
+      </div>
+
+      <div class="toc-item">
+        <span class="number">02</span>
+        <div class="content">
+          <div class="title">Q4 Performance Metrics</div>
+          <div class="desc">Revenue, growth, and market share</div>
+          <div class="time">⏱ 20 min</div>
+        </div>
+        <span class="status current">● Now</span>
+      </div>
+
+      <div class="toc-item">
+        <span class="number">03</span>
+        <div class="content">
+          <div class="title">Customer Success</div>
+          <div class="desc">NPS, retention, and satisfaction</div>
+          <div class="time">⏱ 15 min</div>
+        </div>
+        <span class="status upcoming">Upcoming</span>
+      </div>
+
+      <div class="toc-item">
+        <span class="number">04</span>
+        <div class="content">
+          <div class="title">Product Roadmap</div>
+          <div class="desc">Q1 2025 priorities &amp; innovations</div>
+          <div class="time">⏱ 20 min</div>
+        </div>
+        <span class="status upcoming">Upcoming</span>
+      </div>
+
+      <div class="toc-item">
+        <span class="number">05</span>
+        <div class="content">
+          <div class="title">Financial Review</div>
+          <div class="desc">Budget, forecasting, and investments</div>
+          <div class="time">⏱ 15 min</div>
+        </div>
+        <span class="status upcoming">Upcoming</span>
+      </div>
+
+      <div class="toc-item">
+        <span class="number">06</span>
+        <div class="content">
+          <div class="title">Strategic Priorities</div>
+          <div class="desc">2025 vision and key initiatives</div>
+          <div class="time">⏱ 15 min</div>
+        </div>
+        <span class="status upcoming">Upcoming</span>
+      </div>
+    </div>
+
+    <div class="toc-footer">
+      <span class="total-time">Total time: <strong>100 min</strong> • 6 sections</span>
+      <span>Q&amp;A at the end</span>
+    </div>
+  </div>
+</body>
+</html>

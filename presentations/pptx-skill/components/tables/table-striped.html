@@ -1,0 +1,212 @@
+<!-- components/tables/table-striped.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 45px 55px;
+    background: #ffffff;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-header {
+    margin-bottom: 20px;
+  }
+
+  .slide-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2D2D2D;
+    letter-spacing: -0.5px;
+  }
+
+  .slide-header .subtitle {
+    font-size: 16px;
+    color: #6b7280;
+  }
+
+  .table-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .table-scroll {
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    overflow: hidden;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .data-table thead {
+    background: #0B4394;
+  }
+
+  .data-table th {
+    padding: 14px 20px;
+    text-align: left;
+    font-weight: 600;
+    color: #ffffff;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .data-table td {
+    padding: 12px 20px;
+    color: #2D2D2D;
+  }
+
+  .data-table tbody tr:nth-child(odd) {
+    background: #f8fafc;
+  }
+
+  .data-table tbody tr:nth-child(even) {
+    background: #ffffff;
+  }
+
+  .data-table tbody tr:hover {
+    background: #e1f3fd;
+  }
+
+  .data-table .positive { color: #059669; font-weight: 600; }
+  .data-table .negative { color: #dc2626; font-weight: 600; }
+  .data-table .highlight-row { background: #e1f3fd !important; }
+  .data-table .highlight-row td { font-weight: 600; }
+
+  .status-badge {
+    display: inline-block;
+    padding: 2px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .status-badge.green { background: #d1fae5; color: #059669; }
+  .status-badge.blue { background: #dbeafe; color: #2563eb; }
+  .status-badge.yellow { background: #fef3c7; color: #d97706; }
+  .status-badge.red { background: #fee2e2; color: #dc2626; }
+
+  .table-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #9ca3af;
+    padding: 8px 4px 0 4px;
+  }
+
+  .progress-mini {
+    display: inline-block;
+    width: 60px;
+    height: 4px;
+    background: #f1f5f9;
+    border-radius: 4px;
+    overflow: hidden;
+    vertical-align: middle;
+    margin-left: 6px;
+  }
+
+  .progress-mini .fill {
+    height: 100%;
+    border-radius: 4px;
+  }
+
+  .progress-mini .fill.green { background: #059669; }
+  .progress-mini .fill.blue { background: #2563eb; }
+  .progress-mini .fill.yellow { background: #d97706; }
+  .progress-mini .fill.red { background: #dc2626; }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="slide-header">
+      <h1>Project Status Dashboard</h1>
+      <div class="subtitle">Active initiatives • Q4 2024</div>
+    </div>
+
+    <div class="table-wrapper">
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Project</th>
+              <th>Owner</th>
+              <th>Progress</th>
+              <th>Status</th>
+              <th>Due Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>CRM Migration</strong></td>
+              <td>Sarah Chen</td>
+              <td>
+                78%
+                <span class="progress-mini"><span class="fill green" style="width:78%;"></span></span>
+              </td>
+              <td><span class="status-badge green">On Track</span></td>
+              <td>Jan 15, 2025</td>
+            </tr>
+            <tr>
+              <td><strong>Data Center Migration</strong></td>
+              <td>Mike Rivera</td>
+              <td>
+                92%
+                <span class="progress-mini"><span class="fill green" style="width:92%;"></span></span>
+              </td>
+              <td><span class="status-badge green">On Track</span></td>
+              <td>Dec 20, 2024</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>API Gateway v2</strong></td>
+              <td>James Park</td>
+              <td>
+                65%
+                <span class="progress-mini"><span class="fill yellow" style="width:65%;"></span></span>
+              </td>
+              <td><span class="status-badge yellow">At Risk</span></td>
+              <td>Feb 1, 2025</td>
+            </tr>
+            <tr>
+              <td><strong>Compliance Audit</strong></td>
+              <td>Lisa Wong</td>
+              <td>
+                45%
+                <span class="progress-mini"><span class="fill yellow" style="width:45%;"></span></span>
+              </td>
+              <td><span class="status-badge yellow">At Risk</span></td>
+              <td>Mar 1, 2025</td>
+            </tr>
+            <tr>
+              <td><strong>Mobile App Redesign</strong></td>
+              <td>Emma Chen</td>
+              <td>
+                34%
+                <span class="progress-mini"><span class="fill red" style="width:34%;"></span></span>
+              </td>
+              <td><span class="status-badge red">Behind</span></td>
+              <td>Apr 15, 2025</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <span><span class="count">5 projects</span> • 2 at risk • 1 behind</span>
+        <span>Last updated: Dec 16, 2024</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

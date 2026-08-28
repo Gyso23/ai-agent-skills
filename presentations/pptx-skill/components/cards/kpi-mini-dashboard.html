@@ -1,0 +1,122 @@
+<!-- components/cards/kpi-mini-dashboard.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 60px 80px;
+    background: #ffffff;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-header {
+    margin-bottom: 30px;
+  }
+
+  .slide-title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0 0 4px 0;
+  }
+
+  .slide-subtitle {
+    font-size: 16px;
+    color: #6b7280;
+    margin: 0;
+  }
+
+  .kpi-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+    align-content: center;
+  }
+
+  .kpi-card {
+    background: #f9fafb;
+    border-radius: 12px;
+    padding: 20px 18px;
+    border: 1px solid #f3f4f6;
+    text-align: center;
+  }
+
+  .kpi-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
+  }
+
+  .kpi-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.5px;
+  }
+
+  .kpi-change {
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  .kpi-change.positive { color: #10b981; }
+  .kpi-change.negative { color: #ef4444; }
+  .kpi-change.neutral { color: #6b7280; }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="slide-header">
+      <h1 class="slide-title">Real-Time Dashboard</h1>
+      <p class="slide-subtitle">Live metrics • Updated every 5 minutes</p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Revenue</div>
+        <div class="kpi-value">$2.4M</div>
+        <div class="kpi-change positive">↑ 12%</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Users</div>
+        <div class="kpi-value">18.4K</div>
+        <div class="kpi-change positive">↑ 8%</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Conversion</div>
+        <div class="kpi-value">3.2%</div>
+        <div class="kpi-change positive">↑ 0.4%</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Churn</div>
+        <div class="kpi-value">2.1%</div>
+        <div class="kpi-change negative">↓ 0.3%</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">CTR</div>
+        <div class="kpi-value">4.8%</div>
+        <div class="kpi-change neutral">— 0.0%</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">CAC</div>
+        <div class="kpi-value">$284</div>
+        <div class="kpi-change negative">↓ 5%</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

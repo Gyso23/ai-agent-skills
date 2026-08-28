@@ -1,0 +1,252 @@
+<!-- components/tables/table-interactive.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 45px 55px;
+    background: #ffffff;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-header {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .slide-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2D2D2D;
+    letter-spacing: -0.5px;
+  }
+
+  .slide-header .subtitle {
+    font-size: 16px;
+    color: #6b7280;
+  }
+
+  .table-controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 13px;
+    color: #6b7280;
+  }
+
+  .table-controls .filter-btn {
+    padding: 6px 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background: #ffffff;
+    font-size: 12px;
+    font-weight: 500;
+    color: #6b7280;
+    cursor: default;
+  }
+
+  .table-controls .filter-btn.active {
+    background: #00A3E0;
+    color: #ffffff;
+    border-color: #00A3E0;
+  }
+
+  .table-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .table-scroll {
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    overflow: hidden;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .data-table thead {
+    background: #f8fafc;
+    border-bottom: 2px solid #e5e7eb;
+  }
+
+  .data-table th {
+    padding: 14px 20px;
+    text-align: left;
+    font-weight: 600;
+    color: #6b7280;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: default;
+  }
+
+  .data-table th .sort-icon {
+    display: inline-block;
+    margin-left: 4px;
+    color: #d1d5db;
+  }
+
+  .data-table td {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #2D2D2D;
+  }
+
+  .data-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .data-table tbody tr:hover {
+    background: #f8fafc;
+  }
+
+  .data-table .rank {
+    font-weight: 700;
+    color: #00A3E0;
+  }
+
+  .data-table .rank-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .data-table .rank-badge.gold { background: #fef3c7; color: #d97706; }
+  .data-table .rank-badge.silver { background: #f1f5f9; color: #6b7280; }
+  .data-table .rank-badge.bronze { background: #fce4ec; color: #dc2626; }
+
+  .table-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #9ca3af;
+    padding: 8px 4px 0 4px;
+  }
+
+  .table-footer .pagination {
+    display: flex;
+    gap: 6px;
+  }
+
+  .table-footer .pagination .page {
+    padding: 2px 10px;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #6b7280;
+    cursor: default;
+  }
+
+  .table-footer .pagination .page.active {
+    background: #00A3E0;
+    color: #ffffff;
+    border-color: #00A3E0;
+  }
+
+  .trend-up { color: #059669; font-weight: 600; }
+  .trend-down { color: #dc2626; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="slide-header">
+      <div>
+        <h1>Employee Performance Dashboard</h1>
+        <div class="subtitle">Q4 2024 • Top performers</div>
+      </div>
+      <div class="table-controls">
+        <span>Filter:</span>
+        <span class="filter-btn active">All</span>
+        <span class="filter-btn">Sales</span>
+        <span class="filter-btn">Engineering</span>
+        <span class="filter-btn">Marketing</span>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name <span class="sort-icon">↕</span></th>
+              <th>Department</th>
+              <th>Revenue <span class="sort-icon">↕</span></th>
+              <th>Growth <span class="sort-icon">↕</span></th>
+              <th>Rating</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="rank">1</span></td>
+              <td><strong>Sarah Chen</strong></td>
+              <td>Sales</td>
+              <td>$2.4M</td>
+              <td class="trend-up">↑ 34%</td>
+              <td><span class="rank-badge gold">Top</span></td>
+            </tr>
+            <tr>
+              <td><span class="rank">2</span></td>
+              <td><strong>James Park</strong></td>
+              <td>Engineering</td>
+              <td>$1.8M</td>
+              <td class="trend-up">↑ 28%</td>
+              <td><span class="rank-badge silver">High</span></td>
+            </tr>
+            <tr>
+              <td><span class="rank">3</span></td>
+              <td><strong>Lisa Wong</strong></td>
+              <td>Marketing</td>
+              <td>$1.2M</td>
+              <td class="trend-up">↑ 22%</td>
+              <td><span class="rank-badge silver">High</span></td>
+            </tr>
+            <tr>
+              <td><span class="rank">4</span></td>
+              <td><strong>Mike Rivera</strong></td>
+              <td>Sales</td>
+              <td>$980K</td>
+              <td class="trend-up">↑ 16%</td>
+              <td><span class="rank-badge bronze">Rising</span></td>
+            </tr>
+            <tr>
+              <td><span class="rank">5</span></td>
+              <td><strong>Emma Chen</strong></td>
+              <td>Engineering</td>
+              <td>$760K</td>
+              <td class="trend-up">↑ 12%</td>
+              <td><span class="rank-badge bronze">Rising</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <span>Showing <span class="count">5</span> of 42 employees</span>
+        <div class="pagination">
+          <span class="page active">1</span>
+          <span class="page">2</span>
+          <span class="page">3</span>
+          <span class="page">…</span>
+          <span class="page">9</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

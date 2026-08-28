@@ -1,0 +1,139 @@
+<!-- components/cards/kpi-dark-executive.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 60px 80px;
+    background: #0a0f1e;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-header {
+    margin-bottom: 40px;
+    border-bottom: 1px solid #1e293b;
+    padding-bottom: 20px;
+  }
+
+  .slide-title {
+    font-size: 30px;
+    font-weight: 300;
+    color: #f1f5f9;
+    margin: 0 0 4px 0;
+    letter-spacing: 1px;
+  }
+
+  .slide-title strong {
+    font-weight: 700;
+    color: #facc15;
+  }
+
+  .slide-subtitle {
+    font-size: 16px;
+    color: #64748b;
+    margin: 0;
+  }
+
+  .kpi-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    align-content: center;
+  }
+
+  .kpi-card {
+    background: #0f172a;
+    border-radius: 12px;
+    padding: 28px 26px;
+    border: 1px solid #1e293b;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+  }
+
+  .kpi-card.accent-blue::before { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+  .kpi-card.accent-purple::before { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+  .kpi-card.accent-green::before { background: linear-gradient(90deg, #10b981, #34d399); }
+  .kpi-card.accent-gold::before { background: linear-gradient(90deg, #facc15, #fbbf24); }
+
+  .kpi-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+  }
+
+  .kpi-value {
+    font-size: 42px;
+    font-weight: 700;
+    color: #f8fafc;
+    letter-spacing: -1.5px;
+    margin-bottom: 8px;
+  }
+
+  .kpi-change {
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .kpi-change.positive { color: #34d399; }
+  .kpi-change.negative { color: #f87171; }
+  .kpi-change .period {
+    color: #64748b;
+    font-weight: 400;
+  }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="slide-header">
+      <h1 class="slide-title"><strong>Executive</strong> Briefing</h1>
+      <p class="slide-subtitle">Q4 2024 • Strategic performance indicators</p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card accent-blue">
+        <div class="kpi-label">Revenue (TTM)</div>
+        <div class="kpi-value">$172M</div>
+        <div class="kpi-change positive">↑ 28.4% <span class="period">vs PY</span></div>
+      </div>
+
+      <div class="kpi-card accent-purple">
+        <div class="kpi-label">EBITDA</div>
+        <div class="kpi-value">$58.5M</div>
+        <div class="kpi-change positive">↑ 34% <span class="period">vs PY</span></div>
+      </div>
+
+      <div class="kpi-card accent-green">
+        <div class="kpi-label">Net Income</div>
+        <div class="kpi-value">$32.4M</div>
+        <div class="kpi-change positive">↑ 41% <span class="period">vs PY</span></div>
+      </div>
+
+      <div class="kpi-card accent-gold">
+        <div class="kpi-label">FCF</div>
+        <div class="kpi-value">$26.8M</div>
+        <div class="kpi-change positive">↑ 52% <span class="period">vs PY</span></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

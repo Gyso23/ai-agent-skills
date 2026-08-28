@@ -1,0 +1,235 @@
+<!-- components/badges/status-badges.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 50px 60px;
+    background: #ffffff;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-header {
+    margin-bottom: 30px;
+  }
+
+  .slide-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2D2D2D;
+    letter-spacing: -0.5px;
+  }
+
+  .slide-header .subtitle {
+    font-size: 16px;
+    color: #6b7280;
+  }
+
+  .badge-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 30px;
+  }
+
+  .badge-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .badge-section .section-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 6px;
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+  }
+
+  .badge .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .badge .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  .badge .icon svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2.5;
+  }
+
+  /* Status Colors */
+  .badge-success { background: #d1fae5; color: #059669; }
+  .badge-success .dot { background: #059669; }
+  
+  .badge-info { background: #dbeafe; color: #2563eb; }
+  .badge-info .dot { background: #2563eb; }
+  
+  .badge-warning { background: #fef3c7; color: #d97706; }
+  .badge-warning .dot { background: #d97706; }
+  
+  .badge-danger { background: #fee2e2; color: #dc2626; }
+  .badge-danger .dot { background: #dc2626; }
+  
+  .badge-neutral { background: #f1f5f9; color: #6b7280; }
+  .badge-neutral .dot { background: #6b7280; }
+  
+  .badge-cyan { background: #e1f3fd; color: #00A3E0; }
+  .badge-cyan .dot { background: #00A3E0; }
+  
+  .badge-navy { background: #d1dce8; color: #0B4394; }
+  .badge-navy .dot { background: #0B4394; }
+  
+  .badge-steel { background: #dce3ed; color: #4D6E9F; }
+  .badge-steel .dot { background: #4D6E9F; }
+
+  /* Size Variations */
+  .badge-sm { font-size: 11px; padding: 2px 10px; }
+  .badge-lg { font-size: 15px; padding: 6px 20px; }
+
+  /* Pill Variations */
+  .badge-pill { border-radius: 4px; }
+  .badge-outline { background: transparent; border: 1.5px solid; }
+  .badge-outline.badge-success { border-color: #059669; color: #059669; }
+  .badge-outline.badge-info { border-color: #2563eb; color: #2563eb; }
+  .badge-outline.badge-warning { border-color: #d97706; color: #d97706; }
+  .badge-outline.badge-danger { border-color: #dc2626; color: #dc2626; }
+  .badge-outline.badge-neutral { border-color: #6b7280; color: #6b7280; }
+  .badge-outline.badge-cyan { border-color: #00A3E0; color: #00A3E0; }
+
+  .usage-note {
+    font-size: 13px;
+    color: #6b7280;
+    padding: 16px 20px;
+    background: #f8fafc;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    margin-top: 10px;
+  }
+
+  .usage-note code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #00A3E0;
+    background: #e1f3fd;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="slide-header">
+      <h1>Badge &amp; Tag System</h1>
+      <div class="subtitle">Status indicators and labels</div>
+    </div>
+
+    <div class="badge-container">
+      <div class="badge-section">
+        <div class="section-label">Status Badges</div>
+        <div class="badge-row">
+          <span class="badge badge-success"><span class="dot"></span> Active</span>
+          <span class="badge badge-info"><span class="dot"></span> In Progress</span>
+          <span class="badge badge-warning"><span class="dot"></span> Pending</span>
+          <span class="badge badge-danger"><span class="dot"></span> Blocked</span>
+          <span class="badge badge-neutral"><span class="dot"></span> On Hold</span>
+          <span class="badge badge-cyan"><span class="dot"></span> New</span>
+          <span class="badge badge-navy"><span class="dot"></span> Approved</span>
+          <span class="badge badge-steel"><span class="dot"></span> Review</span>
+        </div>
+      </div>
+
+      <div class="badge-section">
+        <div class="section-label">Size Variations</div>
+        <div class="badge-row">
+          <span class="badge badge-sm badge-success">Small</span>
+          <span class="badge badge-info">Default</span>
+          <span class="badge badge-lg badge-warning">Large</span>
+        </div>
+      </div>
+
+      <div class="badge-section">
+        <div class="section-label">Style Variations</div>
+        <div class="badge-row">
+          <span class="badge badge-success">Solid</span>
+          <span class="badge badge-outline badge-success">Outline</span>
+          <span class="badge badge-pill badge-info">Pill</span>
+          <span class="badge badge-outline badge-info badge-pill">Outline Pill</span>
+        </div>
+      </div>
+
+      <div class="badge-section">
+        <div class="section-label">With Icons</div>
+        <div class="badge-row">
+          <span class="badge badge-success">
+            <span class="icon">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            Completed
+          </span>
+          <span class="badge badge-warning">
+            <span class="icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            </span>
+            Review
+          </span>
+          <span class="badge badge-danger">
+            <span class="icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            </span>
+            Critical
+          </span>
+          <span class="badge badge-info">
+            <span class="icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            </span>
+            Info
+          </span>
+        </div>
+      </div>
+
+      <div class="usage-note">
+        💡 Use <code>.badge-success</code> for positive status, <code>.badge-danger</code> for critical issues,
+        <code>.badge-warning</code> for attention needed, and <code>.badge-info</code> for informational labels.
+      </div>
+    </div>
+  </div>
+</body>
+</html>

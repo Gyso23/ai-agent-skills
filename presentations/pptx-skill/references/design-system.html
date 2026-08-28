@@ -1,0 +1,1858 @@
+<!-- references/design-system.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #f5f5f0;
+    padding: 40px;
+  }
+
+  .page-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 48px 56px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border: 1px solid #e8e8e0;
+  }
+
+  .header {
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid #f0f0ea;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .header-left h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2D2D2D;
+    letter-spacing: -0.5px;
+  }
+
+  .header-left h1 span {
+    color: #00A3E0;
+  }
+
+  .header-left .subtitle {
+    font-size: 16px;
+    color: #6b7280;
+    font-weight: 400;
+    margin-top: 4px;
+  }
+
+  .header-right {
+    text-align: right;
+  }
+
+  .header-right .version {
+    font-size: 13px;
+    color: #9ca3af;
+    font-weight: 500;
+    background: #f1f5f9;
+    padding: 4px 16px;
+    border-radius: 20px;
+  }
+
+  .header-right .tagline {
+    font-size: 13px;
+    color: #4D6E9F;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .header-right .tagline strong {
+    color: #2D2D2D;
+  }
+
+  .header-right .tagline .dot {
+    color: #00A3E0;
+    margin: 0 4px;
+  }
+
+  .section {
+    margin-bottom: 40px;
+  }
+
+  .section-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #2D2D2D;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0ea;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-title .badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 12px;
+    border-radius: 12px;
+    background: #e1f3fd;
+    color: #0B4394;
+  }
+
+  .section-title .badge.cyan { background: #e1f3fd; color: #0B4394; }
+  .section-title .badge.navy { background: #0B4394; color: #ffffff; }
+  .section-title .badge.steel { background: #4D6E9F; color: #ffffff; }
+  .section-title .badge.ice { background: #E1F3FD; color: #0B4394; }
+  .section-title .badge.charcoal { background: #2D2D2D; color: #ffffff; }
+  .section-title .badge.green { background: #d1fae5; color: #059669; }
+  .section-title .badge.red { background: #fee2e2; color: #dc2626; }
+  .section-title .badge.yellow { background: #fef3c7; color: #d97706; }
+
+  .section-desc {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  /* ======================================== */
+  /* COLOR PALETTE */
+  /* ======================================== */
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .color-card {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    transition: transform 0.2s;
+  }
+
+  .color-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  }
+
+  .color-swatch {
+    height: 72px;
+    position: relative;
+  }
+
+  .color-swatch .hex-label {
+    position: absolute;
+    bottom: 8px;
+    right: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(255,255,255,0.9);
+    padding: 2px 10px;
+    border-radius: 4px;
+    backdrop-filter: blur(4px);
+  }
+
+  .color-swatch .hex-label.dark { color: #2D2D2D; }
+  .color-swatch .hex-label.light { color: #ffffff; background: rgba(0,0,0,0.4); }
+
+  .color-info {
+    padding: 12px 16px 14px 16px;
+  }
+
+  .color-info .name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2D2D2D;
+  }
+
+  .color-info .role {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 2px;
+  }
+
+  .color-info .css-var {
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: #9ca3af;
+    background: #f1f5f9;
+    padding: 1px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-top: 4px;
+  }
+
+  .swatch-navy { background: #0B4394; }
+  .swatch-cyan { background: #00A3E0; }
+  .swatch-steel { background: #4D6E9F; }
+  .swatch-ice { background: #E1F3FD; }
+  .swatch-charcoal { background: #2D2D2D; }
+  .swatch-white { background: #FFFFFF; border: 1px solid #e5e7eb; }
+  .swatch-cream { background: #F5F5F0; border: 1px solid #e5e7eb; }
+  .swatch-success { background: #059669; }
+  .swatch-error { background: #dc2626; }
+  .swatch-warning { background: #d97706; }
+  .swatch-info { background: #2563eb; }
+
+  /* ======================================== */
+  /* GRID SYSTEM */
+  /* ======================================== */
+  .grid-demo {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 12px;
+    background: #fafbfc;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+  }
+
+  .grid-col {
+    background: #e1f3fd;
+    border-radius: 6px;
+    padding: 12px 8px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 500;
+    color: #0B4394;
+    border: 1px solid rgba(0,163,224,0.2);
+  }
+
+  .grid-col.dark {
+    background: #0B4394;
+    color: #ffffff;
+    border-color: #0B4394;
+  }
+
+  .grid-col.cyan {
+    background: #00A3E0;
+    color: #ffffff;
+    border-color: #00A3E0;
+  }
+
+  .grid-col.steel {
+    background: #4D6E9F;
+    color: #ffffff;
+    border-color: #4D6E9F;
+  }
+
+  /* ======================================== */
+  /* SPACING SCALE */
+  /* ======================================== */
+  .spacing-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 12px;
+  }
+
+  .spacing-item {
+    text-align: center;
+    padding: 12px 8px;
+    background: #fafbfc;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+  }
+
+  .spacing-item .box {
+    background: #00A3E0;
+    border-radius: 4px;
+    margin: 0 auto 6px auto;
+    opacity: 0.6;
+  }
+
+  .spacing-item .name {
+    font-size: 11px;
+    font-weight: 500;
+    color: #2D2D2D;
+  }
+
+  .spacing-item .value {
+    font-size: 10px;
+    color: #9ca3af;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ======================================== */
+  /* SHADOWS */
+  /* ======================================== */
+  .shadow-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .shadow-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 24px 20px;
+    text-align: center;
+    border: 1px solid #e5e7eb;
+  }
+
+  .shadow-card .box {
+    height: 60px;
+    border-radius: 8px;
+    background: #ffffff;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: #9ca3af;
+    font-weight: 500;
+  }
+
+  .shadow-card .name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2D2D2D;
+  }
+
+  .shadow-card .value {
+    font-size: 11px;
+    color: #9ca3af;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .shadow-none .box { box-shadow: none; border: 1px solid #e5e7eb; }
+  .shadow-sm .box { box-shadow: 0 1px 2px rgba(0,0,0,0.05); border: 1px solid #e5e7eb; }
+  .shadow-md .box { box-shadow: 0 4px 12px rgba(0,0,0,0.06); border: 1px solid #e5e7eb; }
+  .shadow-lg .box { box-shadow: 0 8px 24px rgba(0,0,0,0.08); border: 1px solid #e5e7eb; }
+  .shadow-xl .box { box-shadow: 0 16px 48px rgba(0,0,0,0.10); border: 1px solid #e5e7eb; }
+
+  /* ======================================== */
+  /* BORDER RADIUS */
+  /* ======================================== */
+  .radius-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+
+  .radius-card {
+    text-align: center;
+    padding: 16px 12px;
+    background: #fafbfc;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+  }
+
+  .radius-card .box {
+    height: 60px;
+    background: #00A3E0;
+    opacity: 0.6;
+    margin-bottom: 8px;
+  }
+
+  .radius-card .name {
+    font-size: 13px;
+    font-weight: 500;
+    color: #2D2D2D;
+  }
+
+  .radius-card .value {
+    font-size: 11px;
+    color: #9ca3af;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .radius-none .box { border-radius: 0; }
+  .radius-sm .box { border-radius: 4px; }
+  .radius-md .box { border-radius: 8px; }
+  .radius-lg .box { border-radius: 12px; }
+  .radius-xl .box { border-radius: 16px; }
+  .radius-full .box { border-radius: 50%; }
+
+  /* ======================================== */
+  /* BORDERS */
+  /* ======================================== */
+  .border-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .border-card {
+    text-align: center;
+    padding: 16px 12px;
+    background: #fafbfc;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+  }
+
+  .border-card .box {
+    height: 50px;
+    background: #ffffff;
+    margin-bottom: 8px;
+  }
+
+  .border-card .name {
+    font-size: 13px;
+    font-weight: 500;
+    color: #2D2D2D;
+  }
+
+  .border-card .value {
+    font-size: 11px;
+    color: #9ca3af;
+  }
+
+  .border-none .box { border: none; }
+  .border-thin .box { border: 1px solid #e5e7eb; }
+  .border-medium .box { border: 2px solid #e5e7eb; }
+  .border-thick .box { border: 3px solid #e5e7eb; }
+
+  /* ======================================== */
+  /* BUTTONS */
+  /* ======================================== */
+  .button-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    border: none;
+    cursor: default;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .btn .icon svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .btn-primary { background: #00A3E0; color: #ffffff; }
+  .btn-primary:hover { background: #0B4394; }
+
+  .btn-secondary { background: #0B4394; color: #ffffff; }
+  .btn-secondary:hover { background: #00A3E0; }
+
+  .btn-outline { background: transparent; color: #0B4394; border: 2px solid #0B4394; }
+  .btn-outline:hover { background: #0B4394; color: #ffffff; }
+
+  .btn-success { background: #059669; color: #ffffff; }
+  .btn-danger { background: #dc2626; color: #ffffff; }
+  .btn-warning { background: #d97706; color: #ffffff; }
+
+  .btn-sm { padding: 6px 16px; font-size: 12px; }
+  .btn-lg { padding: 14px 32px; font-size: 16px; }
+  .btn-xl { padding: 18px 40px; font-size: 18px; }
+
+  .btn-ghost { background: transparent; color: #6b7280; border: 1px solid #e5e7eb; }
+  .btn-ghost:hover { background: #f1f5f9; }
+
+  .btn-cyan { background: #00A3E0; color: #ffffff; }
+  .btn-navy { background: #0B4394; color: #ffffff; }
+  .btn-steel { background: #4D6E9F; color: #ffffff; }
+  .btn-charcoal { background: #2D2D2D; color: #ffffff; }
+
+  /* ======================================== */
+  /* FORMS */
+  /* ======================================== */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .form-group label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #2D2D2D;
+  }
+
+  .form-group .required {
+    color: #dc2626;
+    font-weight: 600;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    padding: 10px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    color: #2D2D2D;
+    background: #ffffff;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: #00A3E0;
+    box-shadow: 0 0 0 3px rgba(0,163,224,0.1);
+  }
+
+  .form-group input::placeholder {
+    color: #9ca3af;
+  }
+
+  .form-group .helper {
+    font-size: 12px;
+    color: #6b7280;
+  }
+
+  .form-group .error {
+    font-size: 12px;
+    color: #dc2626;
+  }
+
+  .form-group .error-input {
+    border-color: #dc2626;
+  }
+
+  .form-group .error-input:focus {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220,38,38,0.1);
+  }
+
+  .form-group .success-input {
+    border-color: #059669;
+  }
+
+  .form-group .success-input:focus {
+    border-color: #059669;
+    box-shadow: 0 0 0 3px rgba(5,150,105,0.1);
+  }
+
+  /* ======================================== */
+  /* CHECKBOXES & RADIOS */
+  /* ======================================== */
+  .checkbox-group {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #2D2D2D;
+    cursor: default;
+  }
+
+  .checkbox-item input[type="checkbox"],
+  .checkbox-item input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #00A3E0;
+    cursor: default;
+  }
+
+  /* ======================================== */
+  /* TOOLTIPS */
+  /* ======================================== */
+  .tooltip-grid {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .tooltip-demo {
+    position: relative;
+    display: inline-block;
+    padding: 8px 16px;
+    background: #0B4394;
+    color: #ffffff;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .tooltip-demo .tooltip-text {
+    visibility: hidden;
+    position: absolute;
+    bottom: 110%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2D2D2D;
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 400;
+    white-space: nowrap;
+    opacity: 0;
+    transition: all 0.2s;
+  }
+
+  .tooltip-demo .tooltip-text::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: #2D2D2D;
+  }
+
+  .tooltip-demo:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  /* ======================================== */
+  /* LOADING STATES */
+  /* ======================================== */
+  .loading-grid {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .spinner {
+    width: 30px;
+    height: 30px;
+    border: 3px solid #e5e7eb;
+    border-top-color: #00A3E0;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  .spinner-sm { width: 20px; height: 20px; border-width: 2px; }
+  .spinner-lg { width: 40px; height: 40px; border-width: 4px; }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background: #fafbfc;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    min-width: 200px;
+  }
+
+  .skeleton .line {
+    height: 12px;
+    background: #e5e7eb;
+    border-radius: 4px;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  .skeleton .line:last-child { width: 60%; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  /* ======================================== */
+  /* AVATARS */
+  /* ======================================== */
+  .avatar-grid {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .avatar {
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: #ffffff;
+    font-size: 14px;
+  }
+
+  .avatar-sm { width: 32px; height: 32px; font-size: 12px; }
+  .avatar-md { width: 48px; height: 48px; font-size: 16px; }
+  .avatar-lg { width: 64px; height: 64px; font-size: 22px; }
+  .avatar-xl { width: 80px; height: 80px; font-size: 28px; }
+
+  .avatar-cyan { background: #00A3E0; }
+  .avatar-navy { background: #0B4394; }
+  .avatar-steel { background: #4D6E9F; }
+  .avatar-charcoal { background: #2D2D2D; }
+  .avatar-success { background: #059669; }
+  .avatar-warning { background: #d97706; }
+  .avatar-error { background: #dc2626; }
+
+  .avatar-group {
+    display: flex;
+  }
+
+  .avatar-group .avatar {
+    border: 2px solid #ffffff;
+    margin-right: -8px;
+  }
+
+  .avatar-group .avatar:last-child { margin-right: 0; }
+
+  /* ======================================== */
+  /* DIVIDERS */
+  /* ======================================== */
+  .divider-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .divider-light { border: none; border-top: 1px solid #e5e7eb; }
+  .divider-medium { border: none; border-top: 2px solid #e5e7eb; }
+  .divider-strong { border: none; border-top: 3px solid #d1d5db; }
+  .divider-cyan { border: none; border-top: 2px solid #00A3E0; }
+  .divider-navy { border: none; border-top: 2px solid #0B4394; }
+  .divider-dashed { border: none; border-top: 2px dashed #e5e7eb; }
+  .divider-dotted { border: none; border-top: 2px dotted #e5e7eb; }
+  .divider-gradient { border: none; height: 2px; background: linear-gradient(90deg, #0B4394, #00A3E0, #4D6E9F); }
+
+  /* ======================================== */
+  /* CARDS - Various Styles */
+  /* ======================================== */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .card-demo {
+    padding: 20px 24px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+  }
+
+  .card-demo .card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2D2D2D;
+    margin-bottom: 4px;
+  }
+
+  .card-demo .card-desc {
+    font-size: 13px;
+    color: #6b7280;
+    line-height: 1.5;
+  }
+
+  .card-demo .card-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 12px;
+    border-radius: 12px;
+    background: #e1f3fd;
+    color: #0B4394;
+    margin-top: 8px;
+  }
+
+  .card-shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+  .card-shadow-md { box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+  .card-shadow-lg { box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+  .card-shadow-xl { box-shadow: 0 16px 48px rgba(0,0,0,0.10); }
+  .card-hover:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+
+  .card-border-cyan { border-color: #00A3E0; border-width: 2px; }
+  .card-border-navy { border-color: #0B4394; border-width: 2px; }
+  .card-border-steel { border-color: #4D6E9F; border-width: 2px; }
+
+  .card-accent-top { border-top: 4px solid #00A3E0; }
+  .card-accent-top.navy { border-top-color: #0B4394; }
+  .card-accent-top.steel { border-top-color: #4D6E9F; }
+  .card-accent-top.success { border-top-color: #059669; }
+  .card-accent-top.warning { border-top-color: #d97706; }
+  .card-accent-top.error { border-top-color: #dc2626; }
+
+  .card-ghost {
+    background: transparent;
+    border: 1px solid #e5e7eb;
+  }
+
+  .card-filled {
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+  }
+
+  .card-filled-cyan {
+    background: #e1f3fd;
+    border-color: #00A3E0;
+  }
+
+  .card-filled-navy {
+    background: #d1dce8;
+    border-color: #0B4394;
+  }
+
+  /* ======================================== */
+  /* RESPONSIVE BREAKPOINTS */
+  /* ======================================== */
+  .breakpoint-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .breakpoint-card {
+    text-align: center;
+    padding: 16px 12px;
+    background: #fafbfc;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+  }
+
+  .breakpoint-card .name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2D2D2D;
+  }
+
+  .breakpoint-card .width {
+    font-size: 13px;
+    color: #6b7280;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .breakpoint-card .usage {
+    font-size: 11px;
+    color: #9ca3af;
+    margin-top: 2px;
+  }
+
+  .breakpoint-card .bar {
+    height: 4px;
+    background: #00A3E0;
+    border-radius: 4px;
+    margin: 6px auto 0 auto;
+    opacity: 0.3;
+  }
+
+  /* ======================================== */
+  /* QUICK REFERENCE */
+  /* ======================================== */
+  .ref-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+
+  .ref-card {
+    background: #fafbfc;
+    border-radius: 10px;
+    padding: 16px 20px;
+    border: 1px solid #e5e7eb;
+  }
+
+  .ref-card .ref-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2D2D2D;
+    margin-bottom: 6px;
+  }
+
+  .ref-card .ref-item {
+    font-size: 12px;
+    color: #6b7280;
+    padding: 3px 0;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .ref-card .ref-item:last-child {
+    border-bottom: none;
+  }
+
+  .ref-card .ref-item .key {
+    font-weight: 500;
+    color: #2D2D2D;
+  }
+
+  .ref-card .ref-item .value {
+    color: #9ca3af;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }
+
+  /* ======================================== */
+  /* FOOTER */
+  /* ======================================== */
+  .footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px solid #f0f0ea;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #9ca3af;
+  }
+
+  .footer .brand-tag {
+    font-weight: 500;
+    color: #6b7280;
+    letter-spacing: 0.5px;
+  }
+
+  .footer .brand-tag strong {
+    color: #2D2D2D;
+  }
+
+  .footer .brand-tag .dot {
+    color: #00A3E0;
+    margin: 0 4px;
+  }
+
+  /* ======================================== */
+  /* RESPONSIVE */
+  /* ======================================== */
+  @media (max-width: 1024px) {
+    .shadow-grid { grid-template-columns: repeat(2, 1fr); }
+    .card-grid { grid-template-columns: 1fr 1fr; }
+    .ref-grid { grid-template-columns: 1fr 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .breakpoint-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 768px) {
+    .page-container { padding: 24px; }
+    .header { flex-direction: column; gap: 12px; }
+    .header-right { text-align: left; }
+    .shadow-grid { grid-template-columns: 1fr 1fr; }
+    .card-grid { grid-template-columns: 1fr; }
+    .ref-grid { grid-template-columns: 1fr; }
+    .spacing-grid { grid-template-columns: repeat(4, 1fr); }
+    .radius-grid { grid-template-columns: repeat(3, 1fr); }
+    .border-grid { grid-template-columns: repeat(2, 1fr); }
+    .breakpoint-grid { grid-template-columns: 1fr 1fr; }
+    .color-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 480px) {
+    .shadow-grid { grid-template-columns: 1fr; }
+    .spacing-grid { grid-template-columns: repeat(2, 1fr); }
+    .radius-grid { grid-template-columns: repeat(2, 1fr); }
+    .color-grid { grid-template-columns: 1fr; }
+    .breakpoint-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-container">
+
+  <!-- ======================================== -->
+  <!-- HEADER -->
+  <!-- ======================================== -->
+  <div class="header">
+    <div class="header-left">
+      <h1>Design <span>System</span></h1>
+      <div class="subtitle">FBC Holdings — Complete visual language and component library</div>
+    </div>
+    <div class="header-right">
+      <div class="version">v2.0.0</div>
+      <div class="tagline">
+        <strong>strength</strong> <span class="dot">·</span>
+        <strong>diversity</strong> <span class="dot">·</span>
+        <strong>service</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- TABLE OF CONTENTS -->
+  <!-- ======================================== -->
+  <div class="section">
+    <div class="section-title">
+      Contents
+      <span class="badge">Navigation</span>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:8px; background:#fafbfc; padding:16px 20px; border-radius:10px; border:1px solid #e5e7eb;">
+      <a href="#colors" style="color:#0B4394; text-decoration:none; font-weight:500; font-size:14px;">🎨 Colors</a>
+      <a href="#typography" style="color:#0B4394; text-decoration:none; font-weight:500; font-size:14px;">🔤 Typography</a>
+      <a href="#grid" style="color:#0B4394; text-decoration:none; font-weight:500; font-size:14px;">📐 Grid System</a>
+      <a href="#spacing" style="color:#0B4394; text-decoration:none; font-weight:500; font-size:14px;">📏 Spacing</a>
+      <a href="#shadows" style="color:#0B4394; text-decoration:none; font-weight:500; font-size:14px;">🌓 Shadows</a>
+      <a href="#radius" style="color:#0B4394; text-decoration:none; font-weight:500; font-size:14px;">⭕ Border Radius</a>
+      <a href="#borders" style="color:#0B4394; text-decoration:none; font-weight:500; font-size:14px;">📦 Borders</a>
+      <a href="#buttons" style="color:#0B4394; text-decoration:none; font-weight:500; font-size:14px;">🔘 Buttons</a>
+      <a href="#forms" style="color:#0B4394; text-decoration:none; font-weight:500; font-size:14px;">📝 Forms</a>
+      <a href="#cards" style="color:#0B4394; text-decoration:none; font-weight:500; font-size:14px;">🃏 Cards</a>
+      <a href="#avatars" style="color:#0B4394; text-decoration:none; font-weight:500; font-size:14px;">👤 Avatars</a>
+      <a href="#states" style="color:#0B4394; text-decoration:none; font-weight:500; font-size:14px;">⚡ States</a>
+      <a href="#dividers" style="color:#0B4394; text-decoration:none; font-weight:500; font-size:14px;">➖ Dividers</a>
+      <a href="#breakpoints" style="color:#0B4394; text-decoration:none; font-weight:500; font-size:14px;">📱 Breakpoints</a>
+      <a href="#reference" style="color:#0B4394; text-decoration:none; font-weight:500; font-size:14px;">📋 Reference</a>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- COLORS -->
+  <!-- ======================================== -->
+  <div class="section" id="colors">
+    <div class="section-title">
+      Color Palette
+      <span class="badge">Brand</span>
+      <span class="badge cyan">Primary</span>
+    </div>
+    <div class="section-desc">
+      FBC Holdings brand colors with semantic usage. All colors meet WCAG AA contrast standards.
+    </div>
+
+    <div style="margin-bottom:16px;">
+      <h4 style="font-size:14px; font-weight:600; color:#6b7280; margin-bottom:8px;">Primary Colors</h4>
+      <div class="color-grid">
+        <div class="color-card">
+          <div class="color-swatch swatch-navy">
+            <span class="hex-label light">#0B4394</span>
+          </div>
+          <div class="color-info">
+            <div class="name">Navy / Deep Blue</div>
+            <div class="role">Primary brand • CTAs • Headlines</div>
+            <span class="css-var">--fbc-navy</span>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch swatch-cyan">
+            <span class="hex-label light">#00A3E0</span>
+          </div>
+          <div class="color-info">
+            <div class="name">Cyan / Sky Blue</div>
+            <div class="role">Dominant brand • Highlights • Accents</div>
+            <span class="css-var">--fbc-cyan</span>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch swatch-steel">
+            <span class="hex-label light">#4D6E9F</span>
+          </div>
+          <div class="color-info">
+            <div class="name">Steel / Slate Blue</div>
+            <div class="role">Secondary accent • Wave ribbon</div>
+            <span class="css-var">--fbc-steel</span>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch swatch-ice">
+            <span class="hex-label dark">#E1F3FD</span>
+          </div>
+          <div class="color-info">
+            <div class="name">Ice Blue / Highlight</div>
+            <div class="role">Sheen • Highlights • Gloss effects</div>
+            <span class="css-var">--fbc-ice</span>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch swatch-charcoal">
+            <span class="hex-label light">#2D2D2D</span>
+          </div>
+          <div class="color-info">
+            <div class="name">Charcoal / Off-Black</div>
+            <div class="role">Primary text • Logo lettering</div>
+            <span class="css-var">--fbc-charcoal</span>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch swatch-white" style="background:#FFFFFF; border:1px solid #e5e7eb;">
+            <span class="hex-label dark">#FFFFFF</span>
+          </div>
+          <div class="color-info">
+            <div class="name">White</div>
+            <div class="role">Background canvas • Negative space</div>
+            <span class="css-var">--fbc-white</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h4 style="font-size:14px; font-weight:600; color:#6b7280; margin-bottom:8px;">Semantic &amp; Supporting Colors</h4>
+      <div class="color-grid">
+        <div class="color-card">
+          <div class="color-swatch swatch-cream" style="background:#F5F5F0; border:1px solid #e5e7eb;">
+            <span class="hex-label dark">#F5F5F0</span>
+          </div>
+          <div class="color-info">
+            <div class="name">Cream</div>
+            <div class="role">Backgrounds • Cards • Whitespace</div>
+            <span class="css-var">--fbc-cream</span>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch swatch-success">
+            <span class="hex-label light">#059669</span>
+          </div>
+          <div class="color-info">
+            <div class="name">Success</div>
+            <div class="role">Positive trends • Completed</div>
+            <span class="css-var">--fbc-success</span>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch swatch-error">
+            <span class="hex-label light">#DC2626</span>
+          </div>
+          <div class="color-info">
+            <div class="name">Error</div>
+            <div class="role">Negative trends • Critical issues</div>
+            <span class="css-var">--fbc-error</span>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch swatch-warning">
+            <span class="hex-label light">#D97706</span>
+          </div>
+          <div class="color-info">
+            <div class="name">Warning</div>
+            <div class="role">Caution • Attention needed</div>
+            <span class="css-var">--fbc-warning</span>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch swatch-info">
+            <span class="hex-label light">#2563EB</span>
+          </div>
+          <div class="color-info">
+            <div class="name">Info</div>
+            <div class="role">Informational • Neutral</div>
+            <span class="css-var">--fbc-info</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- TYPOGRAPHY -->
+  <!-- ======================================== -->
+  <div class="section" id="typography">
+    <div class="section-title">
+      Typography
+      <span class="badge">Fonts</span>
+      <span class="badge cyan">Inter</span>
+    </div>
+    <div class="section-desc">
+      Primary font: Inter (sans-serif) for all digital content. Georgia (serif) for formal/print.
+      JetBrains Mono (monospace) for code and technical content.
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
+      <div style="background:#fafbfc; border-radius:10px; padding:16px 20px; border:1px solid #e5e7eb;">
+        <div style="font-size:12px; font-weight:600; color:#9ca3af; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">Heading 1</div>
+        <div style="font-size:48px; font-weight:700; color:#2D2D2D; letter-spacing:-1.5px;">The Future of <span style="color:#00A3E0;">Business</span></div>
+        <div style="font-size:12px; color:#9ca3af; margin-top:4px; font-family:'JetBrains Mono',monospace;">48px / 700 / -1.5px</div>
+      </div>
+      <div style="background:#fafbfc; border-radius:10px; padding:16px 20px; border:1px solid #e5e7eb;">
+        <div style="font-size:12px; font-weight:600; color:#9ca3af; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">Heading 2</div>
+        <div style="font-size:36px; font-weight:700; color:#2D2D2D; letter-spacing:-1px;">Strategic <span style="color:#00A3E0;">Growth</span></div>
+        <div style="font-size:12px; color:#9ca3af; margin-top:4px; font-family:'JetBrains Mono',monospace;">36px / 700 / -1px</div>
+      </div>
+      <div style="background:#fafbfc; border-radius:10px; padding:16px 20px; border:1px solid #e5e7eb;">
+        <div style="font-size:12px; font-weight:600; color:#9ca3af; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">Heading 3</div>
+        <div style="font-size:28px; font-weight:600; color:#2D2D2D; letter-spacing:-0.5px;">Performance <span style="color:#00A3E0;">Dashboard</span></div>
+        <div style="font-size:12px; color:#9ca3af; margin-top:4px; font-family:'JetBrains Mono',monospace;">28px / 600 / -0.5px</div>
+      </div>
+      <div style="background:#fafbfc; border-radius:10px; padding:16px 20px; border:1px solid #e5e7eb;">
+        <div style="font-size:12px; font-weight:600; color:#9ca3af; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">Body Text</div>
+        <div style="font-size:16px; font-weight:400; color:#2D2D2D; line-height:1.6;">Our comprehensive approach combines <span style="color:#00A3E0; font-weight:500;">technology</span>, talent, and strategic partnerships to drive sustainable growth.</div>
+        <div style="font-size:12px; color:#9ca3af; margin-top:4px; font-family:'JetBrains Mono',monospace;">16px / 400 / 1.6</div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; background:#0B4394; border-radius:10px; padding:16px 20px;">
+      <div style="color:#ffffff;">
+        <div style="font-size:11px; font-weight:600; color:#E1F3FD; text-transform:uppercase; letter-spacing:0.5px; opacity:0.7;">White Text</div>
+        <div style="font-size:20px; font-weight:600; color:#ffffff;">On Navy</div>
+        <div style="font-size:14px; color:#E1F3FD;">Perfect contrast for dark backgrounds</div>
+      </div>
+      <div style="color:#ffffff;">
+        <div style="font-size:11px; font-weight:600; color:#E1F3FD; text-transform:uppercase; letter-spacing:0.5px; opacity:0.7;">Light Text</div>
+        <div style="font-size:20px; font-weight:300; color:#E1F3FD;">Elegant &amp; readable</div>
+        <div style="font-size:14px; color:#E1F3FD; opacity:0.7;">Supporting text remains legible</div>
+      </div>
+      <div style="color:#ffffff;">
+        <div style="font-size:11px; font-weight:600; color:#E1F3FD; text-transform:uppercase; letter-spacing:0.5px; opacity:0.7;">Highlights</div>
+        <div style="font-size:20px; font-weight:700; color:#00A3E0;">Cyan Accent</div>
+        <div style="font-size:14px; color:#E1F3FD;">Use Cyan for emphasis on dark</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- GRID SYSTEM -->
+  <!-- ======================================== -->
+  <div class="section" id="grid">
+    <div class="section-title">
+      Grid System
+      <span class="badge">Layout</span>
+      <span class="badge cyan">12 Columns</span>
+    </div>
+    <div class="section-desc">
+      12-column grid system with 16px gutters. Use for responsive layouts and consistent spacing.
+    </div>
+
+    <div class="grid-demo">
+      <div class="grid-col dark">1</div>
+      <div class="grid-col dark">2</div>
+      <div class="grid-col dark">3</div>
+      <div class="grid-col dark">4</div>
+      <div class="grid-col dark">5</div>
+      <div class="grid-col dark">6</div>
+      <div class="grid-col dark">7</div>
+      <div class="grid-col dark">8</div>
+      <div class="grid-col dark">9</div>
+      <div class="grid-col dark">10</div>
+      <div class="grid-col dark">11</div>
+      <div class="grid-col dark">12</div>
+    </div>
+
+    <div style="margin-top:8px; display:grid; grid-template-columns:6fr 6fr; gap:12px;">
+      <div class="grid-demo" style="grid-template-columns:6fr 6fr;">
+        <div class="grid-col cyan">6</div>
+        <div class="grid-col cyan">6</div>
+      </div>
+      <div class="grid-demo" style="grid-template-columns:4fr 8fr;">
+        <div class="grid-col steel">4</div>
+        <div class="grid-col steel">8</div>
+      </div>
+      <div class="grid-demo" style="grid-template-columns:3fr 9fr;">
+        <div class="grid-col">3</div>
+        <div class="grid-col">9</div>
+      </div>
+      <div class="grid-demo" style="grid-template-columns:4fr 4fr 4fr;">
+        <div class="grid-col cyan">4</div>
+        <div class="grid-col cyan">4</div>
+        <div class="grid-col cyan">4</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- SPACING SCALE -->
+  <!-- ======================================== -->
+  <div class="section" id="spacing">
+    <div class="section-title">
+      Spacing Scale
+      <span class="badge">8px Grid</span>
+      <span class="badge cyan">System</span>
+    </div>
+    <div class="section-desc">
+      Based on an 8px grid system. Use these values for consistent spacing across all components.
+    </div>
+
+    <div class="spacing-grid">
+      <div class="spacing-item">
+        <div class="box" style="width:4px; height:4px;"></div>
+        <div class="name">XS</div>
+        <div class="value">4px</div>
+      </div>
+      <div class="spacing-item">
+        <div class="box" style="width:8px; height:8px;"></div>
+        <div class="name">SM</div>
+        <div class="value">8px</div>
+      </div>
+      <div class="spacing-item">
+        <div class="box" style="width:12px; height:12px;"></div>
+        <div class="name">MD</div>
+        <div class="value">12px</div>
+      </div>
+      <div class="spacing-item">
+        <div class="box" style="width:16px; height:16px;"></div>
+        <div class="name">BASE</div>
+        <div class="value">16px</div>
+      </div>
+      <div class="spacing-item">
+        <div class="box" style="width:24px; height:24px;"></div>
+        <div class="name">LG</div>
+        <div class="value">24px</div>
+      </div>
+      <div class="spacing-item">
+        <div class="box" style="width:32px; height:32px;"></div>
+        <div class="name">XL</div>
+        <div class="value">32px</div>
+      </div>
+      <div class="spacing-item">
+        <div class="box" style="width:48px; height:48px;"></div>
+        <div class="name">2XL</div>
+        <div class="value">48px</div>
+      </div>
+      <div class="spacing-item">
+        <div class="box" style="width:64px; height:64px;"></div>
+        <div class="name">3XL</div>
+        <div class="value">64px</div>
+      </div>
+    </div>
+
+    <div style="margin-top:12px; background:#fafbfc; border-radius:10px; padding:12px 16px; border:1px solid #e5e7eb; font-size:13px; color:#6b7280;">
+      <strong style="color:#2D2D2D;">Usage:</strong>
+      Use <strong>BASE (16px)</strong> for element spacing, <strong>LG (24px)</strong> for section spacing,
+      <strong>XL (32px)</strong> for major breaks. All values are multiples of 8.
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- SHADOWS -->
+  <!-- ======================================== -->
+  <div class="section" id="shadows">
+    <div class="section-title">
+      Shadows
+      <span class="badge">Elevation</span>
+      <span class="badge cyan">Depth</span>
+    </div>
+    <div class="section-desc">
+      Consistent shadow system for creating depth and hierarchy.
+    </div>
+
+    <div class="shadow-grid">
+      <div class="shadow-card shadow-none">
+        <div class="box">None</div>
+        <div class="name">None</div>
+        <div class="value">0px</div>
+      </div>
+      <div class="shadow-card shadow-sm">
+        <div class="box">SM</div>
+        <div class="name">Small</div>
+        <div class="value">0 1px 2px</div>
+      </div>
+      <div class="shadow-card shadow-md">
+        <div class="box">MD</div>
+        <div class="name">Medium</div>
+        <div class="value">0 4px 12px</div>
+      </div>
+      <div class="shadow-card shadow-lg">
+        <div class="box">LG</div>
+        <div class="name">Large</div>
+        <div class="value">0 8px 24px</div>
+      </div>
+      <div class="shadow-card shadow-xl">
+        <div class="box">XL</div>
+        <div class="name">X-Large</div>
+        <div class="value">0 16px 48px</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- BORDER RADIUS -->
+  <!-- ======================================== -->
+  <div class="section" id="radius">
+    <div class="section-title">
+      Border Radius
+      <span class="badge">Corners</span>
+      <span class="badge cyan">Rounding</span>
+    </div>
+    <div class="section-desc">
+      Consistent border radius values for all components.
+    </div>
+
+    <div class="radius-grid">
+      <div class="radius-card radius-none">
+        <div class="box"></div>
+        <div class="name">None</div>
+        <div class="value">0px</div>
+      </div>
+      <div class="radius-card radius-sm">
+        <div class="box"></div>
+        <div class="name">Small</div>
+        <div class="value">4px</div>
+      </div>
+      <div class="radius-card radius-md">
+        <div class="box"></div>
+        <div class="name">Medium</div>
+        <div class="value">8px</div>
+      </div>
+      <div class="radius-card radius-lg">
+        <div class="box"></div>
+        <div class="name">Large</div>
+        <div class="value">12px</div>
+      </div>
+      <div class="radius-card radius-xl">
+        <div class="box"></div>
+        <div class="name">X-Large</div>
+        <div class="value">16px</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- BORDERS -->
+  <!-- ======================================== -->
+  <div class="section" id="borders">
+    <div class="section-title">
+      Borders
+      <span class="badge">Stroke</span>
+      <span class="badge cyan">Lines</span>
+    </div>
+    <div class="section-desc">
+      Border widths and styles for separating and framing content.
+    </div>
+
+    <div class="border-grid">
+      <div class="border-card border-none">
+        <div class="box"></div>
+        <div class="name">None</div>
+        <div class="value">0px</div>
+      </div>
+      <div class="border-card border-thin">
+        <div class="box" style="border:1px solid #e5e7eb;"></div>
+        <div class="name">Thin</div>
+        <div class="value">1px</div>
+      </div>
+      <div class="border-card border-medium">
+        <div class="box" style="border:2px solid #e5e7eb;"></div>
+        <div class="name">Medium</div>
+        <div class="value">2px</div>
+      </div>
+      <div class="border-card border-thick">
+        <div class="box" style="border:3px solid #e5e7eb;"></div>
+        <div class="name">Thick</div>
+        <div class="value">3px</div>
+      </div>
+    </div>
+
+    <div style="margin-top:12px; display:flex; gap:16px; flex-wrap:wrap; font-size:13px;">
+      <span style="display:flex; align-items:center; gap:8px;">
+        <span style="display:inline-block; width:20px; height:2px; background:#00A3E0;"></span>
+        <span style="color:#6b7280;">Cyan Border</span>
+      </span>
+      <span style="display:flex; align-items:center; gap:8px;">
+        <span style="display:inline-block; width:20px; height:2px; background:#0B4394;"></span>
+        <span style="color:#6b7280;">Navy Border</span>
+      </span>
+      <span style="display:flex; align-items:center; gap:8px;">
+        <span style="display:inline-block; width:20px; height:2px; background:#4D6E9F;"></span>
+        <span style="color:#6b7280;">Steel Border</span>
+      </span>
+      <span style="display:flex; align-items:center; gap:8px;">
+        <span style="display:inline-block; width:20px; height:2px; background:#e5e7eb;"></span>
+        <span style="color:#6b7280;">Default Border</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- BUTTONS -->
+  <!-- ======================================== -->
+  <div class="section" id="buttons">
+    <div class="section-title">
+      Buttons
+      <span class="badge">Actions</span>
+      <span class="badge cyan">CTAs</span>
+    </div>
+    <div class="section-desc">
+      Button styles for various actions and importance levels.
+    </div>
+
+    <div style="margin-bottom:12px;">
+      <h4 style="font-size:13px; font-weight:600; color:#6b7280; margin-bottom:6px;">Variants</h4>
+      <div class="button-grid">
+        <button class="btn btn-primary">Primary</button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-outline">Outline</button>
+        <button class="btn btn-success">Success</button>
+        <button class="btn btn-warning">Warning</button>
+        <button class="btn btn-danger">Danger</button>
+        <button class="btn btn-ghost">Ghost</button>
+      </div>
+    </div>
+
+    <div style="margin-bottom:12px;">
+      <h4 style="font-size:13px; font-weight:600; color:#6b7280; margin-bottom:6px;">Sizes</h4>
+      <div class="button-grid">
+        <button class="btn btn-primary btn-sm">Small</button>
+        <button class="btn btn-primary">Default</button>
+        <button class="btn btn-primary btn-lg">Large</button>
+        <button class="btn btn-primary btn-xl">X-Large</button>
+      </div>
+    </div>
+
+    <div>
+      <h4 style="font-size:13px; font-weight:600; color:#6b7280; margin-bottom:6px;">With Icons</h4>
+      <div class="button-grid">
+        <button class="btn btn-primary">
+          <span class="icon">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          Confirm
+        </button>
+        <button class="btn btn-outline">
+          <span class="icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </span>
+          Learn More
+        </button>
+        <button class="btn btn-secondary">
+          Download
+          <span class="icon">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- FORMS -->
+  <!-- ======================================== -->
+  <div class="section" id="forms">
+    <div class="section-title">
+      Forms
+      <span class="badge">Inputs</span>
+      <span class="badge cyan">Fields</span>
+    </div>
+    <div class="section-desc">
+      Form elements with states and validation styles.
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Full Name <span class="required">*</span></label>
+        <input type="text" placeholder="Enter your full name" />
+        <span class="helper">Enter your legal name as it appears on ID</span>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address <span class="required">*</span></label>
+        <input type="email" placeholder="name@company.com" class="success-input" />
+        <span class="helper" style="color:#059669;">✓ Valid email format</span>
+      </div>
+
+      <div class="form-group">
+        <label>Department</label>
+        <select>
+          <option>Select a department</option>
+          <option>Engineering</option>
+          <option>Sales</option>
+          <option>Marketing</option>
+          <option>Product</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Message <span class="required">*</span></label>
+        <textarea rows="3" placeholder="Enter your message here..." class="error-input"></textarea>
+        <span class="error">⚠ This field is required</span>
+      </div>
+    </div>
+
+    <div style="margin-top:12px;">
+      <h4 style="font-size:13px; font-weight:600; color:#6b7280; margin-bottom:6px;">Checkboxes &amp; Radio</h4>
+      <div class="checkbox-group">
+        <label class="checkbox-item">
+          <input type="checkbox" checked />
+          Accept terms
+        </label>
+        <label class="checkbox-item">
+          <input type="checkbox" />
+          Subscribe to newsletter
+        </label>
+        <label class="checkbox-item">
+          <input type="radio" name="radio-group" checked />
+          Option 1
+        </label>
+        <label class="checkbox-item">
+          <input type="radio" name="radio-group" />
+          Option 2
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- CARDS -->
+  <!-- ======================================== -->
+  <div class="section" id="cards">
+    <div class="section-title">
+      Cards
+      <span class="badge">Containers</span>
+      <span class="badge cyan">Layout</span>
+    </div>
+    <div class="section-desc">
+      Card variations for content containers with different styles and elevations.
+    </div>
+
+    <div class="card-grid">
+      <div class="card-demo card-shadow-sm card-accent-top">
+        <div class="card-title">Basic Card</div>
+        <div class="card-desc">A simple card with a subtle shadow and top accent bar. Perfect for content blocks.</div>
+        <span class="card-tag">Default</span>
+      </div>
+
+      <div class="card-demo card-shadow-md card-accent-top navy">
+        <div class="card-title">Elevated Card</div>
+        <div class="card-desc">Medium shadow with navy top accent. Great for featured content or highlights.</div>
+        <span class="card-tag" style="background:#d1dce8; color:#0B4394;">Featured</span>
+      </div>
+
+      <div class="card-demo card-shadow-lg card-border-cyan">
+        <div class="card-title">Bordered Card</div>
+        <div class="card-desc">Cyan border with large shadow. Use for key information or calls to action.</div>
+        <span class="card-tag" style="background:#e1f3fd; color:#00A3E0;">Highlight</span>
+      </div>
+
+      <div class="card-demo card-filled-cyan">
+        <div class="card-title">Filled Card</div>
+        <div class="card-desc">Filled background with cyan theme. Good for emphasis or section breaks.</div>
+        <span class="card-tag" style="background:#0B4394; color:#ffffff;">Filled</span>
+      </div>
+
+      <div class="card-demo card-ghost">
+        <div class="card-title">Ghost Card</div>
+        <div class="card-desc">Transparent with subtle border. Minimal style for lightweight content.</div>
+        <span class="card-tag">Ghost</span>
+      </div>
+
+      <div class="card-demo card-shadow-xl card-hover">
+        <div class="card-title">Interactive Card</div>
+        <div class="card-desc">Hover elevation effect. Great for interactive elements or clickable areas.</div>
+        <span class="card-tag" style="background:#2D2D2D; color:#ffffff;">Hover</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- AVATARS -->
+  <!-- ======================================== -->
+  <div class="section" id="avatars">
+    <div class="section-title">
+      Avatars
+      <span class="badge">Profile</span>
+      <span class="badge cyan">People</span>
+    </div>
+    <div class="section-desc">
+      Avatar sizes and color variations for user profiles and team displays.
+    </div>
+
+    <div style="margin-bottom:12px;">
+      <h4 style="font-size:13px; font-weight:600; color:#6b7280; margin-bottom:6px;">Sizes</h4>
+      <div class="avatar-grid">
+        <div class="avatar avatar-cyan avatar-sm">JD</div>
+        <div class="avatar avatar-navy avatar-md">JD</div>
+        <div class="avatar avatar-steel avatar-lg">JD</div>
+        <div class="avatar avatar-charcoal avatar-xl">JD</div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:12px;">
+      <h4 style="font-size:13px; font-weight:600; color:#6b7280; margin-bottom:6px;">Colors</h4>
+      <div class="avatar-grid">
+        <div class="avatar avatar-cyan avatar-md">JD</div>
+        <div class="avatar avatar-navy avatar-md">SP</div>
+        <div class="avatar avatar-steel avatar-md">MR</div>
+        <div class="avatar avatar-success avatar-md">LW</div>
+        <div class="avatar avatar-warning avatar-md">JK</div>
+        <div class="avatar avatar-error avatar-md">RC</div>
+        <div class="avatar avatar-charcoal avatar-md">PM</div>
+      </div>
+    </div>
+
+    <div>
+      <h4 style="font-size:13px; font-weight:600; color:#6b7280; margin-bottom:6px;">Group</h4>
+      <div class="avatar-group">
+        <div class="avatar avatar-cyan avatar-md">JD</div>
+        <div class="avatar avatar-navy avatar-md">SP</div>
+        <div class="avatar avatar-steel avatar-md">MR</div>
+        <div class="avatar avatar-success avatar-md">LW</div>
+        <div class="avatar avatar-warning avatar-md">JK</div>
+        <div class="avatar avatar-charcoal avatar-md" style="background:#e5e7eb; color:#6b7280;">+3</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- STATES -->
+  <!-- ======================================== -->
+  <div class="section" id="states">
+    <div class="section-title">
+      Loading &amp; States
+      <span class="badge">Interaction</span>
+      <span class="badge cyan">Feedback</span>
+    </div>
+    <div class="section-desc">
+      Loading indicators and skeleton states for content loading.
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+      <div style="background:#fafbfc; border-radius:10px; padding:16px 20px; border:1px solid #e5e7eb;">
+        <h4 style="font-size:13px; font-weight:600; color:#6b7280; margin-bottom:8px;">Spinners</h4>
+        <div class="loading-grid">
+          <div class="spinner spinner-sm"></div>
+          <div class="spinner"></div>
+          <div class="spinner spinner-lg"></div>
+          <span style="font-size:14px; color:#6b7280;">Loading...</span>
+        </div>
+      </div>
+
+      <div style="background:#fafbfc; border-radius:10px; padding:16px 20px; border:1px solid #e5e7eb;">
+        <h4 style="font-size:13px; font-weight:600; color:#6b7280; margin-bottom:8px;">Skeleton</h4>
+        <div class="skeleton">
+          <div class="line" style="width:80%;"></div>
+          <div class="line" style="width:100%;"></div>
+          <div class="line" style="width:70%;"></div>
+          <div class="line" style="width:60%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- DIVIDERS -->
+  <!-- ======================================== -->
+  <div class="section" id="dividers">
+    <div class="section-title">
+      Dividers
+      <span class="badge">Separators</span>
+      <span class="badge cyan">Rules</span>
+    </div>
+    <div class="section-desc">
+      Divider styles for separating content sections.
+    </div>
+
+    <div class="divider-grid">
+      <hr class="divider-light" />
+      <hr class="divider-medium" />
+      <hr class="divider-strong" />
+      <hr class="divider-cyan" />
+      <hr class="divider-navy" />
+      <hr class="divider-dashed" />
+      <hr class="divider-dotted" />
+      <hr class="divider-gradient" />
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- BREAKPOINTS -->
+  <!-- ======================================== -->
+  <div class="section" id="breakpoints">
+    <div class="section-title">
+      Responsive Breakpoints
+      <span class="badge">Mobile</span>
+      <span class="badge cyan">Responsive</span>
+    </div>
+    <div class="section-desc">
+      Breakpoint system for responsive design across devices.
+    </div>
+
+    <div class="breakpoint-grid">
+      <div class="breakpoint-card">
+        <div class="name">Mobile</div>
+        <div class="width">320px - 480px</div>
+        <div class="usage">Single column • Stacked layout</div>
+        <div class="bar" style="width:40%;"></div>
+      </div>
+      <div class="breakpoint-card">
+        <div class="name">Tablet</div>
+        <div class="width">481px - 768px</div>
+        <div class="usage">2-column grid • Sidebar</div>
+        <div class="bar" style="width:60%;"></div>
+      </div>
+      <div class="breakpoint-card">
+        <div class="name">Desktop</div>
+        <div class="width">769px - 1024px</div>
+        <div class="usage">3-column grid • Full layout</div>
+        <div class="bar" style="width:80%;"></div>
+      </div>
+      <div class="breakpoint-card">
+        <div class="name">Wide</div>
+        <div class="width">1025px+</div>
+        <div class="usage">4-column grid • Expanded</div>
+        <div class="bar" style="width:100%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- QUICK REFERENCE -->
+  <!-- ======================================== -->
+  <div class="section" id="reference">
+    <div class="section-title">
+      Quick Reference
+      <span class="badge">Cheatsheet</span>
+      <span class="badge cyan">All Rules</span>
+    </div>
+
+    <div class="ref-grid">
+      <div class="ref-card">
+        <div class="ref-title">🎨 Colors</div>
+        <div class="ref-item"><span class="key">Navy</span><span class="value">#0B4394</span></div>
+        <div class="ref-item"><span class="key">Cyan</span><span class="value">#00A3E0</span></div>
+        <div class="ref-item"><span class="key">Steel</span><span class="value">#4D6E9F</span></div>
+        <div class="ref-item"><span class="key">Ice Blue</span><span class="value">#E1F3FD</span></div>
+        <div class="ref-item"><span class="key">Charcoal</span><span class="value">#2D2D2D</span></div>
+        <div class="ref-item"><span class="key">White</span><span class="value">#FFFFFF</span></div>
+        <div class="ref-item"><span class="key">Cream</span><span class="value">#F5F5F0</span></div>
+      </div>
+
+      <div class="ref-card">
+        <div class="ref-title">🔤 Typography</div>
+        <div class="ref-item"><span class="key">H1</span><span class="value">48px / 700</span></div>
+        <div class="ref-item"><span class="key">H2</span><span class="value">36px / 700</span></div>
+        <div class="ref-item"><span class="key">H3</span><span class="value">28px / 600</span></div>
+        <div class="ref-item"><span class="key">H4</span><span class="value">22px / 600</span></div>
+        <div class="ref-item"><span class="key">Body</span><span class="value">16px / 400</span></div>
+        <div class="ref-item"><span class="key">Small</span><span class="value">14px / 400</span></div>
+        <div class="ref-item"><span class="key">Caption</span><span class="value">12px / 400</span></div>
+      </div>
+
+      <div class="ref-card">
+        <div class="ref-title">📐 Layout</div>
+        <div class="ref-item"><span class="key">Grid</span><span class="value">12 Columns</span></div>
+        <div class="ref-item"><span class="key">Gutter</span><span class="value">16px</span></div>
+        <div class="ref-item"><span class="key">Base Spacing</span><span class="value">16px</span></div>
+        <div class="ref-item"><span class="key">Section</span><span class="value">24px</span></div>
+        <div class="ref-item"><span class="key">Break</span><span class="value">32px</span></div>
+        <div class="ref-item"><span class="key">Radius</span><span class="value">8px</span></div>
+        <div class="ref-item"><span class="key">Shadow</span><span class="value">0 4px 12px</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- FOOTER -->
+  <!-- ======================================== -->
+  <div class="footer">
+    <span>FBC Holdings — Design System v2.0.0</span>
+    <span class="brand-tag">
+      <strong>strength</strong> <span class="dot">·</span>
+      <strong>diversity</strong> <span class="dot">·</span>
+      <strong>service</strong>
+    </span>
+  </div>
+
+</div>
+
+</body>
+</html>

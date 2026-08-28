@@ -1,0 +1,235 @@
+<!-- components/cover/hero-corporate.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 60px 80px;
+    background: #ffffff;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(135deg, #0B4394 0%, #00A3E0 100%);
+    clip-path: polygon(30% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+
+  .slide::after {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: 10%;
+    width: 40%;
+    height: 140%;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .content {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 55%;
+  }
+
+  .logo-mark {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+
+  .logo-mark .logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #0B4394;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: #ffffff;
+    letter-spacing: 1px;
+  }
+
+  .logo-mark .name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #6b7280;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 16px;
+    border-radius: 20px;
+    background: #e1f3fd;
+    color: #0B4394;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+    width: fit-content;
+  }
+
+  .title {
+    font-size: 48px;
+    font-weight: 700;
+    color: #2D2D2D;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 12px;
+  }
+
+  .title .highlight {
+    color: #00A3E0;
+  }
+
+  .subtitle {
+    font-size: 20px;
+    font-weight: 300;
+    color: #6b7280;
+    margin-bottom: 24px;
+    line-height: 1.4;
+  }
+
+  .meta {
+    display: flex;
+    gap: 24px;
+    font-size: 14px;
+    color: #9ca3af;
+  }
+
+  .meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .meta .icon {
+    font-size: 16px;
+  }
+
+  .meta .icon svg {
+    width: 16px;
+    height: 16px;
+    stroke: #9ca3af;
+    fill: none;
+    stroke-width: 2;
+  }
+
+  .right-content {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    text-align: right;
+    color: #ffffff;
+  }
+
+  .right-content .year {
+    font-size: 72px;
+    font-weight: 300;
+    letter-spacing: 4px;
+    line-height: 1;
+  }
+
+  .right-content .quarter {
+    font-size: 20px;
+    font-weight: 300;
+    color: #E1F3FD;
+    letter-spacing: 2px;
+  }
+
+  .right-content .tagline {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 12px;
+  }
+
+  .right-content .tagline strong {
+    color: #ffffff;
+    font-weight: 500;
+  }
+
+  .right-content .tagline .dot {
+    color: #00A3E0;
+    margin: 0 4px;
+  }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="content">
+      <div class="logo-mark">
+        <span class="logo">FBC</span>
+        <span class="name">Holdings</span>
+      </div>
+
+      <span class="badge">Q4 2024</span>
+
+      <h1 class="title">
+        Annual <span class="highlight">Performance</span><br/>
+        Review
+      </h1>
+
+      <p class="subtitle">A comprehensive look at growth, innovation,<br/>and strategic progress</p>
+
+      <div class="meta">
+        <span>
+          <span class="icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </span>
+          December 2024
+        </span>
+        <span>
+          <span class="icon">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </span>
+          Board of Directors
+        </span>
+        <span>
+          <span class="icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          Confidential
+        </span>
+      </div>
+    </div>
+
+    <div class="right-content">
+      <div class="year">2024</div>
+      <div class="quarter">Q4 Report</div>
+      <div class="tagline">
+        <strong>strength</strong> <span class="dot">·</span>
+        <strong>diversity</strong> <span class="dot">·</span>
+        <strong>service</strong>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,862 @@
+<!-- icons/icon-library.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #f8fafc;
+    padding: 40px;
+  }
+
+  .page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 40px 48px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    border: 1px solid #e5e7eb;
+  }
+
+  .header {
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #f1f5f9;
+  }
+
+  .header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.5px;
+  }
+
+  .header .subtitle {
+    font-size: 16px;
+    color: #64748b;
+    margin-top: 4px;
+  }
+
+  .header .rules {
+    display: flex;
+    gap: 20px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .header .rules .rule {
+    font-size: 13px;
+    font-weight: 500;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 4px 16px;
+    border-radius: 20px;
+  }
+
+  .header .rules .rule.primary {
+    background: #dbeafe;
+    color: #2563eb;
+  }
+
+  .header .rules .rule.green {
+    background: #d1fae5;
+    color: #059669;
+  }
+
+  .icon-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
+  }
+
+  .icon-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 8px 12px 8px;
+    border-radius: 10px;
+    border: 1px solid #f1f5f9;
+    background: #fafbfc;
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .icon-item:hover {
+    border-color: #2563eb;
+    background: #eff6ff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  }
+
+  .icon-item .icon-svg {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+  }
+
+  .icon-item .icon-svg svg {
+    width: 24px;
+    height: 24px;
+    stroke: #0f172a;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .icon-item .icon-svg svg.stroke-blue { stroke: #2563eb; }
+  .icon-item .icon-svg svg.stroke-green { stroke: #059669; }
+  .icon-item .icon-svg svg.stroke-red { stroke: #dc2626; }
+  .icon-item .icon-svg svg.stroke-purple { stroke: #7c3aed; }
+  .icon-item .icon-svg svg.stroke-orange { stroke: #d97706; }
+  .icon-item .icon-svg svg.stroke-gray { stroke: #94a3b8; }
+
+  .icon-item .icon-name {
+    font-size: 9px;
+    font-weight: 500;
+    color: #64748b;
+    text-align: center;
+    line-height: 1.2;
+    letter-spacing: 0.2px;
+  }
+
+  .icon-item .icon-tag {
+    font-size: 7px;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+    padding: 1px 6px;
+    border-radius: 8px;
+    background: #f1f5f9;
+  }
+
+  .section-divider {
+    margin: 24px 0 16px 0;
+    padding-top: 16px;
+    border-top: 2px solid #f1f5f9;
+  }
+
+  .section-divider .section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .section-divider .section-title span {
+    color: #94a3b8;
+    font-weight: 400;
+  }
+
+  .footer-note {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 2px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #94a3b8;
+  }
+
+  .footer-note .usage {
+    display: flex;
+    gap: 24px;
+  }
+
+  .footer-note .usage code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #2563eb;
+    background: #eff6ff;
+    padding: 2px 10px;
+    border-radius: 4px;
+  }
+
+  @media (max-width: 1024px) {
+    .icon-grid { grid-template-columns: repeat(6, 1fr); }
+  }
+
+  @media (max-width: 768px) {
+    .icon-grid { grid-template-columns: repeat(4, 1fr); }
+    .page-container { padding: 24px; }
+  }
+
+  @media (max-width: 480px) {
+    .icon-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-container">
+
+  <div class="header">
+    <h1>🎯 Icon Library</h1>
+    <div class="subtitle">Professional SVG icons for presentations — No emojis allowed</div>
+    <div class="rules">
+      <span class="rule primary">🚫 No Emojis</span>
+      <span class="rule green">✓ Use SVG only</span>
+      <span class="rule">🎨 Customize colors</span>
+      <span class="rule">📐 Scalable</span>
+      <span class="rule">🔄 Consistent stroke width: 2px</span>
+    </div>
+  </div>
+
+  <!-- BUSINESS & FINANCE ICONS -->
+  <div class="section-divider">
+    <div class="section-title">Business &amp; Finance <span>— 16 icons</span></div>
+  </div>
+
+  <div class="icon-grid">
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      </div>
+      <span class="icon-name">Bank / Finance</span>
+      <span class="icon-tag">business</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+      </div>
+      <span class="icon-name">Dashboard</span>
+      <span class="icon-tag">analytics</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9-6-18-3 9H2"/></svg>
+      </div>
+      <span class="icon-name">Trending Up</span>
+      <span class="icon-tag">growth</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9-6-18-3 9H2"/></svg>
+      </div>
+      <span class="icon-name">Trending Down</span>
+      <span class="icon-tag">decline</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <span class="icon-name">Clock / Time</span>
+      <span class="icon-tag">schedule</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+      </div>
+      <span class="icon-name">Box / Package</span>
+      <span class="icon-tag">product</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <span class="icon-name">Layers / Stack</span>
+      <span class="icon-tag">structure</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <span class="icon-name">Shield / Security</span>
+      <span class="icon-tag">protection</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+      </div>
+      <span class="icon-name">Settings / Gear</span>
+      <span class="icon-tag">config</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </div>
+      <span class="icon-name">Currency / Dollar</span>
+      <span class="icon-tag">money</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <span class="icon-name">File / Document</span>
+      <span class="icon-tag">data</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><line x1="8" y1="8" x2="16" y2="16"/><line x1="8" y1="16" x2="16" y2="8"/></svg>
+      </div>
+      <span class="icon-name">Grid / Matrix</span>
+      <span class="icon-tag">layout</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </div>
+      <span class="icon-name">Moon / Dark</span>
+      <span class="icon-tag">theme</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </div>
+      <span class="icon-name">Sun / Light</span>
+      <span class="icon-tag">theme</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <span class="icon-name">Users / People</span>
+      <span class="icon-tag">team</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <span class="icon-name">User / Person</span>
+      <span class="icon-tag">individual</span>
+    </div>
+  </div>
+
+  <!-- TECHNOLOGY & DEVELOPMENT ICONS -->
+  <div class="section-divider">
+    <div class="section-title">Technology &amp; Development <span>— 16 icons</span></div>
+  </div>
+
+  <div class="icon-grid">
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <span class="icon-name">Monitor / Screen</span>
+      <span class="icon-tag">device</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+      </div>
+      <span class="icon-name">Smartphone</span>
+      <span class="icon-tag">mobile</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><line x1="8" y1="8" x2="16" y2="16"/><line x1="8" y1="16" x2="16" y2="8"/></svg>
+      </div>
+      <span class="icon-name">Code / Brackets</span>
+      <span class="icon-tag">development</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </div>
+      <span class="icon-name">Settings / Sliders</span>
+      <span class="icon-tag">control</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <span class="icon-name">Chevron Down</span>
+      <span class="icon-tag">expand</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+      </div>
+      <span class="icon-name">Chevron Up</span>
+      <span class="icon-tag">collapse</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </div>
+      <span class="icon-name">Chevron Left</span>
+      <span class="icon-tag">back</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+      <span class="icon-name">Chevron Right</span>
+      <span class="icon-tag">forward</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <span class="icon-name">Star / Favorite</span>
+      <span class="icon-tag">rating</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+      </div>
+      <span class="icon-name">Plus / Add</span>
+      <span class="icon-tag">create</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg>
+      </div>
+      <span class="icon-name">Minus / Remove</span>
+      <span class="icon-tag">delete</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <span class="icon-name">Check / Complete</span>
+      <span class="icon-tag">done</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </div>
+      <span class="icon-name">X / Close</span>
+      <span class="icon-tag">cancel</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><line x1="8" y1="8" x2="16" y2="16"/></svg>
+      </div>
+      <span class="icon-name">Search / Find</span>
+      <span class="icon-tag">lookup</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </div>
+      <span class="icon-name">Download</span>
+      <span class="icon-tag">import</span>
+    </div>
+  </div>
+
+  <!-- COMMUNICATION & COLLABORATION ICONS -->
+  <div class="section-divider">
+    <div class="section-title">Communication &amp; Collaboration <span>— 16 icons</span></div>
+  </div>
+
+  <div class="icon-grid">
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><line x1="8" y1="8" x2="16" y2="16"/><line x1="8" y1="16" x2="16" y2="8"/></svg>
+      </div>
+      <span class="icon-name">Message / Chat</span>
+      <span class="icon-tag">communicate</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </div>
+      <span class="icon-name">Comment / Chat</span>
+      <span class="icon-tag">discuss</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.574 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </div>
+      <span class="icon-name">Phone / Call</span>
+      <span class="icon-tag">contact</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><polyline points="22 6 12 13 2 6"/></svg>
+      </div>
+      <span class="icon-name">Mail / Email</span>
+      <span class="icon-tag">message</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+      </div>
+      <span class="icon-name">Smile / Happy</span>
+      <span class="icon-tag">emotion</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+      </div>
+      <span class="icon-name">Shield / Secure</span>
+      <span class="icon-tag">security</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2z"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <span class="icon-name">Clock / Wait</span>
+      <span class="icon-tag">time</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <span class="icon-name">Group / Team</span>
+      <span class="icon-tag">collaborate</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </div>
+      <span class="icon-name">Settings / Prefs</span>
+      <span class="icon-tag">configure</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </div>
+      <span class="icon-name">Upload / Export</span>
+      <span class="icon-tag">share</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M21 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 8 12 3 17 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      </div>
+      <span class="icon-name">Upload / Up</span>
+      <span class="icon-tag">export</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><polygon points="22 3 22 15 16 11 16 15 2 15 2 3 16 3 16 7 22 3"/></svg>
+      </div>
+      <span class="icon-name">Send / Arrow</span>
+      <span class="icon-tag">submit</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      </div>
+      <span class="icon-name">Cube / Blocks</span>
+      <span class="icon-tag">3d</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2z"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="9" r="1"/><path d="M9 15c.83.83 2 1.5 3 1.5s2.17-.67 3-1.5"/></svg>
+      </div>
+      <span class="icon-name">Face / Profile</span>
+      <span class="icon-tag">avatar</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <span class="icon-name">Info / Help</span>
+      <span class="icon-tag">support</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <span class="icon-name">Message / Bubble</span>
+      <span class="icon-tag">chat</span>
+    </div>
+  </div>
+
+  <!-- DATA & ANALYTICS ICONS -->
+  <div class="section-divider">
+    <div class="section-title">Data &amp; Analytics <span>— 16 icons</span></div>
+  </div>
+
+  <div class="icon-grid">
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+      </div>
+      <span class="icon-name">Bar Chart</span>
+      <span class="icon-tag">analytics</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      </div>
+      <span class="icon-name">Line Chart</span>
+      <span class="icon-tag">trend</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+      </div>
+      <span class="icon-name">Pie Chart</span>
+      <span class="icon-tag">distribution</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      </div>
+      <span class="icon-name">Grid / Table</span>
+      <span class="icon-tag">data</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+      </div>
+      <span class="icon-name">Target / Goal</span>
+      <span class="icon-tag">objective</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <span class="icon-name">Timer</span>
+      <span class="icon-tag">duration</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M2 12h20"/><path d="M12 2v20"/><path d="M4.93 4.93l14.14 14.14"/><path d="M19.07 4.93L4.93 19.07"/></svg>
+      </div>
+      <span class="icon-name">Crosshair</span>
+      <span class="icon-tag">precision</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      </div>
+      <span class="icon-name">Database</span>
+      <span class="icon-tag">storage</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <span class="icon-name">Clock</span>
+      <span class="icon-tag">time</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M20 12V8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v4"/><path d="M20 12v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4"/><rect x="4" y="11" width="16" height="2"/></svg>
+      </div>
+      <span class="icon-name">Server / Host</span>
+      <span class="icon-tag">infrastructure</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <span class="icon-name">File / Doc</span>
+      <span class="icon-tag">document</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><line x1="8" y1="8" x2="16" y2="16"/><line x1="8" y1="16" x2="16" y2="8"/></svg>
+      </div>
+      <span class="icon-name">Grid / Board</span>
+      <span class="icon-tag">kanban</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      </div>
+      <span class="icon-name">Stack / Layers</span>
+      <span class="icon-tag">hierarchy</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </div>
+      <span class="icon-name">Settings</span>
+      <span class="icon-tag">preferences</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>
+      </div>
+      <span class="icon-name">Database</span>
+      <span class="icon-tag">storage</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M20 12H4"/><path d="M20 12l-4-4"/><path d="M20 12l-4 4"/></svg>
+      </div>
+      <span class="icon-name">Send / Right</span>
+      <span class="icon-tag">navigation</span>
+    </div>
+  </div>
+
+  <!-- LOCATION & ENVIRONMENT ICONS -->
+  <div class="section-divider">
+    <div class="section-title">Location &amp; Environment <span>— 12 icons</span></div>
+  </div>
+
+  <div class="icon-grid">
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <span class="icon-name">Map Pin</span>
+      <span class="icon-tag">location</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+      </div>
+      <span class="icon-name">Globe / World</span>
+      <span class="icon-tag">global</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </div>
+      <span class="icon-name">Moon</span>
+      <span class="icon-tag">night</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </div>
+      <span class="icon-name">Sun</span>
+      <span class="icon-tag">day</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+      </div>
+      <span class="icon-name">Compass</span>
+      <span class="icon-tag">direction</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M2 12h20"/><path d="M12 2v20"/><path d="M4.93 4.93l14.14 14.14"/><path d="M19.07 4.93L4.93 19.07"/></svg>
+      </div>
+      <span class="icon-name">Crosshair</span>
+      <span class="icon-tag">target</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9-6-18-3 9H2"/></svg>
+      </div>
+      <span class="icon-name">Trending Up</span>
+      <span class="icon-tag">growth</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9-6-18-3 9H2"/></svg>
+      </div>
+      <span class="icon-name">Trending Down</span>
+      <span class="icon-tag">decline</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h3"/><path d="M16 3h3a2 2 0 0 1 2 2v14c0 1.1-.9 2-2 2h-3"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+      </div>
+      <span class="icon-name">Link / Chain</span>
+      <span class="icon-tag">connection</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <span class="icon-name">Info</span>
+      <span class="icon-tag">information</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v2"/><path d="M12 10v6"/></svg>
+      </div>
+      <span class="icon-name">Alert / Warning</span>
+      <span class="icon-tag">caution</span>
+    </div>
+
+    <div class="icon-item">
+      <div class="icon-svg">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2z"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <span class="icon-name">Clock</span>
+      <span class="icon-tag">time</span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer-note">
+    <span>📐 All icons: 24×24 viewBox • Stroke width: 2px • Stroke-linecap: round</span>
+    <div class="usage">
+      <span>Usage: <code>&lt;svg viewBox="0 0 24 24"&gt;...&lt;/svg&gt;</code></span>
+      <span>Color: <code>stroke="#2563eb"</code></span>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

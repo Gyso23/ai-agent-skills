@@ -1,0 +1,161 @@
+<!-- components/charts/donut-standard.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 50px 60px;
+    background: #ffffff;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-header {
+    margin-bottom: 30px;
+  }
+
+  .slide-header h1 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #2D2D2D;
+    letter-spacing: -0.5px;
+  }
+
+  .slide-header .subtitle {
+    font-size: 17px;
+    color: #6b7280;
+  }
+
+  .chart-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    justify-content: center;
+  }
+
+  .donut-wrapper {
+    position: relative;
+    width: 280px;
+    height: 280px;
+  }
+
+  .donut-wrapper svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  .donut-wrapper .center-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  .donut-wrapper .center-text .value {
+    font-size: 36px;
+    font-weight: 700;
+    color: #2D2D2D;
+    letter-spacing: -1px;
+  }
+
+  .donut-wrapper .center-text .label {
+    font-size: 14px;
+    color: #6b7280;
+    font-weight: 400;
+  }
+
+  .legend {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: #2D2D2D;
+  }
+
+  .legend-item .color {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .legend-item .pct {
+    font-weight: 600;
+    color: #6b7280;
+    margin-left: auto;
+  }
+
+  .color-1 { background: #00A3E0; }
+  .color-2 { background: #0B4394; }
+  .color-3 { background: #4D6E9F; }
+  .color-4 { background: #E1F3FD; }
+  .color-5 { background: #2D2D2D; }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="slide-header">
+      <h1>Market Share Distribution</h1>
+      <div class="subtitle">Q4 2024 • By Product Category</div>
+    </div>
+
+    <div class="chart-container">
+      <div class="donut-wrapper">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="54" fill="none" stroke="#f1f5f9" stroke-width="12"/>
+          <circle cx="60" cy="60" r="54" fill="none" stroke="#00A3E0" stroke-width="12" stroke-dasharray="45 90" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="54" fill="none" stroke="#0B4394" stroke-width="12" stroke-dasharray="22.5 90" stroke-dashoffset="-45" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="54" fill="none" stroke="#4D6E9F" stroke-width="12" stroke-dasharray="13.5 90" stroke-dashoffset="-67.5" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="54" fill="none" stroke="#E1F3FD" stroke-width="12" stroke-dasharray="9 90" stroke-dashoffset="-81" stroke-linecap="round"/>
+        </svg>
+        <div class="center-text">
+          <div class="value">$45.2M</div>
+          <div class="label">Total Revenue</div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <div class="legend-item">
+          <span class="color color-1"></span>
+          Enterprise Suite
+          <span class="pct">42%</span>
+        </div>
+        <div class="legend-item">
+          <span class="color color-2"></span>
+          Cloud Platform
+          <span class="pct">28%</span>
+        </div>
+        <div class="legend-item">
+          <span class="color color-3"></span>
+          Analytics Pro
+          <span class="pct">18%</span>
+        </div>
+        <div class="legend-item">
+          <span class="color color-4"></span>
+          Consulting
+          <span class="pct">8%</span>
+        </div>
+        <div class="legend-item">
+          <span class="color color-5"></span>
+          Other
+          <span class="pct">4%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

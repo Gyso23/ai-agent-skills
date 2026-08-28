@@ -1,0 +1,213 @@
+<!-- components/diagrams/process-flow.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 45px 55px;
+    background: #ffffff;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-header {
+    margin-bottom: 20px;
+  }
+
+  .slide-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2D2D2D;
+    letter-spacing: -0.5px;
+  }
+
+  .slide-header .subtitle {
+    font-size: 16px;
+    color: #6b7280;
+  }
+
+  .flow-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px 0;
+  }
+
+  .flow-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    max-width: 200px;
+  }
+
+  .flow-step .step-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #f8fafc;
+    border: 3px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: #9ca3af;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .flow-step.active .step-circle {
+    border-color: #00A3E0;
+    background: #00A3E0;
+    color: #ffffff;
+  }
+
+  .flow-step.completed .step-circle {
+    border-color: #0B4394;
+    background: #0B4394;
+    color: #ffffff;
+  }
+
+  .flow-step .step-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2D2D2D;
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  .flow-step .step-desc {
+    font-size: 12px;
+    color: #6b7280;
+    text-align: center;
+    margin-top: 2px;
+  }
+
+  .flow-arrow {
+    font-size: 24px;
+    color: #9ca3af;
+    font-weight: 300;
+    flex-shrink: 0;
+    padding: 0 8px;
+  }
+
+  .flow-step .step-icon {
+    font-size: 20px;
+  }
+
+  .flow-step .step-number {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 24px;
+    height: 24px;
+    background: #ffffff;
+    border: 2px solid #e5e7eb;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 600;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .flow-step.active .step-number {
+    border-color: #00A3E0;
+    color: #00A3E0;
+  }
+
+  .flow-step.completed .step-number {
+    border-color: #0B4394;
+    color: #0B4394;
+  }
+
+  .flow-footer {
+    text-align: center;
+    font-size: 13px;
+    color: #6b7280;
+    margin-top: 8px;
+  }
+
+  .flow-footer strong {
+    color: #2D2D2D;
+  }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="slide-header">
+      <h1>Onboarding Process</h1>
+      <div class="subtitle">Customer journey from sign-up to activation</div>
+    </div>
+
+    <div class="flow-container">
+      <div class="flow-step completed">
+        <div class="step-circle">
+          <span class="step-icon">📝</span>
+          <span class="step-number">1</span>
+        </div>
+        <div class="step-label">Sign Up</div>
+        <div class="step-desc">Create account &amp; verify email</div>
+      </div>
+
+      <span class="flow-arrow">→</span>
+
+      <div class="flow-step completed">
+        <div class="step-circle">
+          <span class="step-icon">📋</span>
+          <span class="step-number">2</span>
+        </div>
+        <div class="step-label">Profile Setup</div>
+        <div class="step-desc">Complete company profile</div>
+      </div>
+
+      <span class="flow-arrow">→</span>
+
+      <div class="flow-step active">
+        <div class="step-circle">
+          <span class="step-icon">🚀</span>
+          <span class="step-number">3</span>
+        </div>
+        <div class="step-label">Onboarding</div>
+        <div class="step-desc">Product walkthrough &amp; training</div>
+      </div>
+
+      <span class="flow-arrow">→</span>
+
+      <div class="flow-step">
+        <div class="step-circle">
+          <span class="step-icon">✅</span>
+          <span class="step-number">4</span>
+        </div>
+        <div class="step-label">Activation</div>
+        <div class="step-desc">First value delivered</div>
+      </div>
+
+      <span class="flow-arrow">→</span>
+
+      <div class="flow-step">
+        <div class="step-circle">
+          <span class="step-icon">⭐</span>
+          <span class="step-number">5</span>
+        </div>
+        <div class="step-label">Success</div>
+        <div class="step-desc">Ongoing engagement</div>
+      </div>
+    </div>
+
+    <div class="flow-footer">
+      <strong>Current step:</strong> Onboarding (68% completion) • 
+      <span style="color:#00A3E0;">Estimated completion: 45 min</span>
+    </div>
+  </div>
+</body>
+</html>

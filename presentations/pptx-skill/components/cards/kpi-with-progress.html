@@ -1,0 +1,198 @@
+<!-- components/cards/kpi-with-progress.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 60px 80px;
+    background: #fafbfc;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-header {
+    margin-bottom: 35px;
+  }
+
+  .slide-title {
+    font-size: 30px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 4px 0;
+  }
+
+  .slide-subtitle {
+    font-size: 17px;
+    color: #64748b;
+    margin: 0;
+  }
+
+  .kpi-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    align-content: center;
+  }
+
+  .kpi-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 32px 36px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    border: 1px solid #e5e7eb;
+  }
+
+  .kpi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+
+  .kpi-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .kpi-value {
+    font-size: 38px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -1px;
+  }
+
+  .kpi-target {
+    font-size: 14px;
+    color: #6b7280;
+    font-weight: 400;
+  }
+
+  .progress-track {
+    height: 8px;
+    background: #f1f5f9;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 12px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.8s ease;
+  }
+
+  .pf-1 { width: 78%; background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+  .pf-2 { width: 92%; background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+  .pf-3 { width: 65%; background: linear-gradient(90deg, #10b981, #34d399); }
+  .pf-4 { width: 45%; background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+
+  .kpi-goal {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #94a3b8;
+    margin-top: 6px;
+  }
+
+  .kpi-status {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 20px;
+  }
+
+  .status-on-track { color: #10b981; background: #ecfdf5; }
+  .status-at-risk { color: #f59e0b; background: #fffbeb; }
+  .status-behind { color: #ef4444; background: #fef2f2; }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="slide-header">
+      <h1 class="slide-title">Goal Progress Dashboard</h1>
+      <p class="slide-subtitle">Q4 2024 • Annual targets vs. actuals</p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <div>
+            <div class="kpi-label">Annual Revenue Goal</div>
+            <div class="kpi-value">$172M</div>
+          </div>
+          <span class="kpi-status status-on-track">On Track</span>
+        </div>
+        <div class="kpi-target">Target: $220M</div>
+        <div class="progress-track">
+          <div class="progress-fill pf-1"></div>
+        </div>
+        <div class="kpi-goal">
+          <span>$172M achieved</span>
+          <span>78% of target</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <div>
+            <div class="kpi-label">Customer Acquisition</div>
+            <div class="kpi-value">1,847</div>
+          </div>
+          <span class="kpi-status status-on-track">On Track</span>
+        </div>
+        <div class="kpi-target">Target: 2,000</div>
+        <div class="progress-track">
+          <div class="progress-fill pf-2"></div>
+        </div>
+        <div class="kpi-goal">
+          <span>1,847 acquired</span>
+          <span>92% of target</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <div>
+            <div class="kpi-label">NPS Score</div>
+            <div class="kpi-value">72</div>
+          </div>
+          <span class="kpi-status status-at-risk">At Risk</span>
+        </div>
+        <div class="kpi-target">Target: 80</div>
+        <div class="progress-track">
+          <div class="progress-fill pf-3"></div>
+        </div>
+        <div class="kpi-goal">
+          <span>72 achieved</span>
+          <span>65% of target</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <div>
+            <div class="kpi-label">Market Share</div>
+            <div class="kpi-value">23%</div>
+          </div>
+          <span class="kpi-status status-behind">Behind</span>
+        </div>
+        <div class="kpi-target">Target: 30%</div>
+        <div class="progress-track">
+          <div class="progress-fill pf-4"></div>
+        </div>
+        <div class="kpi-goal">
+          <span>23% achieved</span>
+          <span>45% of target</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

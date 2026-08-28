@@ -1,0 +1,168 @@
+<!-- components/closing/thank-you-standard.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 60px 80px;
+    background: linear-gradient(135deg, #0B4394 0%, #00A3E0 100%);
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .logo-mark {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+  }
+
+  .logo-mark .text {
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: #ffffff;
+    letter-spacing: 1px;
+  }
+
+  .title {
+    font-size: 52px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 12px;
+    letter-spacing: -1.5px;
+  }
+
+  .subtitle {
+    font-size: 22px;
+    font-weight: 300;
+    color: #E1F3FD;
+    margin-bottom: 30px;
+    letter-spacing: 0.5px;
+  }
+
+  .divider {
+    width: 60px;
+    height: 3px;
+    background: #E1F3FD;
+    border-radius: 4px;
+    margin: 0 auto 30px auto;
+    opacity: 0.5;
+  }
+
+  .tagline {
+    font-size: 14px;
+    color: #E1F3FD;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+
+  .tagline strong {
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  .tagline .dot {
+    color: #00A3E0;
+    margin: 0 8px;
+  }
+
+  .footer {
+    margin-top: 40px;
+    display: flex;
+    gap: 30px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .footer span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .footer .icon {
+    font-size: 16px;
+  }
+
+  .footer .icon svg {
+    width: 16px;
+    height: 16px;
+    stroke: rgba(255,255,255,0.4);
+    fill: none;
+    stroke-width: 2;
+  }
+
+  .cta-button {
+    display: inline-block;
+    padding: 12px 40px;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #0B4394;
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 30px;
+    cursor: default;
+  }
+
+  .cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="logo-mark">
+      <span class="text">FBC</span>
+    </div>
+
+    <div class="title">Thank You</div>
+    <div class="subtitle">We appreciate your time and partnership</div>
+    <div class="divider"></div>
+
+    <div class="cta-button">Contact Our Team</div>
+
+    <div class="tagline">
+      <strong>strength</strong> <span class="dot">·</span>
+      <strong>diversity</strong> <span class="dot">·</span>
+      <strong>service</strong>
+    </div>
+
+    <div class="footer">
+      <span>
+        <span class="icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><polyline points="22 6 12 13 2 6"/></svg>
+        </span>
+        info@fbcholdings.com
+      </span>
+      <span>
+        <span class="icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </span>
+        123 Business Ave, NYC
+      </span>
+      <span>
+        <span class="icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.574 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </span>
+        (555) 123-4567
+      </span>
+    </div>
+  </div>
+</body>
+</html>

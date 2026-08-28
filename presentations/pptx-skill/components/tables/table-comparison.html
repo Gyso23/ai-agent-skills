@@ -1,0 +1,190 @@
+<!-- components/tables/table-comparison.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 45px 55px;
+    background: #ffffff;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-header {
+    margin-bottom: 20px;
+  }
+
+  .slide-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2D2D2D;
+    letter-spacing: -0.5px;
+  }
+
+  .slide-header .subtitle {
+    font-size: 16px;
+    color: #6b7280;
+  }
+
+  .table-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .table-scroll {
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    overflow: hidden;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .data-table th {
+    padding: 14px 20px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .data-table td {
+    padding: 12px 20px;
+    text-align: center;
+    color: #2D2D2D;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .data-table .feature-cell {
+    text-align: left;
+    font-weight: 500;
+    color: #2D2D2D;
+  }
+
+  .data-table thead th:first-child {
+    background: #ffffff;
+    color: #6b7280;
+  }
+
+  .data-table .col-header {
+    background: #0B4394;
+    color: #ffffff;
+  }
+
+  .data-table .col-header.best {
+    background: #00A3E0;
+  }
+
+  .data-table .col-header .sub {
+    font-weight: 400;
+    font-size: 11px;
+    opacity: 0.8;
+    display: block;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .data-table tbody tr:hover {
+    background: #f8fafc;
+  }
+
+  .data-table .check { color: #059669; font-size: 18px; }
+  .data-table .x { color: #dc2626; font-size: 18px; }
+  .data-table .highlight-col { background: #e1f3fd; }
+
+  .table-footer {
+    display: flex;
+    justify-content: flex-end;
+    font-size: 12px;
+    color: #9ca3af;
+    padding: 8px 4px 0 4px;
+  }
+
+  .table-footer .best-tag {
+    color: #00A3E0;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="slide-header">
+      <h1>Feature Comparison</h1>
+      <div class="subtitle">Enterprise vs. SMB vs. Startup plans</div>
+    </div>
+
+    <div class="table-wrapper">
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="text-align:left;">Feature</th>
+              <th class="col-header">Starter <span class="sub">$49/mo</span></th>
+              <th class="col-header best">Professional <span class="sub">$99/mo</span></th>
+              <th class="col-header">Enterprise <span class="sub">Custom</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="feature-cell">User Limit</td>
+              <td>1,000</td>
+              <td class="highlight-col">10,000</td>
+              <td>Unlimited</td>
+            </tr>
+            <tr>
+              <td class="feature-cell">Analytics</td>
+              <td>Basic</td>
+              <td class="highlight-col">Advanced</td>
+              <td>Custom</td>
+            </tr>
+            <tr>
+              <td class="feature-cell">Support</td>
+              <td>Email</td>
+              <td class="highlight-col">Priority</td>
+              <td>24/7 Dedicated</td>
+            </tr>
+            <tr>
+              <td class="feature-cell">API Access</td>
+              <td><span class="x">✕</span></td>
+              <td class="highlight-col"><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td class="feature-cell">Custom Reports</td>
+              <td><span class="x">✕</span></td>
+              <td class="highlight-col"><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td class="feature-cell">White Label</td>
+              <td><span class="x">✕</span></td>
+              <td><span class="x">✕</span></td>
+              <td class="highlight-col"><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td class="feature-cell">SLA Guarantee</td>
+              <td>99%</td>
+              <td class="highlight-col">99.9%</td>
+              <td>99.99%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <span>⭐ <span class="best-tag">Best Value</span>: Professional plan recommended</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

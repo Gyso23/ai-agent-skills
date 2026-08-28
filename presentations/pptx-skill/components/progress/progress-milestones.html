@@ -1,0 +1,240 @@
+<!-- components/progress/progress-milestones.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 50px 60px;
+    background: #ffffff;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-header {
+    margin-bottom: 30px;
+  }
+
+  .slide-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2D2D2D;
+    letter-spacing: -0.5px;
+  }
+
+  .slide-header .subtitle {
+    font-size: 16px;
+    color: #6b7280;
+  }
+
+  .milestone-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px 0;
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .milestone-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .milestone-item .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .milestone-item .header .label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #2D2D2D;
+  }
+
+  .milestone-item .header .label .phase {
+    font-weight: 400;
+    color: #6b7280;
+    font-size: 12px;
+  }
+
+  .milestone-item .header .value {
+    font-weight: 600;
+    color: #00A3E0;
+    font-size: 14px;
+  }
+
+  .milestone-track {
+    position: relative;
+    height: 8px;
+    background: #f1f5f9;
+    border-radius: 20px;
+    overflow: visible;
+  }
+
+  .milestone-track .fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #0B4394, #00A3E0);
+    width: 62%;
+    position: relative;
+  }
+
+  .milestone-track .marker {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 3px solid #d1d5db;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    font-weight: 700;
+    color: #9ca3af;
+  }
+
+  .milestone-track .marker.completed {
+    border-color: #00A3E0;
+    background: #00A3E0;
+    color: #ffffff;
+  }
+
+  .milestone-track .marker.current {
+    border-color: #0B4394;
+    background: #0B4394;
+    color: #ffffff;
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+    box-shadow: 0 0 0 4px rgba(11, 67, 148, 0.15);
+  }
+
+  .milestone-track .marker .inner {
+    display: none;
+  }
+
+  .milestone-item .milestone-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #6b7280;
+    padding: 0 2px;
+  }
+
+  .milestone-item .milestone-labels .label-item {
+    text-align: center;
+    flex: 1;
+  }
+
+  .milestone-item .milestone-labels .label-item .name {
+    font-weight: 500;
+    color: #2D2D2D;
+    display: block;
+  }
+
+  .milestone-item .milestone-labels .label-item .date {
+    font-size: 10px;
+    color: #9ca3af;
+  }
+
+  .milestone-item .milestone-labels .label-item .status-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-right: 4px;
+  }
+
+  .milestone-item .milestone-labels .label-item .status-dot.green { background: #00A3E0; }
+  .milestone-item .milestone-labels .label-item .status-dot.blue { background: #0B4394; }
+  .milestone-item .milestone-labels .label-item .status-dot.gray { background: #d1d5db; }
+
+  .footer-note {
+    text-align: center;
+    font-size: 13px;
+    color: #6b7280;
+    margin-top: 8px;
+  }
+
+  .footer-note strong {
+    color: #2D2D2D;
+  }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="slide-header">
+      <h1>Project Timeline &amp; Milestones</h1>
+      <div class="subtitle">Q1 2025 Product Launch</div>
+    </div>
+
+    <div class="milestone-container">
+      <div class="milestone-item">
+        <div class="header">
+          <span class="label">Development Phase <span class="phase">• 6 of 10 sprints complete</span></span>
+          <span class="value">62%</span>
+        </div>
+        <div class="milestone-track">
+          <div class="fill" style="width:62%;"></div>
+          <span class="marker completed" style="left:10%;">✓</span>
+          <span class="marker completed" style="left:25%;">✓</span>
+          <span class="marker completed" style="left:40%;">✓</span>
+          <span class="marker current" style="left:55%;">●</span>
+          <span class="marker" style="left:70%;">•</span>
+          <span class="marker" style="left:85%;">•</span>
+          <span class="marker" style="left:100%;">•</span>
+        </div>
+        <div class="milestone-labels">
+          <div class="label-item"><span class="status-dot green"></span><span class="name">Design</span><span class="date">Done</span></div>
+          <div class="label-item"><span class="status-dot green"></span><span class="name">Dev</span><span class="date">Done</span></div>
+          <div class="label-item"><span class="status-dot green"></span><span class="name">Testing</span><span class="date">Done</span></div>
+          <div class="label-item"><span class="status-dot blue"></span><span class="name">QA</span><span class="date">Current</span></div>
+          <div class="label-item"><span class="status-dot gray"></span><span class="name">UAT</span><span class="date">Jan 15</span></div>
+          <div class="label-item"><span class="status-dot gray"></span><span class="name">Launch</span><span class="date">Feb 1</span></div>
+          <div class="label-item"><span class="status-dot gray"></span><span class="name">Review</span><span class="date">Feb 15</span></div>
+        </div>
+      </div>
+
+      <div class="milestone-item">
+        <div class="header">
+          <span class="label">Go-to-Market <span class="phase">• Pre-launch activities</span></span>
+          <span class="value">45%</span>
+        </div>
+        <div class="milestone-track">
+          <div class="fill" style="width:45%; background: linear-gradient(90deg, #4D6E9F, #00A3E0);"></div>
+          <span class="marker completed" style="left:15%;">✓</span>
+          <span class="marker completed" style="left:35%;">✓</span>
+          <span class="marker current" style="left:55%;">●</span>
+          <span class="marker" style="left:75%;">•</span>
+          <span class="marker" style="left:95%;">•</span>
+        </div>
+        <div class="milestone-labels">
+          <div class="label-item"><span class="status-dot green"></span><span class="name">Materials</span><span class="date">Done</span></div>
+          <div class="label-item"><span class="status-dot green"></span><span class="name">Training</span><span class="date">Done</span></div>
+          <div class="label-item"><span class="status-dot blue"></span><span class="name">Pricing</span><span class="date">Current</span></div>
+          <div class="label-item"><span class="status-dot gray"></span><span class="name">Campaign</span><span class="date">Jan 20</span></div>
+          <div class="label-item"><span class="status-dot gray"></span><span class="name">Launch</span><span class="date">Feb 1</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <strong>Current focus:</strong> QA Testing • <span style="color:#00A3E0;">5 blockers</span> identified, 3 resolved
+    </div>
+  </div>
+</body>
+</html>

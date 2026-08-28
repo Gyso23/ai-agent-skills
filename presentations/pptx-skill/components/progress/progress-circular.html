@@ -1,0 +1,197 @@
+<!-- components/progress/progress-circular.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 50px 60px;
+    background: #ffffff;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-header {
+    margin-bottom: 30px;
+  }
+
+  .slide-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2D2D2D;
+    letter-spacing: -0.5px;
+  }
+
+  .slide-header .subtitle {
+    font-size: 16px;
+    color: #6b7280;
+  }
+
+  .circular-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    align-content: center;
+  }
+
+  .circular-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .circular-item .circle {
+    position: relative;
+    width: 120px;
+    height: 120px;
+  }
+
+  .circular-item .circle svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  .circular-item .circle .bg {
+    fill: none;
+    stroke: #f1f5f9;
+    stroke-width: 8;
+  }
+
+  .circular-item .circle .progress {
+    fill: none;
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke-dasharray 1s ease;
+  }
+
+  .circular-item .circle .center-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  .circular-item .circle .center-text .value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2D2D2D;
+  }
+
+  .circular-item .circle .center-text .label {
+    font-size: 10px;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .circular-item .item-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #2D2D2D;
+    margin-top: 12px;
+  }
+
+  .circular-item .item-sub {
+    font-size: 12px;
+    color: #6b7280;
+  }
+
+  .circular-item .item-status {
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  .circular-item .item-status.good { color: #00A3E0; }
+  .circular-item .item-status.warning { color: #d97706; }
+  .circular-item .item-status.danger { color: #dc2626; }
+
+  .p-1 { stroke: #00A3E0; stroke-dasharray: 282.7 339.3; }
+  .p-2 { stroke: #0B4394; stroke-dasharray: 259.2 339.3; }
+  .p-3 { stroke: #4D6E9F; stroke-dasharray: 216.0 339.3; }
+  .p-4 { stroke: #2D2D2D; stroke-dasharray: 162.0 339.3; }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="slide-header">
+      <h1>Department Performance</h1>
+      <div class="subtitle">Q4 2024 Key Metrics</div>
+    </div>
+
+    <div class="circular-grid">
+      <div class="circular-item">
+        <div class="circle">
+          <svg viewBox="0 0 120 120">
+            <circle class="bg" cx="60" cy="60" r="54"/>
+            <circle class="progress p-1" cx="60" cy="60" r="54"/>
+          </svg>
+          <div class="center-text">
+            <div class="value">83%</div>
+            <div class="label">Revenue</div>
+          </div>
+        </div>
+        <div class="item-label">Sales</div>
+        <div class="item-sub">$37.5M of $45M</div>
+        <div class="item-status good">● Exceeding Target</div>
+      </div>
+
+      <div class="circular-item">
+        <div class="circle">
+          <svg viewBox="0 0 120 120">
+            <circle class="bg" cx="60" cy="60" r="54"/>
+            <circle class="progress p-2" cx="60" cy="60" r="54"/>
+          </svg>
+          <div class="center-text">
+            <div class="value">76%</div>
+            <div class="label">Users</div>
+          </div>
+        </div>
+        <div class="item-label">Product</div>
+        <div class="item-sub">1,847 of 2,400</div>
+        <div class="item-status good">● On Track</div>
+      </div>
+
+      <div class="circular-item">
+        <div class="circle">
+          <svg viewBox="0 0 120 120">
+            <circle class="bg" cx="60" cy="60" r="54"/>
+            <circle class="progress p-3" cx="60" cy="60" r="54"/>
+          </svg>
+          <div class="center-text">
+            <div class="value">64%</div>
+            <div class="label">NPS</div>
+          </div>
+        </div>
+        <div class="item-label">Customer</div>
+        <div class="item-sub">Target: 80</div>
+        <div class="item-status warning">● At Risk</div>
+      </div>
+
+      <div class="circular-item">
+        <div class="circle">
+          <svg viewBox="0 0 120 120">
+            <circle class="bg" cx="60" cy="60" r="54"/>
+            <circle class="progress p-4" cx="60" cy="60" r="54"/>
+          </svg>
+          <div class="center-text">
+            <div class="value">48%</div>
+            <div class="label">Market</div>
+          </div>
+        </div>
+        <div class="item-label">Growth</div>
+        <div class="item-sub">Target: 60%</div>
+        <div class="item-status danger">● Behind</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

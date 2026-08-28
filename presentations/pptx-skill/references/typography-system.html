@@ -1,0 +1,1103 @@
+<!-- references/typography-system.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #f5f5f0;
+    padding: 40px;
+  }
+
+  .page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 48px 56px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border: 1px solid #e8e8e0;
+  }
+
+  .header {
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid #f0f0ea;
+  }
+
+  .header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2D2D2D;
+    letter-spacing: -0.5px;
+  }
+
+  .header h1 span {
+    color: #00A3E0;
+  }
+
+  .header .subtitle {
+    font-size: 16px;
+    color: #6b7280;
+    font-weight: 400;
+    margin-top: 4px;
+  }
+
+  .header .tagline {
+    font-size: 13px;
+    color: #4D6E9F;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .section-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #2D2D2D;
+    margin: 40px 0 20px 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0ea;
+  }
+
+  .section-title .count {
+    font-weight: 400;
+    color: #9ca3af;
+    font-size: 14px;
+  }
+
+  .section-title .badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 12px;
+    border-radius: 12px;
+    background: #e1f3fd;
+    color: #0B4394;
+    margin-left: 10px;
+  }
+
+  /* ======================================== */
+  /* TYPOGRAPHY DISPLAY CARDS */
+  /* ======================================== */
+  .type-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .type-card {
+    background: #fafbfc;
+    border-radius: 10px;
+    padding: 20px 24px 24px 24px;
+    border: 1px solid #e5e7eb;
+  }
+
+  .type-card .label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .type-card .label .specs {
+    font-weight: 400;
+    text-transform: none;
+    font-size: 11px;
+    color: #cbd5e1;
+  }
+
+  .type-card .sample {
+    color: #2D2D2D;
+    line-height: 1.3;
+  }
+
+  .type-card .sample .highlight {
+    color: #00A3E0;
+  }
+
+  .type-card .sample .accent {
+    color: #0B4394;
+  }
+
+  .type-card .sample .muted {
+    color: #6b7280;
+  }
+
+  .type-card .sample .light {
+    color: #9ca3af;
+  }
+
+  .type-card .sample .bold { font-weight: 700; }
+  .type-card .sample .semibold { font-weight: 600; }
+  .type-card .sample .medium { font-weight: 500; }
+  .type-card .sample .regular { font-weight: 400; }
+  .type-card .sample .light-weight { font-weight: 300; }
+  .type-card .sample .thin { font-weight: 200; }
+  .type-card .sample .italic { font-style: italic; }
+  .type-card .sample .uppercase { text-transform: uppercase; }
+  .type-card .sample .lowercase { text-transform: lowercase; }
+  .type-card .sample .capitalize { text-transform: capitalize; }
+  .type-card .sample .tracked { letter-spacing: 1.5px; }
+  .type-card .sample .tracked-wide { letter-spacing: 3px; }
+  .type-card .sample .leading-tight { line-height: 1.2; }
+  .type-card .sample .leading-normal { line-height: 1.5; }
+  .type-card .sample .leading-loose { line-height: 1.8; }
+
+  .type-card .usage {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #f1f5f9;
+  }
+
+  .type-card .usage code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #0B4394;
+    background: #e1f3fd;
+    padding: 1px 8px;
+    border-radius: 4px;
+  }
+
+  /* ======================================== */
+  /* HEADING STYLES */
+  /* ======================================== */
+  .heading-h1 { font-size: 48px; font-weight: 700; letter-spacing: -1.5px; }
+  .heading-h1-alt { font-size: 44px; font-weight: 300; letter-spacing: -0.5px; }
+
+  .heading-h2 { font-size: 36px; font-weight: 700; letter-spacing: -1px; }
+  .heading-h2-alt { font-size: 32px; font-weight: 300; letter-spacing: -0.5px; }
+
+  .heading-h3 { font-size: 28px; font-weight: 600; letter-spacing: -0.5px; }
+  .heading-h3-alt { font-size: 24px; font-weight: 400; letter-spacing: -0.3px; }
+
+  .heading-h4 { font-size: 22px; font-weight: 600; letter-spacing: -0.3px; }
+  .heading-h4-alt { font-size: 20px; font-weight: 400; }
+
+  .heading-h5 { font-size: 18px; font-weight: 600; }
+  .heading-h5-alt { font-size: 16px; font-weight: 500; }
+
+  .heading-h6 { font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  .heading-h6-alt { font-size: 14px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* ======================================== */
+  /* BODY TEXT STYLES */
+  /* ======================================== */
+  .body-large { font-size: 18px; font-weight: 400; line-height: 1.6; }
+  .body-large-medium { font-size: 18px; font-weight: 500; line-height: 1.6; }
+
+  .body-base { font-size: 16px; font-weight: 400; line-height: 1.6; }
+  .body-base-medium { font-size: 16px; font-weight: 500; line-height: 1.6; }
+
+  .body-small { font-size: 14px; font-weight: 400; line-height: 1.5; }
+  .body-small-medium { font-size: 14px; font-weight: 500; line-height: 1.5; }
+
+  .body-caption { font-size: 12px; font-weight: 400; line-height: 1.4; color: #6b7280; }
+  .body-caption-medium { font-size: 12px; font-weight: 500; line-height: 1.4; color: #6b7280; }
+
+  .body-micro { font-size: 10px; font-weight: 400; line-height: 1.3; color: #9ca3af; }
+  .body-micro-medium { font-size: 10px; font-weight: 500; line-height: 1.3; color: #9ca3af; }
+
+  /* ======================================== */
+  /* SPECIAL TEXT STYLES */
+  /* ======================================== */
+  .text-hero { font-size: 64px; font-weight: 700; letter-spacing: -2px; line-height: 1.1; }
+  .text-hero-light { font-size: 56px; font-weight: 300; letter-spacing: -1.5px; line-height: 1.1; }
+
+  .text-display { font-size: 40px; font-weight: 700; letter-spacing: -1px; line-height: 1.2; }
+  .text-display-light { font-size: 36px; font-weight: 300; letter-spacing: -0.5px; line-height: 1.2; }
+
+  .text-quote { font-size: 24px; font-weight: 400; line-height: 1.6; color: #0B4394; font-style: italic; }
+  .text-quote-large { font-size: 28px; font-weight: 300; line-height: 1.5; color: #0B4394; font-style: italic; }
+
+  .text-stat { font-size: 56px; font-weight: 700; letter-spacing: -2px; color: #00A3E0; line-height: 1; }
+  .text-stat-large { font-size: 72px; font-weight: 700; letter-spacing: -3px; color: #00A3E0; line-height: 1; }
+
+  .text-kpi { font-size: 42px; font-weight: 700; letter-spacing: -1.5px; color: #2D2D2D; line-height: 1; }
+  .text-kpi-large { font-size: 52px; font-weight: 700; letter-spacing: -2px; color: #2D2D2D; line-height: 1; }
+
+  .text-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: #6b7280; }
+  .text-label-dark { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: #2D2D2D; }
+
+  .text-tag { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; padding: 2px 10px; border-radius: 12px; display: inline-block; }
+  .text-tag-cyan { background: #e1f3fd; color: #0B4394; }
+  .text-tag-navy { background: #0B4394; color: #ffffff; }
+  .text-tag-steel { background: #4D6E9F; color: #ffffff; }
+  .text-tag-ice { background: #E1F3FD; color: #0B4394; }
+  .text-tag-charcoal { background: #2D2D2D; color: #ffffff; }
+
+  /* ======================================== */
+  /* COLOR VARIANTS */
+  /* ======================================== */
+  .text-navy { color: #0B4394; }
+  .text-cyan { color: #00A3E0; }
+  .text-steel { color: #4D6E9F; }
+  .text-ice { color: #E1F3FD; }
+  .text-charcoal { color: #2D2D2D; }
+  .text-white { color: #ffffff; }
+  .text-muted { color: #6b7280; }
+  .text-light { color: #9ca3af; }
+  .text-success { color: #059669; }
+  .text-error { color: #dc2626; }
+  .text-warning { color: #d97706; }
+
+  /* ======================================== */
+  /* DARK BACKGROUND EXAMPLES */
+  /* ======================================== */
+  .dark-bg {
+    background: #0B4394;
+    padding: 24px 28px;
+    border-radius: 10px;
+    color: #ffffff;
+    margin-top: 8px;
+  }
+
+  .dark-bg .text-muted { color: #E1F3FD; opacity: 0.7; }
+  .dark-bg .text-light { color: #E1F3FD; opacity: 0.5; }
+
+  .dark-bg-charcoal {
+    background: #2D2D2D;
+    padding: 24px 28px;
+    border-radius: 10px;
+    color: #ffffff;
+    margin-top: 8px;
+  }
+
+  .dark-bg-charcoal .text-muted { color: #9ca3af; }
+  .dark-bg-charcoal .text-light { color: #6b7280; }
+
+  /* ======================================== */
+  /* RESPONSIVE GRID FOR FULL-WIDTH DISPLAY */
+  /* ======================================== */
+  .full-width-demo {
+    background: #fafbfc;
+    border-radius: 10px;
+    padding: 28px 32px;
+    border: 1px solid #e5e7eb;
+    margin-bottom: 16px;
+  }
+
+  .full-width-demo .label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .full-width-demo .label .specs {
+    font-weight: 400;
+    text-transform: none;
+    color: #cbd5e1;
+  }
+
+  /* ======================================== */
+  /* FONT FAMILY DISPLAY */
+  /* ======================================== */
+  .font-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .font-card {
+    background: #fafbfc;
+    border-radius: 10px;
+    padding: 20px 24px;
+    border: 1px solid #e5e7eb;
+    text-align: center;
+  }
+
+  .font-card .font-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2D2D2D;
+    margin-bottom: 4px;
+  }
+
+  .font-card .font-sample {
+    font-size: 28px;
+    color: #2D2D2D;
+    margin: 8px 0;
+  }
+
+  .font-card .font-desc {
+    font-size: 12px;
+    color: #6b7280;
+  }
+
+  .font-card .font-usage {
+    font-size: 11px;
+    color: #9ca3af;
+    font-family: 'JetBrains Mono', monospace;
+    background: #f1f5f9;
+    padding: 2px 10px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-top: 4px;
+  }
+
+  .font-inter { font-family: 'Inter', -apple-system, sans-serif; }
+  .font-georgia { font-family: 'Georgia', 'Times New Roman', serif; }
+  .font-mono { font-family: 'JetBrains Mono', 'Consolas', monospace; }
+
+  /* ======================================== */
+  /* SPACING SCALE */
+  /* ======================================== */
+  .spacing-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .spacing-item {
+    text-align: center;
+    padding: 12px 8px;
+    background: #fafbfc;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+  }
+
+  .spacing-item .box {
+    background: #00A3E0;
+    border-radius: 4px;
+    margin: 0 auto 6px auto;
+    opacity: 0.6;
+  }
+
+  .spacing-item .name {
+    font-size: 11px;
+    font-weight: 500;
+    color: #2D2D2D;
+  }
+
+  .spacing-item .value {
+    font-size: 10px;
+    color: #9ca3af;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ======================================== */
+  /* FOOTER */
+  /* ======================================== */
+  .footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px solid #f0f0ea;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #9ca3af;
+  }
+
+  .footer .brand-tag {
+    font-weight: 500;
+    color: #6b7280;
+    letter-spacing: 0.5px;
+  }
+
+  .footer .brand-tag strong { color: #2D2D2D; }
+
+  .footer .brand-tag .dot { color: #00A3E0; margin: 0 4px; }
+
+  @media (max-width: 768px) {
+    .page-container { padding: 24px; }
+    .type-grid { grid-template-columns: 1fr; }
+    .font-grid { grid-template-columns: 1fr; }
+    .spacing-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>Typography <span>System</span></h1>
+    <div class="subtitle">FBC Holdings — Complete typographic scale and styles</div>
+    <div class="tagline">strength · diversity · service</div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- FONT FAMILIES -->
+  <!-- ======================================== -->
+  <div class="section-title">
+    Font Families <span class="count">— 3 primary fonts</span>
+  </div>
+
+  <div class="font-grid">
+    <div class="font-card">
+      <div class="font-name">Inter</div>
+      <div class="font-sample font-inter" style="font-weight:600;">Aa Bb Cc</div>
+      <div class="font-desc">Primary sans-serif • Clean, modern, highly legible</div>
+      <div class="font-usage">font-family: 'Inter', -apple-system, sans-serif;</div>
+    </div>
+
+    <div class="font-card">
+      <div class="font-name">Georgia</div>
+      <div class="font-sample font-georgia">Aa Bb Cc</div>
+      <div class="font-desc">Serif • Classic, trustworthy, formal</div>
+      <div class="font-usage">font-family: 'Georgia', 'Times New Roman', serif;</div>
+    </div>
+
+    <div class="font-card">
+      <div class="font-name">JetBrains Mono</div>
+      <div class="font-sample font-mono">Aa Bb Cc</div>
+      <div class="font-desc">Monospace • Code, data, technical content</div>
+      <div class="font-usage">font-family: 'JetBrains Mono', monospace;</div>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- HEADING STYLES -->
+  <!-- ======================================== -->
+  <div class="section-title">
+    Headings <span class="count">— 6 levels, 2 styles each</span>
+    <span class="badge">Primary</span>
+  </div>
+
+  <div class="type-grid">
+    <div class="type-card">
+      <div class="label">
+        H1 — Page Title
+        <span class="specs">48px / 700 / -1.5px</span>
+      </div>
+      <div class="sample heading-h1">The Future of <span class="highlight">Business</span></div>
+      <div class="usage">Use for: <code>Title slides, section openers</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        H1 Alt — Light Title
+        <span class="specs">44px / 300 / -0.5px</span>
+      </div>
+      <div class="sample heading-h1-alt">The Future of <span class="highlight">Business</span></div>
+      <div class="usage">Use for: <code>Elegant titles, consulting decks</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        H2 — Section Title
+        <span class="specs">36px / 700 / -1px</span>
+      </div>
+      <div class="sample heading-h2">Strategic <span class="highlight">Growth</span> Initiatives</div>
+      <div class="usage">Use for: <code>Major section headers, KPI titles</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        H2 Alt — Light Section
+        <span class="specs">32px / 300 / -0.5px</span>
+      </div>
+      <div class="sample heading-h2-alt">Strategic <span class="highlight">Growth</span> Initiatives</div>
+      <div class="usage">Use for: <code>Subtle section titles, modern layouts</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        H3 — Sub-Section
+        <span class="specs">28px / 600 / -0.5px</span>
+      </div>
+      <div class="sample heading-h3">Revenue <span class="highlight">Performance</span> Dashboard</div>
+      <div class="usage">Use for: <code>Sub-section headers, chart titles</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        H3 Alt — Sub-Section Light
+        <span class="specs">24px / 400 / -0.3px</span>
+      </div>
+      <div class="sample heading-h3-alt">Revenue <span class="highlight">Performance</span> Dashboard</div>
+      <div class="usage">Use for: <code>Softer sub-headers, content labels</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        H4 — Card Title
+        <span class="specs">22px / 600 / -0.3px</span>
+      </div>
+      <div class="sample heading-h4">Customer <span class="highlight">Engagement</span> Metrics</div>
+      <div class="usage">Use for: <code>Card titles, list headers</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        H4 Alt — Card Title Light
+        <span class="specs">20px / 400</span>
+      </div>
+      <div class="sample heading-h4-alt">Customer <span class="highlight">Engagement</span> Metrics</div>
+      <div class="usage">Use for: <code>Subtle card titles, data labels</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        H5 — Item Title
+        <span class="specs">18px / 600</span>
+      </div>
+      <div class="sample heading-h5">Quarterly <span class="highlight">Performance</span> Review</div>
+      <div class="usage">Use for: <code>List items, feature names</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        H5 Alt — Item Title Light
+        <span class="specs">16px / 500</span>
+      </div>
+      <div class="sample heading-h5-alt">Quarterly <span class="highlight">Performance</span> Review</div>
+      <div class="usage">Use for: <code>Subdued item titles, metadata</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        H6 — Small Header
+        <span class="specs">15px / 600 / 0.5px / UPPER</span>
+      </div>
+      <div class="sample heading-h6">Key <span class="highlight">Performance</span> Indicators</div>
+      <div class="usage">Use for: <code>Small headers, labels, badges</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        H6 Alt — Small Header
+        <span class="specs">14px / 500 / 1px / UPPER</span>
+      </div>
+      <div class="sample heading-h6-alt">Key <span class="highlight">Performance</span> Indicators</div>
+      <div class="usage">Use for: <code>Subtle labels, metadata headers</code></div>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- BODY TEXT STYLES -->
+  <!-- ======================================== -->
+  <div class="section-title">
+    Body Text <span class="count">— 5 sizes, 2 weights each</span>
+    <span class="badge">Body</span>
+  </div>
+
+  <div class="type-grid">
+    <div class="type-card">
+      <div class="label">
+        Body Large
+        <span class="specs">18px / 400 / 1.6</span>
+      </div>
+      <div class="sample body-large">
+        FBC Holdings is committed to delivering exceptional value through <span class="highlight">innovation</span> and <span class="accent">strategic growth</span> across all markets.
+      </div>
+      <div class="usage">Use for: <code>Hero text, lead paragraphs</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        Body Large Medium
+        <span class="specs">18px / 500 / 1.6</span>
+      </div>
+      <div class="sample body-large-medium">
+        FBC Holdings is committed to delivering exceptional value through <span class="highlight">innovation</span> and <span class="accent">strategic growth</span> across all markets.
+      </div>
+      <div class="usage">Use for: <code>Emphasized lead text</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        Body Base
+        <span class="specs">16px / 400 / 1.6</span>
+      </div>
+      <div class="sample body-base">
+        Our comprehensive approach combines <span class="highlight">technology</span>, talent, and strategic partnerships to drive sustainable growth and market leadership.
+      </div>
+      <div class="usage">Use for: <code>Standard body text, paragraphs</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        Body Base Medium
+        <span class="specs">16px / 500 / 1.6</span>
+      </div>
+      <div class="sample body-base-medium">
+        Our comprehensive approach combines <span class="highlight">technology</span>, talent, and strategic partnerships to drive sustainable growth and market leadership.
+      </div>
+      <div class="usage">Use for: <code>Emphasized body text</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        Body Small
+        <span class="specs">14px / 400 / 1.5</span>
+      </div>
+      <div class="sample body-small">
+        Our approach combines <span class="highlight">technology</span>, talent, and strategic partnerships to drive sustainable growth.
+      </div>
+      <div class="usage">Use for: <code>Supporting text, descriptions</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        Body Small Medium
+        <span class="specs">14px / 500 / 1.5</span>
+      </div>
+      <div class="sample body-small-medium">
+        Our approach combines <span class="highlight">technology</span>, talent, and strategic partnerships to drive sustainable growth.
+      </div>
+      <div class="usage">Use for: <code>Emphasized supporting text</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        Caption
+        <span class="specs">12px / 400 / 1.4</span>
+      </div>
+      <div class="sample body-caption">
+        <span class="highlight">Note:</span> All figures are subject to quarterly review and adjustment based on market conditions.
+      </div>
+      <div class="usage">Use for: <code>Footnotes, captions, metadata</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        Caption Medium
+        <span class="specs">12px / 500 / 1.4</span>
+      </div>
+      <div class="sample body-caption-medium">
+        <span class="highlight">Note:</span> All figures are subject to quarterly review and adjustment based on market conditions.
+      </div>
+      <div class="usage">Use for: <code>Important captions, labels</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        Micro
+        <span class="specs">10px / 400 / 1.3</span>
+      </div>
+      <div class="sample body-micro">
+        Source: Internal data • Updated quarterly • Confidential
+      </div>
+      <div class="usage">Use for: <code>Fine print, sources, legal text</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        Micro Medium
+        <span class="specs">10px / 500 / 1.3</span>
+      </div>
+      <div class="sample body-micro-medium">
+        Source: Internal data • Updated quarterly • Confidential
+      </div>
+      <div class="usage">Use for: <code>Important fine print</code></div>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- SPECIAL TEXT STYLES -->
+  <!-- ======================================== -->
+  <div class="section-title">
+    Special Text Styles <span class="count">— Hero, Display, Quote, Stats</span>
+    <span class="badge">Accent</span>
+  </div>
+
+  <div class="type-grid">
+    <div class="type-card">
+      <div class="label">
+        Hero
+        <span class="specs">64px / 700 / -2px / 1.1</span>
+      </div>
+      <div class="sample text-hero">Transforming <span class="highlight">Business</span></div>
+      <div class="usage">Use for: <code>Bold statement slides, covers</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        Hero Light
+        <span class="specs">56px / 300 / -1.5px / 1.1</span>
+      </div>
+      <div class="sample text-hero-light">Transforming <span class="highlight">Business</span></div>
+      <div class="usage">Use for: <code>Elegant hero statements</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        Display
+        <span class="specs">40px / 700 / -1px / 1.2</span>
+      </div>
+      <div class="sample text-display">Strategic <span class="highlight">Growth</span> Plan</div>
+      <div class="usage">Use for: <code>Section emphasis, key messages</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        Display Light
+        <span class="specs">36px / 300 / -0.5px / 1.2</span>
+      </div>
+      <div class="sample text-display-light">Strategic <span class="highlight">Growth</span> Plan</div>
+      <div class="usage">Use for: <code>Softer emphasis</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        Quote
+        <span class="specs">24px / 400 / italic / 1.6</span>
+      </div>
+      <div class="sample text-quote">"Innovation distinguishes between a leader and a follower."</div>
+      <div class="usage">Use for: <code>Testimonials, leadership quotes</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        Quote Large
+        <span class="specs">28px / 300 / italic / 1.5</span>
+      </div>
+      <div class="sample text-quote-large">"Innovation distinguishes between a leader and a follower."</div>
+      <div class="usage">Use for: <code>Featured quotes, testimonials</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        Stat Number
+        <span class="specs">56px / 700 / -2px / 1</span>
+      </div>
+      <div class="sample text-stat">$45.2M</div>
+      <div class="usage">Use for: <code>Large numbers, KPIs, metrics</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        Stat Number Large
+        <span class="specs">72px / 700 / -3px / 1</span>
+      </div>
+      <div class="sample text-stat-large">$45.2M</div>
+      <div class="usage">Use for: <code>Hero metrics, major KPIs</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        KPI Value
+        <span class="specs">42px / 700 / -1.5px / 1</span>
+      </div>
+      <div class="sample text-kpi">1,847</div>
+      <div class="usage">Use for: <code>KPI card values</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        KPI Value Large
+        <span class="specs">52px / 700 / -2px / 1</span>
+      </div>
+      <div class="sample text-kpi-large">1,847</div>
+      <div class="usage">Use for: <code>Hero KPI values</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        Label
+        <span class="specs">11px / 600 / 0.8px / UPPER</span>
+      </div>
+      <div class="sample text-label">Key Performance Indicators</div>
+      <div class="usage">Use for: <code>Section labels, KPI labels</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        Label Dark
+        <span class="specs">11px / 600 / 0.8px / UPPER</span>
+      </div>
+      <div class="sample text-label-dark">Key Performance Indicators</div>
+      <div class="usage">Use for: <code>Labels on dark backgrounds</code></div>
+    </div>
+
+    <div class="type-card">
+      <div class="label">
+        Tag
+        <span class="specs">10px / 500 / 0.5px / UPPER</span>
+      </div>
+      <div class="sample">
+        <span class="text-tag text-tag-cyan">New Feature</span>
+        <span class="text-tag text-tag-navy">Enterprise</span>
+        <span class="text-tag text-tag-steel">Coming Soon</span>
+      </div>
+      <div class="usage">Use for: <code>Status labels, tags, badges</code></div>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- COLOR VARIANTS -->
+  <!-- ======================================== -->
+  <div class="section-title">
+    Color Variants <span class="count">— Semantic text colors</span>
+    <span class="badge">Palette</span>
+  </div>
+
+  <div class="full-width-demo">
+    <div class="label">Text Colors</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin-top:6px;">
+      <div><span class="text-navy" style="font-weight:600;font-size:16px;">Navy #0B4394</span></div>
+      <div><span class="text-cyan" style="font-weight:600;font-size:16px;">Cyan #00A3E0</span></div>
+      <div><span class="text-steel" style="font-weight:600;font-size:16px;">Steel #4D6E9F</span></div>
+      <div><span class="text-charcoal" style="font-weight:600;font-size:16px;">Charcoal #2D2D2D</span></div>
+      <div><span class="text-muted" style="font-weight:500;font-size:16px;">Muted #6b7280</span></div>
+      <div><span class="text-light" style="font-weight:400;font-size:16px;">Light #9ca3af</span></div>
+      <div><span class="text-success" style="font-weight:600;font-size:16px;">Success #059669</span></div>
+      <div><span class="text-error" style="font-weight:600;font-size:16px;">Error #dc2626</span></div>
+      <div><span class="text-warning" style="font-weight:600;font-size:16px;">Warning #d97706</span></div>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- DARK BACKGROUND EXAMPLES -->
+  <!-- ======================================== -->
+  <div class="section-title">
+    Dark Background Usage <span class="count">— White and light text</span>
+    <span class="badge">Inverse</span>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+    <div class="dark-bg">
+      <div style="font-size:24px; font-weight:600; color:#ffffff; margin-bottom:4px;">Navy Background</div>
+      <div style="font-size:16px; color:#E1F3FD; margin-bottom:8px;">This is body text on a navy background.</div>
+      <div style="font-size:14px; color:#E1F3FD; opacity:0.7;">Muted supporting text with good contrast.</div>
+      <div style="font-size:12px; color:#E1F3FD; opacity:0.5;">Fine print and captions remain readable.</div>
+    </div>
+
+    <div class="dark-bg-charcoal">
+      <div style="font-size:24px; font-weight:600; color:#ffffff; margin-bottom:4px;">Charcoal Background</div>
+      <div style="font-size:16px; color:#e5e7eb; margin-bottom:8px;">This is body text on a charcoal background.</div>
+      <div style="font-size:14px; color:#9ca3af;">Muted supporting text with good contrast.</div>
+      <div style="font-size:12px; color:#6b7280;">Fine print and captions remain readable.</div>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- SPACING SCALE -->
+  <!-- ======================================== -->
+  <div class="section-title">
+    Spacing Scale <span class="count">— 8px grid system</span>
+    <span class="badge">Layout</span>
+  </div>
+
+  <div class="spacing-grid">
+    <div class="spacing-item">
+      <div class="box" style="width:4px; height:4px;"></div>
+      <div class="name">XS</div>
+      <div class="value">4px</div>
+    </div>
+    <div class="spacing-item">
+      <div class="box" style="width:8px; height:8px;"></div>
+      <div class="name">SM</div>
+      <div class="value">8px</div>
+    </div>
+    <div class="spacing-item">
+      <div class="box" style="width:12px; height:12px;"></div>
+      <div class="name">MD</div>
+      <div class="value">12px</div>
+    </div>
+    <div class="spacing-item">
+      <div class="box" style="width:16px; height:16px;"></div>
+      <div class="name">BASE</div>
+      <div class="value">16px</div>
+    </div>
+    <div class="spacing-item">
+      <div class="box" style="width:24px; height:24px;"></div>
+      <div class="name">LG</div>
+      <div class="value">24px</div>
+    </div>
+    <div class="spacing-item">
+      <div class="box" style="width:32px; height:32px;"></div>
+      <div class="name">XL</div>
+      <div class="value">32px</div>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- QUICK REFERENCE TABLE -->
+  <!-- ======================================== -->
+  <div class="section-title">
+    Quick Reference <span class="count">— All styles at a glance</span>
+    <span class="badge">Cheatsheet</span>
+  </div>
+
+  <div style="overflow-x:auto;">
+    <table style="width:100%; border-collapse:collapse; font-size:13px; background:#fafbfc; border-radius:10px; overflow:hidden; border:1px solid #e5e7eb;">
+      <thead>
+        <tr style="background:#0B4394; color:#ffffff;">
+          <th style="padding:10px 14px; text-align:left; font-weight:600;">Style</th>
+          <th style="padding:10px 14px; text-align:left; font-weight:600;">Font Size</th>
+          <th style="padding:10px 14px; text-align:left; font-weight:600;">Weight</th>
+          <th style="padding:10px 14px; text-align:left; font-weight:600;">Letter Spacing</th>
+          <th style="padding:10px 14px; text-align:left; font-weight:600;">Line Height</th>
+          <th style="padding:10px 14px; text-align:left; font-weight:600;">Use Case</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid #e5e7eb;">
+          <td style="padding:8px 14px; font-weight:600;">H1</td>
+          <td style="padding:8px 14px;">48px</td>
+          <td style="padding:8px 14px;">700</td>
+          <td style="padding:8px 14px;">-1.5px</td>
+          <td style="padding:8px 14px;">1.1</td>
+          <td style="padding:8px 14px;">Title slides, covers</td>
+        </tr>
+        <tr style="border-bottom:1px solid #e5e7eb; background:#f8fafc;">
+          <td style="padding:8px 14px; font-weight:600;">H2</td>
+          <td style="padding:8px 14px;">36px</td>
+          <td style="padding:8px 14px;">700</td>
+          <td style="padding:8px 14px;">-1px</td>
+          <td style="padding:8px 14px;">1.2</td>
+          <td style="padding:8px 14px;">Section headers</td>
+        </tr>
+        <tr style="border-bottom:1px solid #e5e7eb;">
+          <td style="padding:8px 14px; font-weight:600;">H3</td>
+          <td style="padding:8px 14px;">28px</td>
+          <td style="padding:8px 14px;">600</td>
+          <td style="padding:8px 14px;">-0.5px</td>
+          <td style="padding:8px 14px;">1.2</td>
+          <td style="padding:8px 14px;">Sub-section headers</td>
+        </tr>
+        <tr style="border-bottom:1px solid #e5e7eb; background:#f8fafc;">
+          <td style="padding:8px 14px; font-weight:600;">H4</td>
+          <td style="padding:8px 14px;">22px</td>
+          <td style="padding:8px 14px;">600</td>
+          <td style="padding:8px 14px;">-0.3px</td>
+          <td style="padding:8px 14px;">1.3</td>
+          <td style="padding:8px 14px;">Card titles, list headers</td>
+        </tr>
+        <tr style="border-bottom:1px solid #e5e7eb;">
+          <td style="padding:8px 14px; font-weight:600;">H5</td>
+          <td style="padding:8px 14px;">18px</td>
+          <td style="padding:8px 14px;">600</td>
+          <td style="padding:8px 14px;">0</td>
+          <td style="padding:8px 14px;">1.3</td>
+          <td style="padding:8px 14px;">Item titles, features</td>
+        </tr>
+        <tr style="border-bottom:1px solid #e5e7eb; background:#f8fafc;">
+          <td style="padding:8px 14px; font-weight:600;">H6</td>
+          <td style="padding:8px 14px;">15px</td>
+          <td style="padding:8px 14px;">600</td>
+          <td style="padding:8px 14px;">0.5px (UPPER)</td>
+          <td style="padding:8px 14px;">1.3</td>
+          <td style="padding:8px 14px;">Labels, badges, tags</td>
+        </tr>
+        <tr style="border-bottom:1px solid #e5e7eb;">
+          <td style="padding:8px 14px; font-weight:600;">Body Large</td>
+          <td style="padding:8px 14px;">18px</td>
+          <td style="padding:8px 14px;">400</td>
+          <td style="padding:8px 14px;">0</td>
+          <td style="padding:8px 14px;">1.6</td>
+          <td style="padding:8px 14px;">Lead text, hero body</td>
+        </tr>
+        <tr style="border-bottom:1px solid #e5e7eb; background:#f8fafc;">
+          <td style="padding:8px 14px; font-weight:600;">Body Base</td>
+          <td style="padding:8px 14px;">16px</td>
+          <td style="padding:8px 14px;">400</td>
+          <td style="padding:8px 14px;">0</td>
+          <td style="padding:8px 14px;">1.6</td>
+          <td style="padding:8px 14px;">Standard body text</td>
+        </tr>
+        <tr style="border-bottom:1px solid #e5e7eb;">
+          <td style="padding:8px 14px; font-weight:600;">Body Small</td>
+          <td style="padding:8px 14px;">14px</td>
+          <td style="padding:8px 14px;">400</td>
+          <td style="padding:8px 14px;">0</td>
+          <td style="padding:8px 14px;">1.5</td>
+          <td style="padding:8px 14px;">Supporting text</td>
+        </tr>
+        <tr style="border-bottom:1px solid #e5e7eb; background:#f8fafc;">
+          <td style="padding:8px 14px; font-weight:600;">Caption</td>
+          <td style="padding:8px 14px;">12px</td>
+          <td style="padding:8px 14px;">400</td>
+          <td style="padding:8px 14px;">0</td>
+          <td style="padding:8px 14px;">1.4</td>
+          <td style="padding:8px 14px;">Footnotes, metadata</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 14px; font-weight:600;">Micro</td>
+          <td style="padding:8px 14px;">10px</td>
+          <td style="padding:8px 14px;">400</td>
+          <td style="padding:8px 14px;">0</td>
+          <td style="padding:8px 14px;">1.3</td>
+          <td style="padding:8px 14px;">Fine print, sources</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- USAGE GUIDELINES -->
+  <!-- ======================================== -->
+  <div class="section-title">
+    Usage Guidelines <span class="count">— Best practices</span>
+    <span class="badge">Rules</span>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px;">
+    <div style="background:#fafbfc; border-radius:10px; padding:16px 20px; border:1px solid #e5e7eb;">
+      <div style="font-size:13px; font-weight:600; color:#2D2D2D; margin-bottom:4px;">📐 Hierarchy</div>
+      <div style="font-size:13px; color:#6b7280; line-height:1.5;">
+        Maintain clear visual hierarchy. Use H1 for titles, H2 for sections, H3 for subsections, and body for content.
+      </div>
+    </div>
+
+    <div style="background:#fafbfc; border-radius:10px; padding:16px 20px; border:1px solid #e5e7eb;">
+      <div style="font-size:13px; font-weight:600; color:#2D2D2D; margin-bottom:4px;">🎨 Contrast</div>
+      <div style="font-size:13px; color:#6b7280; line-height:1.5;">
+        Ensure 4.5:1 contrast for body text, 3:1 for large text. Use Navy or Charcoal on white backgrounds.
+      </div>
+    </div>
+
+    <div style="background:#fafbfc; border-radius:10px; padding:16px 20px; border:1px solid #e5e7eb;">
+      <div style="font-size:13px; font-weight:600; color:#2D2D2D; margin-bottom:4px;">📏 Spacing</div>
+      <div style="font-size:13px; color:#6b7280; line-height:1.5;">
+        Use 8px grid system. Minimum 16px between elements, 24px between sections, 32px for major breaks.
+      </div>
+    </div>
+
+    <div style="background:#fafbfc; border-radius:10px; padding:16px 20px; border:1px solid #e5e7eb;">
+      <div style="font-size:13px; font-weight:600; color:#2D2D2D; margin-bottom:4px;">🔤 Font Pairing</div>
+      <div style="font-size:13px; color:#6b7280; line-height:1.5;">
+        Inter for body and headings (digital). Georgia for formal/print. JetBrains Mono for code/data.
+      </div>
+    </div>
+
+    <div style="background:#fafbfc; border-radius:10px; padding:16px 20px; border:1px solid #e5e7eb;">
+      <div style="font-size:13px; font-weight:600; color:#2D2D2D; margin-bottom:4px;">⚡ Emphasis</div>
+      <div style="font-size:13px; color:#6b7280; line-height:1.5;">
+        Use Cyan (#00A3E0) for emphasis and highlights. Limit bold to key terms. Use italics sparingly.
+      </div>
+    </div>
+
+    <div style="background:#fafbfc; border-radius:10px; padding:16px 20px; border:1px solid #e5e7eb;">
+      <div style="font-size:13px; font-weight:600; color:#2D2D2D; margin-bottom:4px;">🚫 What to Avoid</div>
+      <div style="font-size:13px; color:#6b7280; line-height:1.5;">
+        Never use emojis. Avoid all caps except for labels. Don’t use more than 3 font sizes per slide.
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- FOOTER -->
+  <!-- ======================================== -->
+  <div class="footer">
+    <span>FBC Holdings — Typography System v2.0</span>
+    <span class="brand-tag">
+      <strong>strength</strong> <span class="dot">·</span>
+      <strong>diversity</strong> <span class="dot">·</span>
+      <strong>service</strong>
+    </span>
+  </div>
+
+</div>
+
+</body>
+</html>

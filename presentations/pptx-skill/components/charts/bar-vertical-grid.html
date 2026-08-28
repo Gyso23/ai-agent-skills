@@ -1,0 +1,175 @@
+<!-- components/charts/bar-vertical-grid.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 60px 80px;
+    background: #fafbfc;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-header {
+    margin-bottom: 40px;
+  }
+
+  .slide-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 8px 0;
+  }
+
+  .slide-subtitle {
+    font-size: 18px;
+    color: #64748b;
+    margin: 0;
+  }
+
+  .chart-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+  }
+
+  .chart-grid {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    gap: 30px;
+    padding: 0 20px;
+    border-bottom: 2px solid #e2e8f0;
+    position: relative;
+  }
+
+  .chart-grid::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 25%;
+    border-top: 1px dashed #e2e8f0;
+  }
+
+  .chart-grid::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    border-top: 1px dashed #e2e8f0;
+  }
+
+  .bar-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  .bar-column {
+    width: 60px;
+    border-radius: 6px 6px 0 0;
+    min-height: 20px;
+    position: relative;
+    transition: height 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .bar-column .value {
+    position: absolute;
+    top: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+
+  .bar-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #475569;
+    text-align: center;
+    margin-top: 8px;
+  }
+
+  .bar-v1 { height: 92%; background: linear-gradient(180deg, #2563eb, #3b82f6); }
+  .bar-v2 { height: 78%; background: linear-gradient(180deg, #7c3aed, #8b5cf6); }
+  .bar-v3 { height: 65%; background: linear-gradient(180deg, #059669, #10b981); }
+  .bar-v4 { height: 52%; background: linear-gradient(180deg, #dc2626, #ef4444); }
+  .bar-v5 { height: 38%; background: linear-gradient(180deg, #d97706, #f59e0b); }
+  .bar-v6 { height: 25%; background: linear-gradient(180deg, #0891b2, #06b6d4); }
+  .bar-v7 { height: 15%; background: linear-gradient(180deg, #8b5cf6, #a78bfa); }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="slide-header">
+      <h1 class="slide-title">Monthly Active Users (MAU)</h1>
+      <p class="slide-subtitle">2024 Growth Trajectory • 47% YoY Increase</p>
+    </div>
+
+    <div class="chart-wrapper">
+      <div class="chart-grid">
+        <div class="bar-group">
+          <div class="bar-column bar-v1">
+            <span class="value">1.2M</span>
+          </div>
+          <span class="bar-label">Jan</span>
+        </div>
+
+        <div class="bar-group">
+          <div class="bar-column bar-v2">
+            <span class="value">1.8M</span>
+          </div>
+          <span class="bar-label">Mar</span>
+        </div>
+
+        <div class="bar-group">
+          <div class="bar-column bar-v3">
+            <span class="value">2.4M</span>
+          </div>
+          <span class="bar-label">May</span>
+        </div>
+
+        <div class="bar-group">
+          <div class="bar-column bar-v4">
+            <span class="value">3.1M</span>
+          </div>
+          <span class="bar-label">Jul</span>
+        </div>
+
+        <div class="bar-group">
+          <div class="bar-column bar-v5">
+            <span class="value">3.8M</span>
+          </div>
+          <span class="bar-label">Sep</span>
+        </div>
+
+        <div class="bar-group">
+          <div class="bar-column bar-v6">
+            <span class="value">4.5M</span>
+          </div>
+          <span class="bar-label">Nov</span>
+        </div>
+
+        <div class="bar-group">
+          <div class="bar-column bar-v7">
+            <span class="value">5.2M</span>
+          </div>
+          <span class="bar-label">Dec</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

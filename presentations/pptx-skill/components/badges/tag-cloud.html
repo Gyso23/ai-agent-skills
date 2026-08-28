@@ -1,0 +1,264 @@
+<!-- components/badges/tag-cloud.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 50px 60px;
+    background: #ffffff;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-header {
+    margin-bottom: 30px;
+  }
+
+  .slide-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2D2D2D;
+    letter-spacing: -0.5px;
+  }
+
+  .slide-header .subtitle {
+    font-size: 16px;
+    color: #6b7280;
+  }
+
+  .tag-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .tag-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .tag-section .section-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 6px;
+  }
+
+  .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 4px 0;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    color: #2D2D2D;
+    transition: all 0.2s;
+  }
+
+  .tag:hover {
+    border-color: #00A3E0;
+    background: #e1f3fd;
+    transform: translateY(-1px);
+  }
+
+  .tag .count {
+    font-weight: 400;
+    color: #9ca3af;
+    font-size: 11px;
+    background: #f1f5f9;
+    padding: 0 8px;
+    border-radius: 10px;
+  }
+
+  .tag .icon {
+    font-size: 14px;
+  }
+
+  .tag .icon svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+  }
+
+  /* Category Colors */
+  .tag-tech { background: #e1f3fd; border-color: #00A3E0; color: #0B4394; }
+  .tag-tech .count { background: #d1dce8; color: #0B4394; }
+  
+  .tag-business { background: #d1dce8; border-color: #0B4394; color: #0B4394; }
+  .tag-business .count { background: #e1f3fd; color: #0B4394; }
+  
+  .tag-marketing { background: #fef3c7; border-color: #d97706; color: #92400e; }
+  .tag-marketing .count { background: #fde68a; color: #92400e; }
+  
+  .tag-product { background: #d1fae5; border-color: #059669; color: #064e3b; }
+  .tag-product .count { background: #a7f3d0; color: #064e3b; }
+  
+  .tag-people { background: #fce4ec; border-color: #dc2626; color: #991b1b; }
+  .tag-people .count { background: #fecaca; color: #991b1b; }
+  
+  .tag-general { background: #f1f5f9; border-color: #6b7280; color: #374151; }
+  .tag-general .count { background: #e5e7eb; color: #374151; }
+
+  /* Size variations */
+  .tag-sm { font-size: 11px; padding: 3px 12px; }
+  .tag-lg { font-size: 15px; padding: 8px 20px; }
+  .tag-xl { font-size: 18px; padding: 10px 24px; font-weight: 600; }
+
+  .footer-usage {
+    font-size: 13px;
+    color: #6b7280;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    margin-top: 4px;
+  }
+
+  .footer-usage code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #00A3E0;
+    background: #e1f3fd;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="slide-header">
+      <h1>Tag Cloud &amp; Category Labels</h1>
+      <div class="subtitle">Content categorization and filtering</div>
+    </div>
+
+    <div class="tag-container">
+      <div class="tag-section">
+        <div class="section-label">Category Tags</div>
+        <div class="tag-cloud">
+          <span class="tag tag-tech">
+            <span class="icon">
+              <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </span>
+            Technology <span class="count">28</span>
+          </span>
+          <span class="tag tag-business">
+            <span class="icon">
+              <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </span>
+            Business <span class="count">42</span>
+          </span>
+          <span class="tag tag-marketing">
+            <span class="icon">
+              <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9-6-18-3 9H2"/></svg>
+            </span>
+            Marketing <span class="count">19</span>
+          </span>
+          <span class="tag tag-product">
+            <span class="icon">
+              <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </span>
+            Product <span class="count">31</span>
+          </span>
+          <span class="tag tag-people">
+            <span class="icon">
+              <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            People <span class="count">15</span>
+          </span>
+          <span class="tag tag-general">
+            <span class="icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            General <span class="count">8</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="tag-section">
+        <div class="section-label">Size Variations (Weighted)</div>
+        <div class="tag-cloud">
+          <span class="tag tag-tech tag-xl"># Innovation</span>
+          <span class="tag tag-business tag-lg"># Strategy</span>
+          <span class="tag tag-product"># Growth</span>
+          <span class="tag tag-marketing tag-sm"># Campaign</span>
+          <span class="tag tag-people tag-lg"># Leadership</span>
+          <span class="tag tag-general tag-sm"># Data</span>
+          <span class="tag tag-tech tag-lg"># AI</span>
+          <span class="tag tag-product tag-xl"># Product</span>
+        </div>
+      </div>
+
+      <div class="tag-section">
+        <div class="section-label">Interactive / Clickable Tags</div>
+        <div class="tag-cloud">
+          <span class="tag tag-tech" style="cursor:pointer;">
+            <span class="icon">
+              <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </span>
+            Full Stack
+          </span>
+          <span class="tag tag-business" style="cursor:pointer;">
+            <span class="icon">
+              <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </span>
+            Finance
+          </span>
+          <span class="tag tag-product" style="cursor:pointer;">
+            <span class="icon">
+              <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </span>
+            UX Design
+          </span>
+          <span class="tag tag-marketing" style="cursor:pointer;">
+            <span class="icon">
+              <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9-6-18-3 9H2"/></svg>
+            </span>
+            SEO
+          </span>
+          <span class="tag tag-people" style="cursor:pointer;">
+            <span class="icon">
+              <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            HR
+          </span>
+          <span class="tag tag-general" style="cursor:pointer;">
+            <span class="icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            Analytics
+          </span>
+        </div>
+      </div>
+
+      <div class="footer-usage">
+        💡 Use <code>.tag-tech</code> for technical topics, <code>.tag-business</code> for strategy,
+        <code>.tag-product</code> for product features, and <code>.tag-marketing</code> for campaigns.
+        Add <code>.tag-sm</code>, <code>.tag-lg</code>, or <code>.tag-xl</code> for size weighting.
+      </div>
+    </div>
+  </div>
+</body>
+</html>

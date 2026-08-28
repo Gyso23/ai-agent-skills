@@ -1,0 +1,179 @@
+<!-- components/charts/bar-minimal-executive.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 60px 80px;
+    background: #0f172a;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-header {
+    margin-bottom: 40px;
+  }
+
+  .slide-title {
+    font-size: 34px;
+    font-weight: 300;
+    color: #f8fafc;
+    margin: 0 0 8px 0;
+    letter-spacing: 1px;
+  }
+
+  .slide-title strong {
+    font-weight: 700;
+  }
+
+  .slide-subtitle {
+    font-size: 16px;
+    color: #94a3b8;
+    margin: 0;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+
+  .chart-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    padding: 0 10px;
+  }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .bar-label {
+    font-size: 15px;
+    font-weight: 400;
+    color: #cbd5e1;
+    min-width: 160px;
+    letter-spacing: 0.3px;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 28px;
+    background: #1e293b;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1s ease;
+    display: flex;
+    align-items: center;
+    padding-right: 12px;
+    justify-content: flex-end;
+  }
+
+  .bar-fill .value {
+    font-size: 13px;
+    font-weight: 500;
+    color: #f8fafc;
+    letter-spacing: 0.5px;
+  }
+
+  .bf1 { 
+    background: linear-gradient(90deg, #3b82f6, #60a5fa); 
+    width: 95%; 
+  }
+  .bf2 { 
+    background: linear-gradient(90deg, #8b5cf6, #a78bfa); 
+    width: 78%; 
+  }
+  .bf3 { 
+    background: linear-gradient(90deg, #10b981, #34d399); 
+    width: 62%; 
+  }
+  .bf4 { 
+    background: linear-gradient(90deg, #f59e0b, #fbbf24); 
+    width: 48%; 
+  }
+  .bf5 { 
+    background: linear-gradient(90deg, #ef4444, #f87171); 
+    width: 35%; 
+  }
+  .bf6 { 
+    background: linear-gradient(90deg, #06b6d4, #22d3ee); 
+    width: 22%; 
+  }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="slide-header">
+      <h1 class="slide-title">Q4 <strong>Performance Metrics</strong></h1>
+      <p class="slide-subtitle">Key growth indicators across business units</p>
+    </div>
+
+    <div class="chart-container">
+      <div class="bar-row">
+        <span class="bar-label">Revenue Growth</span>
+        <div class="bar-track">
+          <div class="bar-fill bf1">
+            <span class="value">+47%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bar-row">
+        <span class="bar-label">User Adoption</span>
+        <div class="bar-track">
+          <div class="bar-fill bf2">
+            <span class="value">+38%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bar-row">
+        <span class="bar-label">Market Share</span>
+        <div class="bar-track">
+          <div class="bar-fill bf3">
+            <span class="value">+29%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bar-row">
+        <span class="bar-label">Customer Retention</span>
+        <div class="bar-track">
+          <div class="bar-fill bf4">
+            <span class="value">+22%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bar-row">
+        <span class="bar-label">Operating Margin</span>
+        <div class="bar-track">
+          <div class="bar-fill bf5">
+            <span class="value">+15%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bar-row">
+        <span class="bar-label">NPS Score</span>
+        <div class="bar-track">
+          <div class="bar-fill bf6">
+            <span class="value">+8pts</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

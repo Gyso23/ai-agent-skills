@@ -1,0 +1,150 @@
+<!-- components/charts/line-smooth-highlight.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 60px 80px;
+    background: #fafbfc;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-header {
+    margin-bottom: 30px;
+  }
+
+  .slide-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 8px 0;
+  }
+
+  .slide-subtitle {
+    font-size: 18px;
+    color: #64748b;
+    margin: 0;
+  }
+
+  .highlight {
+    display: inline-block;
+    background: #fee2e2;
+    color: #dc2626;
+    padding: 2px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .chart-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    position: relative;
+  }
+
+  .chart-area {
+    flex: 1;
+    position: relative;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    padding: 30px 40px 40px 60px;
+    border: 1px solid #e5e7eb;
+  }
+
+  .annotation {
+    position: absolute;
+    top: 80px;
+    right: 60px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 12px 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  .annotation-label {
+    font-size: 12px;
+    color: #6b7280;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .annotation-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #dc2626;
+  }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="slide-header">
+      <h1 class="slide-title">Customer Growth Trends</h1>
+      <p class="slide-subtitle">Monthly active users with <span class="highlight">+47% YoY</span> growth</p>
+    </div>
+
+    <div class="chart-container">
+      <div class="chart-area">
+        <svg width="100%" height="100%" viewBox="0 0 800 300" preserveAspectRatio="none">
+          <!-- Grid -->
+          <line x1="0" y1="240" x2="800" y2="240" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="4,4" />
+          <line x1="0" y1="180" x2="800" y2="180" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="4,4" />
+          <line x1="0" y1="120" x2="800" y2="120" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="4,4" />
+          <line x1="0" y1="60" x2="800" y2="60" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="4,4" />
+
+          <!-- Main line with smooth curve -->
+          <path d="M 0,250 Q 40,240 80,230 Q 120,220 160,200 Q 200,180 240,175 Q 280,170 320,155 Q 360,140 400,130 Q 440,120 480,100 Q 520,80 560,70 Q 600,60 640,50 Q 680,40 720,35 Q 760,30 800,25" 
+                stroke="#3b82f6" stroke-width="4" fill="none" stroke-linecap="round" />
+
+          <!-- Area under curve -->
+          <path d="M 0,250 Q 40,240 80,230 Q 120,220 160,200 Q 200,180 240,175 Q 280,170 320,155 Q 360,140 400,130 Q 440,120 480,100 Q 520,80 560,70 Q 600,60 640,50 Q 680,40 720,35 Q 760,30 800,25 L 800,300 L 0,300 Z" 
+                fill="url(#grad1)" opacity="0.3" />
+
+          <defs>
+            <linearGradient id="grad1" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:0.8" />
+              <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:0" />
+            </linearGradient>
+          </defs>
+
+          <!-- Data points -->
+          <circle cx="0" cy="250" r="4" fill="#3b82f6" />
+          <circle cx="80" cy="230" r="4" fill="#3b82f6" />
+          <circle cx="160" cy="200" r="4" fill="#3b82f6" />
+          <circle cx="240" cy="175" r="4" fill="#3b82f6" />
+          <circle cx="320" cy="155" r="4" fill="#3b82f6" />
+          <circle cx="400" cy="130" r="4" fill="#3b82f6" />
+          <circle cx="480" cy="100" r="4" fill="#3b82f6" />
+          <circle cx="560" cy="70" r="4" fill="#3b82f6" />
+          
+          <!-- Highlighted data point -->
+          <circle cx="640" cy="50" r="8" fill="#dc2626" stroke="#ffffff" stroke-width="3" />
+          <circle cx="720" cy="35" r="4" fill="#3b82f6" />
+          <circle cx="800" cy="25" r="4" fill="#3b82f6" />
+
+          <!-- Labels -->
+          <text x="0" y="270" font-size="12" fill="#94a3b8" font-family="Inter">Jan</text>
+          <text x="160" y="270" font-size="12" fill="#94a3b8" font-family="Inter">Mar</text>
+          <text x="320" y="270" font-size="12" fill="#94a3b8" font-family="Inter">May</text>
+          <text x="480" y="270" font-size="12" fill="#94a3b8" font-family="Inter">Jul</text>
+          <text x="640" y="270" font-size="12" fill="#94a3b8" font-family="Inter">Sep</text>
+          <text x="800" y="270" font-size="12" fill="#94a3b8" font-family="Inter" text-anchor="end">Nov</text>
+        </svg>
+
+        <div class="annotation">
+          <div class="annotation-label">Peak Growth</div>
+          <div class="annotation-value">+64% MoM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

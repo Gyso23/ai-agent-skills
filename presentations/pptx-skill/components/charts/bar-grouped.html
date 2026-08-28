@@ -1,0 +1,204 @@
+<!-- components/charts/bar-grouped.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 60px 80px;
+    background: #ffffff;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-header {
+    margin-bottom: 40px;
+  }
+
+  .slide-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0 0 8px 0;
+  }
+
+  .slide-subtitle {
+    font-size: 18px;
+    color: #6b7280;
+    margin: 0;
+  }
+
+  .legend {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+    justify-content: center;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #374151;
+  }
+
+  .legend-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+  }
+
+  .legend-color-1 { background: #2563eb; }
+  .legend-color-2 { background: #94a3b8; }
+
+  .chart-container {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding: 0 20px 40px 20px;
+    border-bottom: 2px solid #e5e7eb;
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .bars {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+    height: 300px;
+  }
+
+  .bar-pair {
+    display: flex;
+    gap: 4px;
+    align-items: flex-end;
+    height: 100%;
+  }
+
+  .bar {
+    width: 32px;
+    border-radius: 4px 4px 0 0;
+    min-height: 10px;
+    position: relative;
+  }
+
+  .bar .value {
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    font-weight: 600;
+    color: #1a1a1a;
+    white-space: nowrap;
+  }
+
+  .bar-current { background: #2563eb; }
+  .bar-prior { background: #94a3b8; }
+
+  .group-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #4b5563;
+    text-align: center;
+  }
+
+  .q1 { height: 280px; }
+  .q2 { height: 220px; }
+  .q3 { height: 310px; }
+  .q4 { height: 190px; }
+
+  .bar-height-1 { height: 85%; }
+  .bar-height-2 { height: 65%; }
+  .bar-height-3 { height: 95%; }
+  .bar-height-4 { height: 45%; }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="slide-header">
+      <h1 class="slide-title">Revenue by Quarter</h1>
+      <p class="slide-subtitle">Current Year vs. Previous Year Comparison</p>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item">
+        <span class="legend-color legend-color-1"></span>
+        Current Year (2024)
+      </div>
+      <div class="legend-item">
+        <span class="legend-color legend-color-2"></span>
+        Prior Year (2023)
+      </div>
+    </div>
+
+    <div class="chart-container">
+      <div class="group">
+        <div class="bars">
+          <div class="bar-pair" style="height: 100%;">
+            <div class="bar bar-current q1">
+              <span class="value">$28.4M</span>
+            </div>
+            <div class="bar bar-prior" style="height: 72%;">
+              <span class="value">$20.1M</span>
+            </div>
+          </div>
+        </div>
+        <span class="group-label">Q1</span>
+      </div>
+
+      <div class="group">
+        <div class="bars">
+          <div class="bar-pair" style="height: 100%;">
+            <div class="bar bar-current q2">
+              <span class="value">$32.7M</span>
+            </div>
+            <div class="bar bar-prior" style="height: 68%;">
+              <span class="value">$22.3M</span>
+            </div>
+          </div>
+        </div>
+        <span class="group-label">Q2</span>
+      </div>
+
+      <div class="group">
+        <div class="bars">
+          <div class="bar-pair" style="height: 100%;">
+            <div class="bar bar-current q3">
+              <span class="value">$38.2M</span>
+            </div>
+            <div class="bar bar-prior" style="height: 62%;">
+              <span class="value">$23.8M</span>
+            </div>
+          </div>
+        </div>
+        <span class="group-label">Q3</span>
+      </div>
+
+      <div class="group">
+        <div class="bars">
+          <div class="bar-pair" style="height: 100%;">
+            <div class="bar bar-current q4">
+              <span class="value">$45.6M</span>
+            </div>
+            <div class="bar bar-prior" style="height: 45%;">
+              <span class="value">$20.5M</span>
+            </div>
+          </div>
+        </div>
+        <span class="group-label">Q4</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

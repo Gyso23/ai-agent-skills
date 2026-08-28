@@ -1,0 +1,147 @@
+<!-- components/cards/kpi-large-number.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 60px 80px;
+    background: #0f172a;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-header {
+    margin-bottom: 40px;
+  }
+
+  .slide-title {
+    font-size: 28px;
+    font-weight: 300;
+    color: #f1f5f9;
+    margin: 0 0 4px 0;
+    letter-spacing: 1px;
+  }
+
+  .slide-title strong {
+    font-weight: 700;
+  }
+
+  .slide-subtitle {
+    font-size: 16px;
+    color: #94a3b8;
+    margin: 0;
+    font-weight: 300;
+  }
+
+  .kpi-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    align-content: center;
+  }
+
+  .kpi-card {
+    background: #1e293b;
+    border-radius: 16px;
+    padding: 36px 32px;
+    border: 1px solid #334155;
+  }
+
+  .kpi-label {
+    font-size: 14px;
+    font-weight: 400;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+  }
+
+  .kpi-value {
+    font-size: 56px;
+    font-weight: 700;
+    color: #f8fafc;
+    letter-spacing: -2px;
+    margin-bottom: 12px;
+    line-height: 1;
+  }
+
+  .kpi-change {
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  .kpi-change.positive {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.15);
+  }
+
+  .kpi-change.negative {
+    color: #f87171;
+    background: rgba(239, 68, 68, 0.15);
+  }
+
+  .kpi-change .arrow {
+    font-size: 16px;
+  }
+
+  .kpi-change .period {
+    color: #94a3b8;
+    font-weight: 400;
+    margin-left: 2px;
+  }
+
+  .kpi-trend {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #64748b;
+  }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="slide-header">
+      <h1 class="slide-title"><strong>Performance</strong> Overview</h1>
+      <p class="slide-subtitle">Q4 2024 • Key business metrics</p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Annual Revenue</div>
+        <div class="kpi-value">$172M</div>
+        <div class="kpi-change positive">
+          <span class="arrow">↑</span> 28.4% <span class="period">YoY</span>
+        </div>
+        <div class="kpi-trend">Accelerating growth trajectory</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">EBITDA Margin</div>
+        <div class="kpi-value">34%</div>
+        <div class="kpi-change positive">
+          <span class="arrow">↑</span> 4.2% <span class="period">YoY</span>
+        </div>
+        <div class="kpi-trend">Industry-leading efficiency</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Customer LTV</div>
+        <div class="kpi-value">$28.4K</div>
+        <div class="kpi-change positive">
+          <span class="arrow">↑</span> 16% <span class="period">YoY</span>
+        </div>
+        <div class="kpi-trend">Strong retention &amp; upsell</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
