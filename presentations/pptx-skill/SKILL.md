@@ -1,16 +1,16 @@
 ---
 name: presentation-generator
-description: AI-powered presentation generation using HTML/CSS-first pipeline with FBC Holdings branding
+description: AI-powered presentation generation using an FBC-branded component library and PptxGenJS native .pptx output
 version: 2.0.0
 author: FBC Holdings
-tags: [presentation, powerpoint, html-css, slides, business]
+tags: [presentation, powerpoint, pptxgenjs, html-css, slides, business, fbc]
 ---
 
 # Presentation Generator Skill
 
 > **strength · diversity · service**
 >
-> Build polished, FBC-branded PowerPoint presentations from a structured HTML/CSS-first component library.
+> Build polished, FBC-branded PowerPoint presentations from a structured component library, generating native `.pptx` files with Node.js and PptxGenJS.
 
 ## Table of Contents
 
@@ -29,15 +29,15 @@ tags: [presentation, powerpoint, html-css, slides, business]
 
 ## Overview & Purpose
 
-This skill turns a business prompt into a professional PowerPoint deck by composing the pre-built HTML components stored in `errored skills md.txt`, validating them against the FBC design system, and rendering the result into PPTX.
+This skill turns a business prompt into a professional PowerPoint deck by composing the pre-built HTML components stored in `errored skills md.txt`, validating them against the FBC design system, and generating a native `.pptx` with PptxGenJS.
 
 ### What This Skill Does
 
 - Generates complete slide outlines from a topic, audience, key message, slide count, and tone.
 - Selects the right component variation for each slide.
-- Assembles HTML/CSS slides using FBC brand colors, type, and spacing.
-- Validates slides against brand and accessibility rules.
-- Converts the HTML deck into a PowerPoint-compatible output.
+- Assembles slides using FBC brand colors, type, and spacing.
+- Validates deck content against brand and accessibility rules.
+- Generates a native `.pptx` file with PptxGenJS (see `references/pptxgenjs-walkthrough.md` and `scripts/generate-decks.js`).
 
 ### When to Use
 
@@ -70,9 +70,9 @@ This skill turns a business prompt into a professional PowerPoint deck by compos
 
 ### Tools Needed
 
-- An HTML/CSS-to-PPTX conversion engine (e.g., Playwright + `python-pptx`, or a headless Chrome renderer).
+- Node.js and `pptxgenjs` (installed via `npm install` in `pptx-skill/`).
 - The `pptx-skill` directory with the `components/`, `references/`, `templates/`, `icons/`, and `scripts/` folders.
-- The full component reference file: `errored skills md.txt`.
+- The PptxGenJS API walkthrough: `references/pptxgenjs-walkthrough.md`.
 - A component-aware validator or the QA checklist in this file.
 
 ### File Structure
@@ -82,6 +82,7 @@ See [File Structure Reference](#file-structure-reference) for the full tree.
 ### Knowledge Requirements
 
 - Basic HTML and CSS structure.
+- Node.js and the PptxGenJS API for `.pptx` generation.
 - FBC brand color and typography rules.
 - How to embed SVG icons (no emoji in final output).
 
@@ -95,15 +96,20 @@ See [File Structure Reference](#file-structure-reference) for the full tree.
 4. **Assemble HTML/CSS.** Build each slide with the selected component and FBC brand classes.
 5. **First QA pass.** Validate the assembled deck against `references/qa-rules.md` (colors, fonts, spacing, icons, accessibility, component fit, and content context).
 6. **Apply feedback loop.** Fix flagged issues and re-run `references/qa-rules.md` until clean.
-7. **Convert to PPTX.** Render the validated HTML deck to the target format.
+7. **Convert to PPTX.** Use the PptxGenJS generator at `scripts/generate-decks.js` (or a custom Node script) to produce the `.pptx`. Apply the FBC brand colors, layout, and assets from `references/`.
 8. **Second QA pass.** Re-run `references/qa-rules.md` on the converted output to confirm layout, readability, and brand consistency.
 9. **Deliver.** Return the PPTX and a brief summary of components used.
 
 ### Conversion Approach
 
-- Render each `.html` slide to a fixed-size image or directly map HTML elements to PPTX shapes.
-- Preserve vector quality by using SVG icons and CSS-based charts where possible.
-- Maintain a 16:9 slide canvas (13.333" × 7.5") at 96 dpi equivalent.
+- Generate the deck directly as a native `.pptx` using `pptxgenjs` (`npm install pptxgenjs`).
+- Use `pres.layout = "LAYOUT_WIDE"` for the 16:9 canvas (13.333" × 7.5").
+- Map each slide to `slide.addText`, `slide.addShape`, `slide.addImage`, `slide.addTable`, or `slide.addChart` calls.
+- Define a reusable slide master with `pres.defineSlideMaster` for recurring headers, footers, and brand bars.
+- Save the result with `await pres.writeFile({ fileName: "..." })`.
+- For full API details and examples, see `references/pptxgenjs-walkthrough.md`.
+
+The ready-to-use generator for the FBC deck templates is `scripts/generate-decks.js`; run it with `npm run generate`.
 
 ---
 
@@ -537,6 +543,16 @@ All icons must be SVG-based using the icon library at `icons/icon-library.html`.
 3. Alternate `components/charts/`, `components/cards/`, and `components/tables/` to keep pacing varied.
 4. Close with `components/closing/thank-you-*.html`.
 
+### How to Generate
+
+1. Install dependencies: `npm install` from `pptx-skill/`.
+2. Adapt or create a Node script using the helpers in `scripts/generate-decks.js`.
+3. Use `pres.layout = "LAYOUT_WIDE"` for 16:9 output.
+4. Run the generator with `npm run generate` (or `node scripts/generate-decks.js`).
+5. Validate the resulting `.pptx` against the [QA Checklist](#qa-checklist).
+
+For detailed API coverage, see `references/pptxgenjs-walkthrough.md`.
+
 ### How to Customize
 
 - Swap theme classes from `references/fbc-background-themes.html` on the slide `<div>`.
@@ -612,6 +628,7 @@ The complete QA rules are in `references/qa-rules.md`. Use the checklist below f
 pptx-skill/
 ├── SKILL.md (this file)
 ├── SKILL.md.bak (previous version backup)
+├── package.json (Node / pptxgenjs dependencies and scripts)
 ├── errored skills md.txt (full HTML component reference)
 ├── references/
 │   ├── fbc-background-themes.html
@@ -621,7 +638,8 @@ pptx-skill/
 │   ├── design-system.md
 │   ├── typography.md
 │   ├── color-system.md
-│   └── qa-rules.md
+│   ├── qa-rules.md
+│   └── pptxgenjs-walkthrough.md
 ├── components/
 │   ├── charts/
 │   │   ├── bar-horizontal-standard.html
@@ -678,6 +696,6 @@ pptx-skill/
 │   ├── icon-library.html
 │   └── icon-library.md
 └── scripts/
-    └── [helper scripts]
+    └── generate-decks.js (PptxGenJS generator for FBC-branded decks)
 ```
 

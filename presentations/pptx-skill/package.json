@@ -1,0 +1,16 @@
+{
+  "name": "pptx-skill",
+  "version": "1.0.0",
+  "description": "A repository for skills and tools that AI agents will use",
+  "main": "scripts/generate-decks.js",
+  "scripts": {
+    "generate": "node scripts/generate-decks.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "pptxgenjs": "^4.0.1"
+  }
+}
