@@ -18,7 +18,7 @@ const H = 7.5;
 const MARGIN = 0.55;
 const CONTENT_W = W - MARGIN * 2;
 
-const COL = {
+let COL = {
   DARK: '0B4394',
   BLUE: '00A3E0',
   SLATE: '4D6E9F',
@@ -26,6 +26,33 @@ const COL = {
   DKGRAY: '2D2D2D',
   WHITE: 'FFFFFF'
 };
+
+const THEMES = {
+  corporate: {
+    name: 'Corporate Navy',
+    suffix: 'Corporate',
+    DARK: '0B4394',
+    BLUE: '00A3E0',
+    SLATE: '4D6E9F',
+    LIGHT: 'E1F3FD',
+    DKGRAY: '2D2D2D',
+    WHITE: 'FFFFFF'
+  },
+  dark: {
+    name: 'Executive Dark',
+    suffix: 'Dark',
+    DARK: '2D2D2D',
+    BLUE: '00A3E0',
+    SLATE: '4D6E9F',
+    LIGHT: 'E1F3FD',
+    DKGRAY: '0B4394',
+    WHITE: 'FFFFFF'
+  }
+};
+
+function applyTheme(theme) {
+  COL = { ...theme };
+}
 
 const FONT = 'Inter';
 const OUT_DIR = process.env.PPTX_OUT_DIR || 'C:/Users/Administrator/generated_decks';
@@ -575,7 +602,8 @@ function createPres() {
 // ---------------------------------------------------------------------------
 // Deck 1: Technical Vulnerability Management
 // ---------------------------------------------------------------------------
-function buildDeck1() {
+function buildDeck1(theme = THEMES.corporate) {
+  applyTheme(theme);
   const pres = createPres();
 
   // Slide 1
@@ -812,7 +840,8 @@ function buildDeck1() {
 // ---------------------------------------------------------------------------
 // Deck 2: Postilion Risk Acceptance
 // ---------------------------------------------------------------------------
-function buildDeck2() {
+function buildDeck2(theme = THEMES.corporate) {
+  applyTheme(theme);
   const pres = createPres();
 
   // Slide 1
@@ -1074,11 +1103,15 @@ async function main() {
   const fs = require('fs');
   if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
 
-  const deck1 = buildDeck1();
-  await deck1.writeFile({ fileName: path.join(outDir, 'Deck1_Technical_Vulnerability_Management.pptx') });
+  for (const theme of Object.values(THEMES)) {
+    const deck1 = buildDeck1(theme);
+    await deck1.writeFile({ fileName: path.join(outDir, `Deck1_Technical_Vulnerability_Management_${theme.suffix}.pptx`) });
 
-  const deck2 = buildDeck2();
-  await deck2.writeFile({ fileName: path.join(outDir, 'Deck2_Postilion_Risk_Acceptance.pptx') });
+    const deck2 = buildDeck2(theme);
+    await deck2.writeFile({ fileName: path.join(outDir, `Deck2_Postilion_Risk_Acceptance_${theme.suffix}.pptx`) });
+
+    console.log(`Generated ${theme.name} variants`);
+  }
 
   console.log('PPTX files saved to', outDir);
 }
