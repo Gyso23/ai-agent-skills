@@ -9,6 +9,7 @@
 
 const PptxGenJS = require('pptxgenjs');
 const path = require('path');
+const StyleLoader = require('./style-loader');
 
 // ---------------------------------------------------------------------------
 // Layout & brand constants
@@ -18,40 +19,30 @@ const H = 7.5;
 const MARGIN = 0.55;
 const CONTENT_W = W - MARGIN * 2;
 
-let COL = {
-  DARK: '0B4394',
-  BLUE: '00A3E0',
-  SLATE: '4D6E9F',
-  LIGHT: 'E1F3FD',
-  DKGRAY: '2D2D2D',
-  WHITE: 'FFFFFF'
-};
-
-const THEMES = {
-  corporate: {
-    name: 'Corporate Navy',
-    suffix: 'Corporate',
-    DARK: '0B4394',
-    BLUE: '00A3E0',
-    SLATE: '4D6E9F',
-    LIGHT: 'E1F3FD',
-    DKGRAY: '2D2D2D',
-    WHITE: 'FFFFFF'
-  },
-  dark: {
-    name: 'Executive Dark',
-    suffix: 'Dark',
-    DARK: '2D2D2D',
-    BLUE: '00A3E0',
-    SLATE: '4D6E9F',
-    LIGHT: 'E1F3FD',
-    DKGRAY: '0B4394',
-    WHITE: 'FFFFFF'
+const BRAND = StyleLoader.resolveBrand();
+let THEME = StyleLoader.resolveTheme(StyleLoader.resolveThemes()[0], BRAND) || BRAND;
+const COL = new Proxy(BRAND, {
+  get(target, key) {
+    return THEME && THEME[key] ? THEME[key] : target[key];
   }
-};
+});
+
+function isDarkColor(hex) {
+  if (!hex) return false;
+  const r = parseInt(hex.slice(0, 2), 16);
+  const g = parseInt(hex.slice(2, 4), 16);
+  const b = parseInt(hex.slice(4, 6), 16);
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255 < 0.5;
+}
+
+function pickTextOnColor(bg, light = COL.WHITE, dark = COL.DARK) {
+  return isDarkColor(bg) ? light : dark;
+}
+
+const THEMES = StyleLoader.getThemeVariants(2);
 
 function applyTheme(theme) {
-  COL = { ...theme };
+  THEME = theme;
 }
 
 const FONT = 'Inter';
@@ -61,6 +52,7 @@ const OUT_DIR = process.env.PPTX_OUT_DIR || 'C:/Users/Administrator/generated_de
 // Helpers
 // ---------------------------------------------------------------------------
 function addHeader(slide, title, subtitle = '') {
+  slide.background = { color: COL.CONTENT_BG };
   slide.addText(title, {
     x: MARGIN,
     y: 0.42,
@@ -87,12 +79,13 @@ function addHeader(slide, title, subtitle = '') {
 }
 
 function addCallout(slide, y, h, text, fontSize = 15, bold = true) {
+  const calloutFill = COL.CONTENT_BG === COL.WHITE ? COL.LIGHT : COL.WHITE;
   slide.addShape('roundRect', {
     x: MARGIN,
     y,
     w: CONTENT_W,
     h,
-    fill: { color: COL.LIGHT },
+    fill: { color: calloutFill },
     line: { type: 'none' },
     rectRadius: 0.05
   });
@@ -146,6 +139,7 @@ function addKpiCards(slide, y, h, cards, colors = [COL.DARK, COL.BLUE, COL.SLATE
   const filtered = cards.filter((c) => c[0] || c[1]);
   const n = filtered.length;
   const cardW = (CONTENT_W - (n - 1) * gap) / n;
+  const cardFill = COL.CONTENT_BG === COL.WHITE ? COL.LIGHT : COL.WHITE;
 
   filtered.forEach((card, i) => {
     const [label, value, sub] = card;
@@ -155,7 +149,7 @@ function addKpiCards(slide, y, h, cards, colors = [COL.DARK, COL.BLUE, COL.SLATE
       y,
       w: cardW,
       h,
-      fill: { color: COL.WHITE },
+      fill: { color: cardFill },
       line: { color: COL.LIGHT, width: 1 },
       rectRadius: 0.05
     });
@@ -203,6 +197,7 @@ function addCardsGrid(slide, y, h, cards, cols = 2) {
   const gapX = 0.3;
   const gapY = 0.25;
   const cardW = (CONTENT_W - (cols - 1) * gapX) / cols;
+  const cardFill = COL.CONTENT_BG === COL.WHITE ? COL.LIGHT : COL.WHITE;
 
   cards.forEach((card, i) => {
     const [title, body] = card;
@@ -215,7 +210,7 @@ function addCardsGrid(slide, y, h, cards, cols = 2) {
       y: cy,
       w: cardW,
       h,
-      fill: { color: COL.WHITE },
+      fill: { color: cardFill },
       line: { color: COL.LIGHT, width: 1 },
       rectRadius: 0.05
     });
@@ -248,13 +243,14 @@ function addTwoCol(slide, y, h, leftTitle, leftItems, rightTitle, rightItems, le
   const colW = (CONTENT_W - gap) / 2;
   const leftX = MARGIN;
   const rightX = MARGIN + colW + gap;
+  const cardFill = COL.CONTENT_BG === COL.WHITE ? COL.LIGHT : COL.WHITE;
 
   slide.addShape('roundRect', {
     x: leftX,
     y,
     w: colW,
     h,
-    fill: { color: COL.WHITE },
+    fill: { color: cardFill },
     line: { color: leftColor, width: 1.5 },
     rectRadius: 0.05
   });
@@ -276,7 +272,7 @@ function addTwoCol(slide, y, h, leftTitle, leftItems, rightTitle, rightItems, le
     y,
     w: colW,
     h,
-    fill: { color: COL.WHITE },
+    fill: { color: cardFill },
     line: { color: rightColor, width: 1.5 },
     rectRadius: 0.05
   });
@@ -296,7 +292,7 @@ function addTwoCol(slide, y, h, leftTitle, leftItems, rightTitle, rightItems, le
 
 function addTable(slide, x, y, w, h, headers, rows, opts = {}) {
   const headerColor = opts.headerColor || COL.DARK;
-  const altColor = opts.altColor || COL.LIGHT;
+  const altColor = opts.altColor || (COL.CONTENT_BG === COL.WHITE ? COL.LIGHT : COL.WHITE);
   const fontSize = opts.fontSize || 11;
   const colW = opts.colW || headers.map(() => w / headers.length);
 
@@ -361,15 +357,16 @@ function addChart(slide, x, y, w, h, categories, seriesList, names, colors, opts
 }
 
 function addCover(slide, badge, title, subtitle, meta, rightYear = '2026', rightLabel = '') {
-  slide.background = { color: COL.WHITE };
+  slide.background = { color: COL.BG };
   slide.addShape('rect', {
     x: 8.2,
     y: 0,
     w: 5.133,
     h: H,
-    fill: { color: COL.BLUE },
+    fill: { color: COL.ACCENT },
     line: { type: 'none' }
   });
+  const rightTextColor = pickTextOnColor(COL.ACCENT);
 
   slide.addText('FBC Holdings', {
     x: 0.7,
@@ -378,7 +375,7 @@ function addCover(slide, badge, title, subtitle, meta, rightYear = '2026', right
     h: 0.5,
     fontSize: 18,
     bold: true,
-    color: COL.DARK,
+    color: COL.HEADING,
     fontFace: FONT,
     isTextBox: true
   });
@@ -389,7 +386,7 @@ function addCover(slide, badge, title, subtitle, meta, rightYear = '2026', right
     h: 0.4,
     fontSize: 13,
     bold: true,
-    color: COL.BLUE,
+    color: COL.ACCENT,
     fontFace: FONT,
     isTextBox: true
   });
@@ -400,7 +397,7 @@ function addCover(slide, badge, title, subtitle, meta, rightYear = '2026', right
     h: 1.7,
     fontSize: 38,
     bold: true,
-    color: COL.DKGRAY,
+    color: COL.HEADING,
     fontFace: FONT,
     isTextBox: true
   });
@@ -410,7 +407,7 @@ function addCover(slide, badge, title, subtitle, meta, rightYear = '2026', right
     w: 7,
     h: 0.9,
     fontSize: 17,
-    color: COL.SLATE,
+    color: COL.SUB,
     fontFace: FONT,
     isTextBox: true
   });
@@ -420,7 +417,7 @@ function addCover(slide, badge, title, subtitle, meta, rightYear = '2026', right
     w: 7,
     h: 0.7,
     fontSize: 13,
-    color: COL.SLATE,
+    color: COL.SUB,
     fontFace: FONT,
     isTextBox: true
   });
@@ -432,7 +429,7 @@ function addCover(slide, badge, title, subtitle, meta, rightYear = '2026', right
     h: 1.1,
     fontSize: 68,
     bold: true,
-    color: COL.WHITE,
+    color: rightTextColor,
     align: 'center',
     valign: 'middle',
     fontFace: FONT,
@@ -445,7 +442,7 @@ function addCover(slide, badge, title, subtitle, meta, rightYear = '2026', right
       w: 4.5,
       h: 0.6,
       fontSize: 16,
-      color: COL.WHITE,
+      color: rightTextColor,
       align: 'center',
       fontFace: FONT,
       isTextBox: true
@@ -457,7 +454,7 @@ function addCover(slide, badge, title, subtitle, meta, rightYear = '2026', right
     w: 4.5,
     h: 0.5,
     fontSize: 13,
-    color: COL.WHITE,
+    color: rightTextColor,
     align: 'center',
     fontFace: FONT,
     isTextBox: true
@@ -465,15 +462,16 @@ function addCover(slide, badge, title, subtitle, meta, rightYear = '2026', right
 }
 
 function addClosing(slide, title, subtitle, cta, details) {
-  slide.background = { color: COL.DARK };
+  slide.background = { color: COL.BG };
   slide.addShape('ellipse', {
     x: 6.2,
     y: 1.2,
     w: 1,
     h: 1,
-    fill: { color: COL.BLUE },
+    fill: { color: COL.ACCENT },
     line: { type: 'none' }
   });
+  const accentText = pickTextOnColor(COL.ACCENT);
   slide.addText('FBC', {
     x: 6.2,
     y: 1.2,
@@ -481,7 +479,7 @@ function addClosing(slide, title, subtitle, cta, details) {
     h: 1,
     fontSize: 22,
     bold: true,
-    color: COL.WHITE,
+    color: accentText,
     align: 'center',
     valign: 'middle',
     fontFace: FONT,
@@ -494,7 +492,7 @@ function addClosing(slide, title, subtitle, cta, details) {
     h: 1,
     fontSize: 42,
     bold: true,
-    color: COL.WHITE,
+    color: COL.HEADING,
     align: 'center',
     valign: 'middle',
     fontFace: FONT,
@@ -506,17 +504,19 @@ function addClosing(slide, title, subtitle, cta, details) {
     w: W - 2,
     h: 0.6,
     fontSize: 19,
-    color: COL.LIGHT,
+    color: COL.SUB,
     align: 'center',
     fontFace: FONT,
     isTextBox: true
   });
+  const ctaFill = COL.ACCENT;
+  const ctaText = pickTextOnColor(ctaFill);
   slide.addShape('roundRect', {
     x: 5.3,
     y: 4.3,
     w: 2.7,
     h: 0.55,
-    fill: { color: COL.WHITE },
+    fill: { color: ctaFill },
     line: { type: 'none' },
     rectRadius: 0.05
   });
@@ -527,7 +527,7 @@ function addClosing(slide, title, subtitle, cta, details) {
     h: 0.45,
     fontSize: 14,
     bold: true,
-    color: COL.DARK,
+    color: ctaText,
     align: 'center',
     valign: 'middle',
     fontFace: FONT,
@@ -539,7 +539,7 @@ function addClosing(slide, title, subtitle, cta, details) {
     w: W - 2,
     h: 1.3,
     fontSize: 13,
-    color: COL.WHITE,
+    color: COL.SUB,
     align: 'center',
     fontFace: FONT,
     isTextBox: true
@@ -559,7 +559,7 @@ function createPres() {
 
   pres.defineSlideMaster({
     title: 'CONTENT',
-    background: { color: COL.WHITE },
+    background: { color: COL.CONTENT_BG },
     objects: [
       { rect: { x: 0, y: 0, w: '100%', h: 0.07, fill: { color: COL.DARK } } },
       { rect: { x: 0, y: H - 0.32, w: '100%', h: 0.32, fill: { color: COL.LIGHT } } },
@@ -602,7 +602,7 @@ function createPres() {
 // ---------------------------------------------------------------------------
 // Deck 1: Technical Vulnerability Management
 // ---------------------------------------------------------------------------
-function buildDeck1(theme = THEMES.corporate) {
+function buildDeck1(theme = THEMES[0]) {
   applyTheme(theme);
   const pres = createPres();
 
@@ -840,7 +840,7 @@ function buildDeck1(theme = THEMES.corporate) {
 // ---------------------------------------------------------------------------
 // Deck 2: Postilion Risk Acceptance
 // ---------------------------------------------------------------------------
-function buildDeck2(theme = THEMES.corporate) {
+function buildDeck2(theme = THEMES[0]) {
   applyTheme(theme);
   const pres = createPres();
 
@@ -939,12 +939,13 @@ function buildDeck2(theme = THEMES.corporate) {
   );
 
   // Risk rating panel
+  const panelFill = COL.CONTENT_BG === COL.WHITE ? COL.LIGHT : COL.WHITE;
   slide.addShape('roundRect', {
     x: 9,
     y: 1.55,
     w: 3.8,
     h: 3.8,
-    fill: { color: COL.LIGHT },
+    fill: { color: panelFill },
     line: { type: 'none' },
     rectRadius: 0.05
   });
@@ -956,7 +957,7 @@ function buildDeck2(theme = THEMES.corporate) {
   const scaleY = 3.55;
   const scaleW = 3.4;
   const segW = scaleW / 5;
-  const scaleColors = [COL.WHITE, COL.SLATE, COL.BLUE, COL.DARK, COL.DKGRAY];
+  const scaleColors = [panelFill, COL.SLATE, COL.BLUE, COL.DARK, COL.DKGRAY];
   for (let i = 0; i < 5; i++) {
     slide.addShape('rect', {
       x: 9.2 + i * segW,
@@ -1103,14 +1104,14 @@ async function main() {
   const fs = require('fs');
   if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
 
-  for (const theme of Object.values(THEMES)) {
+  for (const theme of THEMES) {
     const deck1 = buildDeck1(theme);
     await deck1.writeFile({ fileName: path.join(outDir, `Deck1_Technical_Vulnerability_Management_${theme.suffix}.pptx`) });
 
     const deck2 = buildDeck2(theme);
     await deck2.writeFile({ fileName: path.join(outDir, `Deck2_Postilion_Risk_Acceptance_${theme.suffix}.pptx`) });
 
-    console.log(`Generated ${theme.name} variants`);
+    console.log(`Generated ${theme.name}`);
   }
 
   console.log('PPTX files saved to', outDir);
