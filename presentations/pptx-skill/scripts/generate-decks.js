@@ -1097,6 +1097,190 @@ function buildDeck2(theme = THEMES[0]) {
 }
 
 // ---------------------------------------------------------------------------
+// Deck 3: Cyber Threat Intelligence Procedure Review
+// ---------------------------------------------------------------------------
+function buildDeck3(theme = THEMES[0]) {
+  applyTheme(theme);
+  const pres = createPres();
+
+  // Slide 1
+  let slide = pres.addSlide();
+  addCover(
+    slide,
+    'CTI PROCEDURE REVIEW',
+    'Cyber Threat Intelligence Procedure',
+    'Version 01.03 | Operationalizes CTI Policy v01.01',
+    'ISO/IEC 27001:2022 Control 5.7 | FBC Holdings Limited • August 2026',
+    '2026',
+    'ISSC REVIEW'
+  );
+
+  // Slide 2
+  slide = pres.addSlide({ masterName: 'CONTENT' });
+  addHeader(slide, 'PURPOSE & SCOPE', 'Why this procedure exists and who it is for');
+  addCallout(
+    slide,
+    1.55,
+    0.95,
+    'THE POLICY SAYS WHAT AND WHY. THIS PROCEDURE SAYS HOW. It turns CTI Policy v01.01 into a structured, repeatable workflow for the Trendwatching Team, SOC Team, and Information Security Manager.',
+    14
+  );
+  addBullets(
+    slide,
+    MARGIN,
+    2.7,
+    CONTENT_W,
+    3.7,
+    [
+      'Target audience — Trendwatching, SOC, and Information Security; a technical operating guide, not a general staff document.',
+      'ISO/IEC 27002:2022 Control 5.7 — Threat Intelligence implementation evidence.',
+      'Publication & control — Hosted on Information Security SharePoint with version control; changes trigger team notifications and are reviewed in quarterly meetings.'
+    ],
+    16,
+    COL.DKGRAY,
+    false,
+    10
+  );
+
+  // Slide 3
+  slide = pres.addSlide({ masterName: 'CONTENT' });
+  addHeader(slide, 'OPERATIONAL PROCESS FLOW — STEPS 1 & 2', 'Collection and analysis turn external intelligence into internal risk');
+  addCardsGrid(slide, 1.55, 1.3, [
+    [
+      '1. Collection',
+      'Operationalizes Policy 5.2: defines exact tools — Darktrace, FortiSIEM, ESET Inspect, Mastercard RiskRecon, SWIFT ISAC, etc.'
+    ],
+    [
+      '2. Validation',
+      'Cross-reference multiple sources to confirm a threat is real before any action.'
+    ],
+    [
+      '3. Relevance',
+      'Check if the threat affects our specific technology stack (e.g., Oracle 19c, M365).'
+    ],
+    [
+      '4. Asset Correlation',
+      'Use FortiSIEM to see if IoCs have already touched our assets — the moment external intel becomes internal risk.'
+    ]
+  ]);
+  addCallout(
+    slide,
+    4.45,
+    0.85,
+    'Prioritization — Critical threats that survive validation, relevance, and asset correlation trigger immediate escalation.',
+    13
+  );
+  addTextbox(
+    slide,
+    MARGIN,
+    5.55,
+    CONTENT_W,
+    0.45,
+    'ISO/IEC 27002:2022 Control 5.7 — these steps implement the collection and analysis phases of the threat-intelligence lifecycle.',
+    13,
+    COL.SLATE
+  );
+
+  // Slide 4
+  slide = pres.addSlide({ masterName: 'CONTENT' });
+  addHeader(slide, 'OPERATIONAL PROCESS FLOW — STEPS 3, 4 & 5', 'Dissemination, action, and reporting close the loop');
+  addTable(
+    slide,
+    MARGIN,
+    1.55,
+    CONTENT_W,
+    2.2,
+    ['TLP Level', 'Distribution Rule', 'Example Channel'],
+    [
+      ['TLP:RED', 'Encrypted message only', 'Secure briefing'],
+      ['TLP:AMBER', 'Limited distribution', 'SOC + InfoSec'],
+      ['TLP:GREEN', 'Industry forums / community', 'Banking sector ISACs'],
+      ['TLP:CLEAR', 'Public disclosure', 'Public advisories']
+    ],
+    { fontSize: 12, colW: [1.8, 5.0, 5.43] }
+  );
+  addBullets(
+    slide,
+    MARGIN,
+    3.95,
+    CONTENT_W,
+    1.3,
+    [
+      'Step 4 — Action & Response: Emergency change for high-priority threats; feed IoCs into FortiSIEM and Darktrace for automated blocking.',
+      'Step 5 — Reporting Lifecycle: Weekly operational report (SOC → InfoSec Manager); monthly strategic report (Trendwatching → Risk & Compliance → risk register).'
+    ],
+    15,
+    COL.DKGRAY,
+    false,
+    8
+  );
+  addCallout(
+    slide,
+    5.45,
+    0.85,
+    'TLP:RED or TLP:AMBER reports on active exploits in critical infrastructure trigger joint emergency change authorization.',
+    13
+  );
+
+  // Slide 5
+  slide = pres.addSlide({ masterName: 'CONTENT' });
+  addHeader(slide, 'ROLES & RESPONSIBILITIES', 'Procedural tasks aligned to policy roles');
+  addTable(
+    slide,
+    MARGIN,
+    1.55,
+    CONTENT_W,
+    3.6,
+    ['Role', 'Procedural Task', 'Output'],
+    [
+      ['Trendwatching Team', 'Continuous monitoring and logging', 'Trendwatching Report'],
+      ['SOC Team', 'Technical analysis, correlation, control tuning', 'Incident / action logs'],
+      ['Risk & Compliance', 'Update corporate risk register', 'Risk register entries'],
+      ['Information Security Manager', 'Own procedure, review, and training', 'Updated procedure version']
+    ],
+    { fontSize: 12, colW: [2.4, 5.0, 4.83] }
+  );
+  addCallout(
+    slide,
+    5.45,
+    0.75,
+    'Monthly feedback from SOC to Trendwatching closes the evaluation loop and drives procedure updates.',
+    13
+  );
+
+  // Slide 6
+  slide = pres.addSlide({ masterName: 'CONTENT' });
+  addHeader(slide, 'SAMPLE WORKFLOW & DOCUMENT MANAGEMENT', 'A concrete example and lifecycle governance');
+  addCardsGrid(slide, 1.55, 1.4, [
+    [
+      'Financial scam mitigation',
+      'A card fraud / phishing scenario walks through all five steps, making the abstract process concrete for training and audit.'
+    ],
+    [
+      'Feedback loop',
+      'SOC feedback led to removal of a noisy OSINT feed in version 01.03 — documented in the change history.'
+    ],
+    [
+      'Annual review',
+      'Information Security Manager compares the procedure against the CTI Policy, technology stack, and team feedback.'
+    ],
+    [
+      'Version control',
+      'Changes are logged; review outcomes are recorded even when the result is "Reviewed, no changes required."'
+    ]
+  ]);
+  addCallout(
+    slide,
+    4.85,
+    1.0,
+    'Document management operationalizes Policy 9.0: ownership, annual review, and mandated re-review on major changes keep the procedure aligned with practice and policy.',
+    13
+  );
+
+  return pres;
+}
+
+// ---------------------------------------------------------------------------
 // Main
 // ---------------------------------------------------------------------------
 async function main() {
@@ -1110,6 +1294,9 @@ async function main() {
 
     const deck2 = buildDeck2(theme);
     await deck2.writeFile({ fileName: path.join(outDir, `Deck2_Postilion_Risk_Acceptance_${theme.suffix}.pptx`) });
+
+    const deck3 = buildDeck3(theme);
+    await deck3.writeFile({ fileName: path.join(outDir, `Deck3_Cyber_Threat_Intelligence_${theme.suffix}.pptx`) });
 
     console.log(`Generated ${theme.name}`);
   }
